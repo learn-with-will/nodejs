@@ -1,0 +1,73 @@
+{
+  "id": "quiz-05",
+  "lessonId": "lesson-05",
+  "title": "Reading & Writing Files with fs",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which fs import is the recommended default for non-blocking file access?",
+      "options": [
+        { "id": "a", "text": "node:fs (callback API)" },
+        { "id": "b", "text": "node:fs/promises" },
+        { "id": "c", "text": "The synchronous …Sync methods" },
+        { "id": "d", "text": "node:file" }
+      ],
+      "answer": "b",
+      "explanation": "node:fs/promises with async/await is the modern default: clean and non-blocking."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What does `await readFile('data.bin')` return when no encoding is given?",
+      "options": [
+        { "id": "a", "text": "A string" },
+        { "id": "b", "text": "A Buffer of raw bytes" },
+        { "id": "c", "text": "null" },
+        { "id": "d", "text": "An array of lines" }
+      ],
+      "answer": "b",
+      "explanation": "Without an encoding you get a Buffer. Pass 'utf8' to get a decoded string."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Which call adds to a file without overwriting its existing contents?",
+      "options": [
+        { "id": "a", "text": "writeFile" },
+        { "id": "b", "text": "appendFile" },
+        { "id": "c", "text": "readFile" },
+        { "id": "d", "text": "mkdir" }
+      ],
+      "answer": "b",
+      "explanation": "writeFile replaces the whole file; appendFile adds to the end."
+    },
+    {
+      "id": "q4",
+      "type": "ordering",
+      "prompt": "Order the steps to update a JSON file on disk.",
+      "items": [
+        { "id": "s1", "text": "Read the file as text with readFile(path, 'utf8')" },
+        { "id": "s2", "text": "Parse it with JSON.parse" },
+        { "id": "s3", "text": "Modify the resulting object" },
+        { "id": "s4", "text": "Stringify with JSON.stringify and writeFile it back" }
+      ],
+      "answer": ["s1", "s2", "s3", "s4"],
+      "explanation": "Read text, parse to an object, modify, then stringify and write back."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Why should you avoid readFileSync on a busy server?",
+      "options": [
+        { "id": "a", "text": "It corrupts the file" },
+        { "id": "b", "text": "It blocks the single main thread, freezing all other requests" },
+        { "id": "c", "text": "It cannot read text files" },
+        { "id": "d", "text": "It always throws an error" }
+      ],
+      "answer": "b",
+      "explanation": "Synchronous I/O blocks the event loop, so every other request waits until it completes."
+    }
+  ]
+}

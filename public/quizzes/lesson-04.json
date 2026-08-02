@@ -1,0 +1,67 @@
+{
+  "id": "quiz-04",
+  "lessonId": "lesson-04",
+  "title": "The Global Scope & the process Object",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In `node app.js Ada`, where is the string \"Ada\" found?",
+      "options": [
+        { "id": "a", "text": "process.argv[0]" },
+        { "id": "b", "text": "process.argv[1]" },
+        { "id": "c", "text": "process.argv[2]" },
+        { "id": "d", "text": "process.env.ARG" }
+      ],
+      "answer": "c",
+      "explanation": "argv[0] is the node binary, argv[1] is the script path, and user arguments start at index 2."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What data type are all values in process.env?",
+      "options": [
+        { "id": "a", "text": "Strings" },
+        { "id": "b", "text": "Numbers" },
+        { "id": "c", "text": "Booleans" },
+        { "id": "d", "text": "Whatever type they were assigned" }
+      ],
+      "answer": "a",
+      "explanation": "Environment variables are always strings; convert them explicitly when you need numbers or booleans."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "By convention, which process exit code indicates success?",
+      "options": [
+        { "id": "a", "text": "1" },
+        { "id": "b", "text": "0" },
+        { "id": "c", "text": "-1" },
+        { "id": "d", "text": "200" }
+      ],
+      "answer": "b",
+      "explanation": "Exit code 0 means success; any non-zero code signals an error."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these globals exist in Node.js (not just the browser)?",
+      "options": [
+        { "id": "a", "text": "process" },
+        { "id": "b", "text": "Buffer" },
+        { "id": "c", "text": "window" },
+        { "id": "d", "text": "document" }
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Node provides process and Buffer globally. window and document are browser-only and do not exist in Node."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "Which Node flag loads variables from a .env file without any dependency? (write the flag, e.g. --xxx)",
+      "answer": ["--env-file", "--env-file=.env"],
+      "explanation": "`node --env-file=.env app.js` loads environment variables from the file using built-in support."
+    }
+  ]
+}

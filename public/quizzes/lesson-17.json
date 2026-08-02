@@ -1,0 +1,66 @@
+{
+  "id": "quiz-17",
+  "lessonId": "lesson-17",
+  "title": "Child Processes",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "match-pair",
+      "prompt": "Match each child_process function to its defining trait.",
+      "pairs": [
+        { "left": "spawn", "right": "Streams output, no shell by default" },
+        { "left": "exec", "right": "Runs in a shell, buffers output" },
+        { "left": "execFile", "right": "Runs a binary without a shell" },
+        { "left": "fork", "right": "Runs a Node module with IPC" }
+      ],
+      "explanation": "spawn streams, exec buffers via a shell, execFile avoids the shell, and fork adds an IPC channel to a Node child."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Why is interpolating user input into exec() dangerous?",
+      "options": [
+        { "id": "a", "text": "It is slow" },
+        { "id": "b", "text": "exec runs through a shell, enabling command injection" },
+        { "id": "c", "text": "exec cannot return output" },
+        { "id": "d", "text": "It always throws" }
+      ],
+      "answer": "b",
+      "explanation": "Because exec uses a shell, untrusted input can inject additional commands. Prefer spawn/execFile with an args array."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Which is best for a long-running process that produces large output?",
+      "options": [
+        { "id": "a", "text": "exec (buffers everything in memory)" },
+        { "id": "b", "text": "spawn (streams stdout/stderr)" },
+        { "id": "c", "text": "eval" },
+        { "id": "d", "text": "require" }
+      ],
+      "answer": "b",
+      "explanation": "spawn streams output so memory stays flat; exec buffers and can hit its maxBuffer limit."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "For CPU-bound work inside your own application, what should you usually prefer?",
+      "options": [
+        { "id": "a", "text": "fork a full child process" },
+        { "id": "b", "text": "A worker thread (lighter than a process)" },
+        { "id": "c", "text": "exec a shell loop" },
+        { "id": "d", "text": "Block the main thread" }
+      ],
+      "answer": "b",
+      "explanation": "Worker threads are lighter than forking a whole process and are the right choice for CPU-bound work within your app."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "Which child_process function sets up an IPC channel with a Node child (child.send / process.on('message'))?",
+      "answer": ["fork"],
+      "explanation": "fork runs a Node module and establishes an IPC channel for message passing."
+    }
+  ]
+}

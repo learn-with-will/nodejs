@@ -1,0 +1,67 @@
+{
+  "id": "quiz-19",
+  "lessonId": "lesson-19",
+  "title": "Security Best Practices",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Where should API keys and passwords be stored?",
+      "options": [
+        { "id": "a", "text": "Hard-coded in the source file" },
+        { "id": "b", "text": "In environment variables or a secrets manager, with .env git-ignored" },
+        { "id": "c", "text": "In a public README" },
+        { "id": "d", "text": "In package.json" }
+      ],
+      "answer": "b",
+      "explanation": "Secrets belong in environment variables or a secrets manager, never committed to source control."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What is the correct defense against SQL injection?",
+      "options": [
+        { "id": "a", "text": "Escaping quotes manually with replace()" },
+        { "id": "b", "text": "Parameterized queries / prepared statements" },
+        { "id": "c", "text": "Concatenating input into the query string" },
+        { "id": "d", "text": "Base64-encoding the input" }
+      ],
+      "answer": "b",
+      "explanation": "Parameterized queries bind input as data, so it can't alter the query's structure."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "Which npm command reports known vulnerabilities in your dependencies?",
+      "answer": ["npm audit", "audit"],
+      "explanation": "`npm audit` scans your dependency tree for known vulnerabilities."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which practices reduce security risk in a Node app?",
+      "options": [
+        { "id": "a", "text": "Validating and sanitizing all external input" },
+        { "id": "b", "text": "Running the app as root for convenience" },
+        { "id": "c", "text": "Keeping dependencies and Node updated (LTS)" },
+        { "id": "d", "text": "Returning full stack traces to clients" }
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Validate input and stay updated. Running as root and leaking stack traces both increase risk."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "What does starting Node with the --permission flag do?",
+      "options": [
+        { "id": "a", "text": "Grants the process full system access" },
+        { "id": "b", "text": "Enables the Permission Model, denying access by default until explicitly granted" },
+        { "id": "c", "text": "Disables all security checks" },
+        { "id": "d", "text": "Runs the app as administrator" }
+      ],
+      "answer": "b",
+      "explanation": "The opt-in Permission Model denies file-system, child-process, and worker access unless you grant it with --allow-* flags."
+    }
+  ]
+}

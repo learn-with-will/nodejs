@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<main id="main" class="container">
+  <div class="page-head">
+    <h1 class="page-title">Roadmap</h1>
+    <p class="page-sub">The full Node.js path, grouped by level. Your completed lessons are ticked automatically.</p>
+    <div class="progress-summary" data-global-progress>
+      <div class="progress-bar"><span class="progress-fill" data-progress-fill style="width:0%"></span></div>
+      <span class="progress-label"><span data-progress-count>0</span> / <%= stats.total %> lessons complete</span>
+    </div>
+  </div>
+
+  <% groups.forEach(function (group) { %>
+    <section class="level-section" id="<%= group.level %>">
+      <div class="level-head">
+        <span class="badge badge-<%= group.level %>"><%= group.label %></span>
+        <p class="level-blurb"><%= group.blurb %></p>
+      </div>
+      <div class="card-grid">
+        <% group.lessons.forEach(function (lesson) { %>
+          <%- include('partials/lesson-card', { lesson: lesson }) %>
+        <% }); %>
+      </div>
+    </section>
+  <% }); %>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

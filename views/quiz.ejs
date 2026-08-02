@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<main id="main" class="container quiz-page" data-lesson-id="<%= lesson.id %>" data-slug="<%= lesson.slug %>">
+  <div class="quiz-head">
+    <a class="back-link" href="/lesson/<%= lesson.slug %>">← Back to lesson</a>
+    <h1 class="page-title"><%= quiz.title || lesson.title %> — Quiz</h1>
+    <p class="page-sub">
+      <%= quiz.questions.length %> question<%= quiz.questions.length === 1 ? '' : 's' %> ·
+      Pass mark <%= quiz.passingScore %>%
+    </p>
+  </div>
+
+  <div id="quizRoot" class="quiz-root">
+    <noscript>
+      <p class="notice">This quiz needs JavaScript enabled to run.</p>
+    </noscript>
+  </div>
+</main>
+
+<script type="application/json" id="quizData">
+  <%- JSON.stringify(quiz).replace(/</g, '\\u003c').replace(/-->/g, '--\\u003e') %>
+</script>
+<script src="/js/quiz.js" defer></script>
+
+<%- include('partials/footer') %>
+</body>
+</html>

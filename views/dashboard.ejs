@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<main id="main" class="container">
+  <div class="page-head">
+    <h1 class="page-title">Your dashboard</h1>
+    <p class="page-sub">Progress is stored in this browser only — no account required.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-value"><span data-stat="completed">0</span><span class="stat-of">/ <%= stats.total %></span></div>
+      <div class="stat-label">Lessons complete</div>
+      <div class="progress-bar"><span class="progress-fill" data-stat-fill="overall" style="width:0%"></span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><span data-stat="quizzes-passed">0</span><span class="stat-of">/ <%= stats.quizCount %></span></div>
+      <div class="stat-label">Quizzes passed</div>
+      <div class="progress-bar"><span class="progress-fill" data-stat-fill="quizzes" style="width:0%"></span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><span data-stat="avg-score">–</span></div>
+      <div class="stat-label">Average quiz score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><span data-stat="bookmarks">0</span></div>
+      <div class="stat-label">Bookmarks</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2 class="section-title">Progress by level</h2></div>
+    <div class="level-progress-grid">
+      <% groups.forEach(function (group) { %>
+        <div class="level-progress" data-level="<%= group.level %>">
+          <div class="level-progress-head">
+            <span class="badge badge-<%= group.level %>"><%= group.label %></span>
+            <span class="level-progress-count"><span data-level-done>0</span> / <%= group.lessons.length %></span>
+          </div>
+          <div class="progress-bar"><span class="progress-fill" data-level-fill style="width:0%"></span></div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="section-title">Recent quiz attempts</h2></div>
+    <div id="quizHistory" class="quiz-history">
+      <p class="empty-state" data-history-empty>No quiz attempts yet. <a href="/roadmap">Pick a lesson</a> and take its quiz.</p>
+      <table class="history-table" data-history-table hidden>
+        <thead><tr><th>Lesson</th><th>Score</th><th>Result</th><th>When</th></tr></thead>
+        <tbody data-history-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="dashboard-actions">
+    <button class="btn btn-danger" data-reset-progress>Reset all progress</button>
+  </div>
+</main>
+
+<script type="application/json" id="lessonIndex"><%- JSON.stringify(index).replace(/</g, '\\u003c') %></script>
+<script src="/js/dashboard.js" defer></script>
+
+<%- include('partials/footer') %>
+</body>
+</html>

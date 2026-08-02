@@ -1,0 +1,67 @@
+{
+  "id": "quiz-01",
+  "lessonId": "lesson-01",
+  "title": "What Is Node.js?",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which statement best describes Node.js?",
+      "options": [
+        { "id": "a", "text": "A JavaScript framework for building user interfaces" },
+        { "id": "b", "text": "A cross-platform JavaScript runtime built on the V8 engine" },
+        { "id": "c", "text": "A new programming language similar to JavaScript" },
+        { "id": "d", "text": "A web browser that runs on the server" }
+      ],
+      "answer": "b",
+      "explanation": "Node.js is a runtime (not a language or framework) that runs JavaScript outside the browser using Google's V8 engine."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Node's non-blocking I/O model is best suited for which kind of workload?",
+      "options": [
+        { "id": "a", "text": "CPU-bound number crunching on the main thread" },
+        { "id": "b", "text": "I/O-bound work such as web servers and APIs" },
+        { "id": "c", "text": "Rendering 3D graphics" },
+        { "id": "d", "text": "Nothing — Node blocks on every operation" }
+      ],
+      "answer": "b",
+      "explanation": "The event loop lets one thread juggle many waiting operations, which is ideal for I/O-bound workloads. Heavy CPU work belongs on worker threads."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these are part of the Node.js runtime?",
+      "options": [
+        { "id": "a", "text": "The V8 JavaScript engine" },
+        { "id": "b", "text": "libuv (event loop + thread pool)" },
+        { "id": "c", "text": "Core modules like fs and http" },
+        { "id": "d", "text": "The browser's window and document objects" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Node bundles V8, libuv, and a core-module standard library. It does NOT include browser globals like window or document."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "What command (no arguments) opens Node's interactive Read-Eval-Print Loop?",
+      "answer": ["node"],
+      "explanation": "Running `node` with no file argument starts the REPL."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Which release line should you use for a production application?",
+      "options": [
+        { "id": "a", "text": "The newest odd-numbered 'Current' release" },
+        { "id": "b", "text": "Any nightly build" },
+        { "id": "c", "text": "An LTS (Long-Term Support) release" },
+        { "id": "d", "text": "The oldest version you can find" }
+      ],
+      "answer": "c",
+      "explanation": "LTS releases receive long-term stability and security support and are recommended for production."
+    }
+  ]
+}

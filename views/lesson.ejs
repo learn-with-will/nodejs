@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+
+<main id="main" class="lesson-layout" data-lesson-id="<%= lesson.id %>" data-slug="<%= lesson.slug %>">
+  <aside class="lesson-sidebar" id="lessonSidebar">
+    <div class="sidebar-head">Lessons</div>
+    <nav class="sidebar-nav">
+      <% groups.forEach(function (group) { %>
+        <div class="sidebar-group">
+          <div class="sidebar-group-label badge badge-<%= group.level %>"><%= group.label %></div>
+          <ul>
+            <% group.lessons.forEach(function (l) { %>
+              <li>
+                <a
+                  href="/lesson/<%= l.slug %>"
+                  class="sidebar-link <%= l.id === lesson.id ? 'current' : '' %>"
+                  data-lesson-id="<%= l.id %>"
+                >
+                  <span class="sidebar-check" data-complete-dot>&#10003;</span>
+                  <span class="sidebar-link-text"><%= l.title %></span>
+                </a>
+              </li>
+            <% }); %>
+          </ul>
+        </div>
+      <% }); %>
+    </nav>
+  </aside>
+
+  <article class="lesson-main">
+    <div class="lesson-header">
+      <div class="lesson-header-top">
+        <span class="badge badge-<%= lesson.level %>"><%= lesson.level %></span>
+        <span class="lesson-duration">⏱ <%= lesson.duration %> min read</span>
+      </div>
+      <h1 class="lesson-title"><%= lesson.title %></h1>
+      <% if (lesson.summary) { %><p class="lesson-summary"><%= lesson.summary %></p><% } %>
+      <div class="lesson-actions">
+        <button class="btn btn-primary" data-mark-complete data-lesson-id="<%= lesson.id %>">
+          <span class="when-incomplete">Mark as complete</span>
+          <span class="when-complete">✓ Completed</span>
+        </button>
+        <button class="btn btn-secondary" data-bookmark data-lesson-id="<%= lesson.id %>">
+          <span class="when-unmarked">☆ Bookmark</span>
+          <span class="when-marked">★ Bookmarked</span>
+        </button>
+        <% if (lesson.hasQuiz) { %>
+          <a class="btn btn-ghost" href="/lesson/<%= lesson.slug %>/quiz">Take the quiz →</a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lessonContent">
+      <%- lesson.html %>
+    </div>
+
+    <nav class="lesson-nav">
+      <% if (lesson.prev) { %>
+        <a class="lesson-nav-link prev" href="/lesson/<%= lesson.prev.slug %>">
+          <span class="lesson-nav-dir">← Previous</span>
+          <span class="lesson-nav-title"><%= lesson.prev.title %></span>
+        </a>
+      <% } else { %><span></span><% } %>
+
+      <% if (lesson.hasQuiz) { %>
+        <a class="lesson-nav-quiz btn btn-primary" href="/lesson/<%= lesson.slug %>/quiz">Take the quiz →</a>
+      <% } %>
+
+      <% if (lesson.next) { %>
+        <a class="lesson-nav-link next" href="/lesson/<%= lesson.next.slug %>">
+          <span class="lesson-nav-dir">Next →</span>
+          <span class="lesson-nav-title"><%= lesson.next.title %></span>
+        </a>
+      <% } else { %><span></span><% } %>
+    </nav>
+  </article>
+
+  <aside class="lesson-toc">
+    <div class="toc-sticky">
+      <div class="toc-head">On this page</div>
+      <nav class="toc-nav" id="tocNav">
+        <% lesson.toc.forEach(function (entry) { %>
+          <a href="#<%= entry.id %>" class="toc-link toc-l<%= entry.level %>" data-toc="<%= entry.id %>"><%= entry.text %></a>
+        <% }); %>
+      </nav>
+    </div>
+  </aside>
+</main>
+
+<script src="/js/lesson.js" defer></script>
+<%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "id": "quiz-20",
+  "lessonId": "lesson-20",
+  "title": "Building APIs with Express",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does Express primarily add on top of Node's http module?",
+      "options": [
+        { "id": "a", "text": "A database engine" },
+        { "id": "b", "text": "Routing, a middleware pipeline, and req/res helpers" },
+        { "id": "c", "text": "A JavaScript compiler" },
+        { "id": "d", "text": "A replacement for the event loop" }
+      ],
+      "answer": "b",
+      "explanation": "Express layers clean routing, middleware, and convenience methods over the core http server."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Which middleware must be registered before a route can read a JSON req.body?",
+      "options": [
+        { "id": "a", "text": "express.static()" },
+        { "id": "b", "text": "express.json()" },
+        { "id": "c", "text": "express.router()" },
+        { "id": "d", "text": "express.cors()" }
+      ],
+      "answer": "b",
+      "explanation": "express.json() parses JSON request bodies into req.body and must run before routes that use it."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "How many parameters does Express error-handling middleware take?",
+      "options": [
+        { "id": "a", "text": "Two: (req, res)" },
+        { "id": "b", "text": "Three: (req, res, next)" },
+        { "id": "c", "text": "Four: (err, req, res, next)" },
+        { "id": "d", "text": "One: (err)" }
+      ],
+      "answer": "c",
+      "explanation": "Express recognizes error-handling middleware by its four-argument signature (err, req, res, next)."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each request property to what it holds.",
+      "pairs": [
+        { "left": "req.params", "right": "Route parameters like :id" },
+        { "left": "req.query", "right": "The parsed query string" },
+        { "left": "req.body", "right": "The parsed request body" }
+      ],
+      "explanation": "params come from the path pattern, query from the URL's ?key=value, and body from the request payload (via a parser)."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "What is middleware in Express?",
+      "options": [
+        { "id": "a", "text": "A CSS framework" },
+        { "id": "b", "text": "A (req, res, next) function in the request pipeline" },
+        { "id": "c", "text": "A type of database" },
+        { "id": "d", "text": "A build tool" }
+      ],
+      "answer": "b",
+      "explanation": "Middleware are functions that run in order, can modify req/res, end the response, or call next() to continue."
+    }
+  ]
+}

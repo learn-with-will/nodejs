@@ -1,0 +1,66 @@
+{
+  "id": "quiz-15",
+  "lessonId": "lesson-15",
+  "title": "Testing with node:test",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "How do you run Node's built-in test runner?",
+      "options": [
+        { "id": "a", "text": "node run tests" },
+        { "id": "b", "text": "node --test" },
+        { "id": "c", "text": "npm run node-test" },
+        { "id": "d", "text": "node test.js --jest" }
+      ],
+      "answer": "b",
+      "explanation": "`node --test` discovers and runs test files with the built-in runner (stable since Node 20)."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Which import gives strict, ===-based assertions?",
+      "options": [
+        { "id": "a", "text": "node:assert" },
+        { "id": "b", "text": "node:assert/strict" },
+        { "id": "c", "text": "node:test/assert" },
+        { "id": "d", "text": "assert-strict" }
+      ],
+      "answer": "b",
+      "explanation": "node:assert/strict makes equality checks use === and deepStrictEqual by default."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "How do you assert that an async operation rejects?",
+      "options": [
+        { "id": "a", "text": "assert.throws(promise)" },
+        { "id": "b", "text": "await assert.rejects(promiseOrFn, /pattern/)" },
+        { "id": "c", "text": "assert.fail(promise)" },
+        { "id": "d", "text": "assert.notOk(promise)" }
+      ],
+      "answer": "b",
+      "explanation": "assert.rejects returns a promise; await it to check that the operation rejects (optionally matching an error)."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each test hook to when it runs.",
+      "pairs": [
+        { "left": "before", "right": "Once before all tests in the group" },
+        { "left": "after", "right": "Once after all tests in the group" },
+        { "left": "beforeEach", "right": "Before every test" },
+        { "left": "afterEach", "right": "After every test" }
+      ],
+      "explanation": "before/after wrap the whole group once; beforeEach/afterEach wrap each individual test."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "Which test-context call creates a spy/mock function? t.mock.____()",
+      "answer": ["fn", "fn()"],
+      "explanation": "t.mock.fn() creates a mock function whose calls you can inspect via .mock.calls."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "quiz-08",
+  "lessonId": "lesson-08",
+  "title": "Asynchronous JavaScript in Node",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In Node's error-first callback convention, what is the first argument?",
+      "options": [
+        { "id": "a", "text": "The result value" },
+        { "id": "b", "text": "An error object, or null if there was none" },
+        { "id": "c", "text": "A status code" },
+        { "id": "d", "text": "The callback itself" }
+      ],
+      "answer": "b",
+      "explanation": "By convention the first callback parameter is an error (or null), followed by the result."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What does an async function always return?",
+      "options": [
+        { "id": "a", "text": "undefined" },
+        { "id": "b", "text": "The awaited value directly" },
+        { "id": "c", "text": "A Promise" },
+        { "id": "d", "text": "A callback" }
+      ],
+      "answer": "c",
+      "explanation": "An async function returns a Promise; returning a value resolves it and throwing rejects it."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about Promise.all are true?",
+      "options": [
+        { "id": "a", "text": "It runs the given promises in parallel" },
+        { "id": "b", "text": "It rejects as soon as any one promise rejects" },
+        { "id": "c", "text": "It resolves to an array of the results" },
+        { "id": "d", "text": "It ignores rejections and always resolves" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Promise.all runs promises concurrently, resolves to an array of values, and fails fast on the first rejection. allSettled is the one that never rejects."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "You need results from every task even if some fail. Which combinator fits?",
+      "options": [
+        { "id": "a", "text": "Promise.all" },
+        { "id": "b", "text": "Promise.race" },
+        { "id": "c", "text": "Promise.allSettled" },
+        { "id": "d", "text": "Promise.any" }
+      ],
+      "answer": "c",
+      "explanation": "Promise.allSettled waits for every promise and returns each outcome as {status, value/reason}, never rejecting."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "Which util function wraps an error-first callback API into a promise-returning one? util.____",
+      "answer": ["promisify", "util.promisify"],
+      "explanation": "util.promisify converts a function following the error-first callback style into one that returns a Promise."
+    }
+  ]
+}

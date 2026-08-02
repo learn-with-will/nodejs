@@ -1,0 +1,73 @@
+{
+  "id": "quiz-16",
+  "lessonId": "lesson-16",
+  "title": "Worker Threads",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Worker threads are the right tool for which kind of work?",
+      "options": [
+        { "id": "a", "text": "Network and file I/O" },
+        { "id": "b", "text": "CPU-bound computation like hashing or image processing" },
+        { "id": "c", "text": "Logging to the console" },
+        { "id": "d", "text": "Reading environment variables" }
+      ],
+      "answer": "b",
+      "explanation": "Workers run JS in parallel for CPU-bound work. I/O is already handled efficiently by the event loop."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "How does a worker send a result back to the main thread?",
+      "options": [
+        { "id": "a", "text": "return the value from the worker file" },
+        { "id": "b", "text": "parentPort.postMessage(value)" },
+        { "id": "c", "text": "process.exit(value)" },
+        { "id": "d", "text": "console.log(value)" }
+      ],
+      "answer": "b",
+      "explanation": "The worker posts a message via parentPort; the main thread listens with worker.on('message', …)."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "What is the key difference between worker_threads and child_process?",
+      "options": [
+        { "id": "a", "text": "There is no difference" },
+        { "id": "b", "text": "Threads run in the same process and can share memory; child processes are separate OS processes" },
+        { "id": "c", "text": "child_process can only run JavaScript" },
+        { "id": "d", "text": "Worker threads can run any external program" }
+      ],
+      "answer": "b",
+      "explanation": "worker_threads share a process (and can share memory); child_process spawns isolated OS processes and can run other programs."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "Why keep a pool of reusable workers instead of creating one per task?",
+      "options": [
+        { "id": "a", "text": "Workers cannot be reused" },
+        { "id": "b", "text": "Creating a worker spins up a new V8 instance, which is expensive" },
+        { "id": "c", "text": "Pools disable structured cloning" },
+        { "id": "d", "text": "It is required by the API" }
+      ],
+      "answer": "b",
+      "explanation": "Each worker has real startup cost, so reusing a pool amortizes it across many jobs."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which techniques avoid copying large data between threads?",
+      "options": [
+        { "id": "a", "text": "Transferring an ArrayBuffer via transferList" },
+        { "id": "b", "text": "Sharing memory with a SharedArrayBuffer (+ Atomics)" },
+        { "id": "c", "text": "Passing a normal object through workerData" },
+        { "id": "d", "text": "Sending a function to the worker" }
+      ],
+      "answer": ["a", "b"],
+      "explanation": "transferList moves an ArrayBuffer's ownership, and SharedArrayBuffer shares memory directly. Normal objects are copied, and functions can't be sent at all."
+    }
+  ]
+}
