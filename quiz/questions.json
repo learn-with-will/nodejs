@@ -1,0 +1,2667 @@
+[
+  {
+    "id": "runtime-architecture-01",
+    "topic": "runtime-architecture",
+    "lesson": "what-is-nodejs",
+    "type": "single-choice",
+    "prompt": "Which statement accurately describes Node.js?",
+    "explanation": "Node.js is an open-source, cross-platform JavaScript runtime environment built on Chrome's V8 engine.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A frontend JavaScript UI framework developed by Google"
+      },
+      {
+        "id": "b",
+        "text": "A cross-platform JavaScript runtime built on the V8 engine"
+      },
+      {
+        "id": "c",
+        "text": "A brand-new programming language that compiles to C++"
+      },
+      {
+        "id": "d",
+        "text": "A web server that only runs inside Google Chrome"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "runtime-architecture-02",
+    "topic": "runtime-architecture",
+    "lesson": "v8-javascript-engine",
+    "type": "single-choice",
+    "prompt": "How does Google's V8 engine execute JavaScript code so quickly?",
+    "explanation": "V8 uses multi-tiered Just-In-Time (JIT) compilation to compile JavaScript directly into native machine code during execution.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It converts JavaScript to Python scripts before running"
+      },
+      {
+        "id": "b",
+        "text": "It interprets raw code character-by-character on every run"
+      },
+      {
+        "id": "c",
+        "text": "It compiles JavaScript directly to native machine code with JIT compilation"
+      },
+      {
+        "id": "d",
+        "text": "It sends all code to a remote Google cloud server for evaluation"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "runtime-architecture-03",
+    "topic": "runtime-architecture",
+    "lesson": "single-threaded-architecture",
+    "type": "multiple-choice",
+    "prompt": "Which statements are TRUE regarding Node's single-threaded model?",
+    "explanation": "User JavaScript runs on a single main thread, while I/O operations are offloaded to OS kernel mechanisms and libuv worker threads.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Application JavaScript executes on a single main thread"
+      },
+      {
+        "id": "b",
+        "text": "Asynchronous I/O operations are delegated to the OS kernel and libuv"
+      },
+      {
+        "id": "c",
+        "text": "Node creates a new OS thread for every incoming HTTP socket"
+      },
+      {
+        "id": "d",
+        "text": "Synchronous CPU-heavy calculations can block the main event loop"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "runtime-architecture-04",
+    "topic": "runtime-architecture",
+    "lesson": "the-node-repl",
+    "type": "fill-blank",
+    "prompt": "Which special variable in the Node.js REPL stores the result of the previously evaluated expression?",
+    "explanation": "The underscore character (_) in the Node.js REPL holds the return value of the last evaluated command.",
+    "answer": [
+      "_"
+    ]
+  },
+  {
+    "id": "runtime-architecture-05",
+    "topic": "runtime-architecture",
+    "lesson": "running-node-scripts",
+    "type": "single-choice",
+    "prompt": "Which built-in CLI flag automatically restarts a Node process when monitored source files change?",
+    "explanation": "The --watch flag was introduced to natively watch files and restart the Node process without third-party tools.",
+    "options": [
+      {
+        "id": "a",
+        "text": "--reload"
+      },
+      {
+        "id": "b",
+        "text": "--watch"
+      },
+      {
+        "id": "c",
+        "text": "--nodemon"
+      },
+      {
+        "id": "d",
+        "text": "--live"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "runtime-architecture-06",
+    "topic": "runtime-architecture",
+    "lesson": "lts-vs-current-releases",
+    "type": "single-choice",
+    "prompt": "Which major version lines of Node.js become Long-Term Support (LTS) releases recommended for production?",
+    "explanation": "Even-numbered Node releases (like 20, 22, 24) transition into LTS releases with 30 months of security and bug support.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Even-numbered releases (e.g. 20, 22, 24)"
+      },
+      {
+        "id": "b",
+        "text": "Odd-numbered releases (e.g. 19, 21, 23)"
+      },
+      {
+        "id": "c",
+        "text": "Nightly canary builds"
+      },
+      {
+        "id": "d",
+        "text": "Only version 1.0.0"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "runtime-architecture-07",
+    "topic": "runtime-architecture",
+    "lesson": "node-core-architecture",
+    "type": "match-pair",
+    "prompt": "Match each internal Node.js component to its primary responsibility.",
+    "explanation": "V8 executes JavaScript, libuv manages asynchronous I/O and the event loop, and OpenSSL handles encryption/TLS.",
+    "pairs": [
+      {
+        "left": "V8",
+        "right": "Compiles JavaScript into native machine code"
+      },
+      {
+        "left": "libuv",
+        "right": "Provides the event loop and asynchronous I/O"
+      },
+      {
+        "left": "OpenSSL",
+        "right": "Powers cryptography and TLS security"
+      },
+      {
+        "left": "zlib",
+        "right": "Provides data compression and decompression"
+      }
+    ]
+  },
+  {
+    "id": "runtime-architecture-08",
+    "topic": "runtime-architecture",
+    "lesson": "node-vs-browser-runtimes",
+    "type": "single-choice",
+    "prompt": "Which global object is standard across both Node.js and modern browser environments?",
+    "explanation": "globalThis was introduced in ECMAScript to unify global scope access across all JavaScript runtimes.",
+    "options": [
+      {
+        "id": "a",
+        "text": "window"
+      },
+      {
+        "id": "b",
+        "text": "document"
+      },
+      {
+        "id": "c",
+        "text": "globalThis"
+      },
+      {
+        "id": "d",
+        "text": "process"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "modules-packages-01",
+    "topic": "modules-packages",
+    "lesson": "commonjs-modules",
+    "type": "single-choice",
+    "prompt": "How do you export a single class or function as the entire interface in CommonJS?",
+    "explanation": "Assigning directly to module.exports replaces the export object with your chosen entity.",
+    "options": [
+      {
+        "id": "a",
+        "text": "export default MyClass;"
+      },
+      {
+        "id": "b",
+        "text": "module.exports = MyClass;"
+      },
+      {
+        "id": "c",
+        "text": "exports = MyClass;"
+      },
+      {
+        "id": "d",
+        "text": "require.export(MyClass);"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "modules-packages-02",
+    "topic": "modules-packages",
+    "lesson": "es-modules-in-node",
+    "type": "multiple-choice",
+    "prompt": "Which features are natively supported in standard ES Modules in Node.js?",
+    "explanation": "ES Modules support static import/export declarations, top-level await, and execute in strict mode by default.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Top-level await at module root"
+      },
+      {
+        "id": "b",
+        "text": "Static import and export syntax"
+      },
+      {
+        "id": "c",
+        "text": "Synchronous require() function calls"
+      },
+      {
+        "id": "d",
+        "text": "Automatic strict mode execution"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "modules-packages-03",
+    "topic": "modules-packages",
+    "lesson": "package-json-type-module",
+    "type": "single-choice",
+    "prompt": "Which configuration in package.json treats all .js files as ES Modules?",
+    "explanation": "Adding \"type\": \"module\" instructs Node to load .js files as ECMAScript Modules.",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"modules\": true"
+      },
+      {
+        "id": "b",
+        "text": "\"type\": \"module\""
+      },
+      {
+        "id": "c",
+        "text": "\"esm\": \"enabled\""
+      },
+      {
+        "id": "d",
+        "text": "\"syntax\": \"es6\""
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "modules-packages-04",
+    "topic": "modules-packages",
+    "lesson": "commonjs-esm-interop",
+    "type": "single-choice",
+    "prompt": "What happens if a CommonJS file attempts to call require() on a pure ES Module?",
+    "explanation": "Calling require() on an ES Module throws an ERR_REQUIRE_ESM error; dynamic import() must be used instead.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works seamlessly with no warnings"
+      },
+      {
+        "id": "b",
+        "text": "Node throws an ERR_REQUIRE_ESM error"
+      },
+      {
+        "id": "c",
+        "text": "It automatically converts the code to Python"
+      },
+      {
+        "id": "d",
+        "text": "It returns an empty undefined object"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "modules-packages-05",
+    "topic": "modules-packages",
+    "lesson": "npm-init-and-package-json",
+    "type": "fill-blank",
+    "prompt": "What command-line flag can you pass to npm init to immediately accept all default values?",
+    "explanation": "npm init -y (or --yes) automatically generates package.json using default values.",
+    "answer": [
+      "-y",
+      "--yes"
+    ]
+  },
+  {
+    "id": "modules-packages-06",
+    "topic": "modules-packages",
+    "lesson": "dependencies-vs-dev-dependencies",
+    "type": "single-choice",
+    "prompt": "Which CLI flag installs a package into devDependencies?",
+    "explanation": "Passing -D or --save-dev saves the package under devDependencies in package.json.",
+    "options": [
+      {
+        "id": "a",
+        "text": "--production"
+      },
+      {
+        "id": "b",
+        "text": "--save-dev"
+      },
+      {
+        "id": "c",
+        "text": "--global"
+      },
+      {
+        "id": "d",
+        "text": "--optional"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "modules-packages-07",
+    "topic": "modules-packages",
+    "lesson": "semantic-versioning-rules",
+    "type": "single-choice",
+    "prompt": "Given the SemVer dependency range \"^2.4.1\", what is the highest version npm will automatically install?",
+    "explanation": "The caret (^) operator allows backwards-compatible minor and patch updates, but prevents breaking major bumps (<3.0.0).",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.4.9"
+      },
+      {
+        "id": "b",
+        "text": "2.999.999"
+      },
+      {
+        "id": "c",
+        "text": "3.0.0"
+      },
+      {
+        "id": "d",
+        "text": "2.4.1 only"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "modules-packages-08",
+    "topic": "modules-packages",
+    "lesson": "package-lock-and-npm-ci",
+    "type": "single-choice",
+    "prompt": "Why is npm ci preferred over npm install in automated CI/CD and Docker builds?",
+    "explanation": "npm ci strictly enforces package-lock.json without modifying it, and runs faster by doing a clean install.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It automatically upgrades all packages to latest major versions"
+      },
+      {
+        "id": "b",
+        "text": "It delivers fast, reproducible installs by strictly following package-lock.json"
+      },
+      {
+        "id": "c",
+        "text": "It compiles C++ binaries without needing a compiler"
+      },
+      {
+        "id": "d",
+        "text": "It deletes package.json after running"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "modules-packages-09",
+    "topic": "modules-packages",
+    "lesson": "npm-scripts-automation",
+    "type": "match-pair",
+    "prompt": "Match each npm script lifecycle hook to its execution timing.",
+    "explanation": "prebuild runs before build, build executes the primary task, and postbuild runs immediately following build.",
+    "pairs": [
+      {
+        "left": "prebuild",
+        "right": "Executes automatically before the build script"
+      },
+      {
+        "left": "build",
+        "right": "Executes the primary task"
+      },
+      {
+        "left": "postbuild",
+        "right": "Executes automatically after the build script"
+      },
+      {
+        "left": "npm test",
+        "right": "Standard shortcut that can omit the run keyword"
+      }
+    ]
+  },
+  {
+    "id": "modules-packages-10",
+    "topic": "modules-packages",
+    "lesson": "running-tools-with-npx",
+    "type": "single-choice",
+    "prompt": "Where does npx look first when attempting to execute a binary command?",
+    "explanation": "npx checks ./node_modules/.bin in the current project before downloading from the registry.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The global npm cache directory"
+      },
+      {
+        "id": "b",
+        "text": "The local project node_modules/.bin directory"
+      },
+      {
+        "id": "c",
+        "text": "The browser's local storage"
+      },
+      {
+        "id": "d",
+        "text": "The system BIOS"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "globals-process-os-01",
+    "topic": "globals-process-os",
+    "lesson": "the-globalthis-scope",
+    "type": "single-choice",
+    "prompt": "What is globalThis in modern JavaScript and Node.js?",
+    "explanation": "globalThis is the standardized global object identifier shared across Node.js, browsers, and worker environments.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A local variable inside every function scope"
+      },
+      {
+        "id": "b",
+        "text": "The standardized global object across all JavaScript runtimes"
+      },
+      {
+        "id": "c",
+        "text": "A replacement for the npm package manager"
+      },
+      {
+        "id": "d",
+        "text": "A deprecated alias for module.exports"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "globals-process-os-02",
+    "topic": "globals-process-os",
+    "lesson": "reading-environment-variables",
+    "type": "single-choice",
+    "prompt": "What data type are all values stored in process.env?",
+    "explanation": "All environment variable values in process.env are represented as strings.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Strings"
+      },
+      {
+        "id": "b",
+        "text": "Booleans"
+      },
+      {
+        "id": "c",
+        "text": "Numbers"
+      },
+      {
+        "id": "d",
+        "text": "JSON objects"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "globals-process-os-03",
+    "topic": "globals-process-os",
+    "lesson": "command-line-arguments-argv",
+    "type": "fill-blank",
+    "prompt": "At which index in the process.argv array do user-supplied script arguments begin?",
+    "explanation": "Index 0 is the node binary and index 1 is the script path, so user arguments start at index 2.",
+    "answer": [
+      "2"
+    ]
+  },
+  {
+    "id": "globals-process-os-04",
+    "topic": "globals-process-os",
+    "lesson": "process-exit-codes",
+    "type": "single-choice",
+    "prompt": "Which method sets the exit code while allowing pending event loop tasks and logs to drain gracefully?",
+    "explanation": "Assigning to process.exitCode allows the event loop to finish executing naturally before exiting.",
+    "options": [
+      {
+        "id": "a",
+        "text": "process.exit(1)"
+      },
+      {
+        "id": "b",
+        "text": "process.exitCode = 1"
+      },
+      {
+        "id": "c",
+        "text": "process.terminate()"
+      },
+      {
+        "id": "d",
+        "text": "throw new Error()"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "globals-process-os-05",
+    "topic": "globals-process-os",
+    "lesson": "dirname-and-filename-resolution",
+    "type": "single-choice",
+    "prompt": "In Node.js 20.11+, how can an ES Module access its directory path directly?",
+    "explanation": "import.meta.dirname was added natively to ES Modules to provide direct parity with CommonJS __dirname.",
+    "options": [
+      {
+        "id": "a",
+        "text": "__dirname"
+      },
+      {
+        "id": "b",
+        "text": "import.meta.dirname"
+      },
+      {
+        "id": "c",
+        "text": "process.dirname"
+      },
+      {
+        "id": "d",
+        "text": "globalThis.dirname"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "globals-process-os-06",
+    "topic": "globals-process-os",
+    "lesson": "standard-io-streams",
+    "type": "match-pair",
+    "prompt": "Match each standard stream to its primary role.",
+    "explanation": "stdout outputs normal results, stderr outputs diagnostic logs, and stdin receives incoming piped data.",
+    "pairs": [
+      {
+        "left": "process.stdout",
+        "right": "Standard output stream for normal program output"
+      },
+      {
+        "left": "process.stderr",
+        "right": "Standard error stream for diagnostics and errors"
+      },
+      {
+        "left": "process.stdin",
+        "right": "Standard input stream for reading piped shell data"
+      },
+      {
+        "left": "console.error",
+        "right": "Convenience method that writes formatted text to stderr"
+      }
+    ]
+  },
+  {
+    "id": "globals-process-os-07",
+    "topic": "globals-process-os",
+    "lesson": "querying-os-information",
+    "type": "single-choice",
+    "prompt": "Which node:os method is recommended for sizing thread pools while respecting container CPU quotas?",
+    "explanation": "os.availableParallelism() respects container cgroups and CPU limits unlike os.cpus().length.",
+    "options": [
+      {
+        "id": "a",
+        "text": "os.cpus().length"
+      },
+      {
+        "id": "b",
+        "text": "os.availableParallelism()"
+      },
+      {
+        "id": "c",
+        "text": "os.platform()"
+      },
+      {
+        "id": "d",
+        "text": "os.totalmem()"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "globals-process-os-08",
+    "topic": "globals-process-os",
+    "lesson": "process-events-and-signals",
+    "type": "single-choice",
+    "prompt": "What signal does an orchestrator like Docker or Kubernetes send to request a graceful shutdown?",
+    "explanation": "SIGTERM is the standard POSIX termination signal sent to containers to prompt graceful teardown.",
+    "options": [
+      {
+        "id": "a",
+        "text": "SIGKILL"
+      },
+      {
+        "id": "b",
+        "text": "SIGTERM"
+      },
+      {
+        "id": "c",
+        "text": "SIGSTOP"
+      },
+      {
+        "id": "d",
+        "text": "SIGHUP"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "file-system-paths-01",
+    "topic": "file-system-paths",
+    "lesson": "reading-files-with-promises",
+    "type": "single-choice",
+    "prompt": "What does fsPromises.readFile return if no encoding parameter is passed?",
+    "explanation": "When no character encoding is specified, readFile returns raw binary data as a Buffer.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A UTF-8 decoded string"
+      },
+      {
+        "id": "b",
+        "text": "A raw binary Buffer"
+      },
+      {
+        "id": "c",
+        "text": "A JSON object"
+      },
+      {
+        "id": "d",
+        "text": "An array of line strings"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "file-system-paths-02",
+    "topic": "file-system-paths",
+    "lesson": "writing-and-appending-files",
+    "type": "single-choice",
+    "prompt": "How do writeFile and appendFile differ when targeting an existing file?",
+    "explanation": "writeFile completely replaces existing contents, while appendFile adds content to the end.",
+    "options": [
+      {
+        "id": "a",
+        "text": "writeFile adds to the end; appendFile replaces the file"
+      },
+      {
+        "id": "b",
+        "text": "writeFile replaces the file; appendFile adds to the end"
+      },
+      {
+        "id": "c",
+        "text": "Both methods behave identically"
+      },
+      {
+        "id": "d",
+        "text": "appendFile throws an error if the file exists"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "file-system-paths-03",
+    "topic": "file-system-paths",
+    "lesson": "synchronous-vs-async-fs",
+    "type": "single-choice",
+    "prompt": "Why are synchronous fs calls (like readFileSync) forbidden inside HTTP request handlers?",
+    "explanation": "Synchronous fs methods freeze the single JavaScript execution thread, stopping all other users from being served.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They consume too much hard drive space"
+      },
+      {
+        "id": "b",
+        "text": "They block the single event loop thread, freezing the server for all users"
+      },
+      {
+        "id": "c",
+        "text": "They are only supported on Windows operating systems"
+      },
+      {
+        "id": "d",
+        "text": "They cannot read text files"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "file-system-paths-04",
+    "topic": "file-system-paths",
+    "lesson": "filehandle-and-descriptors",
+    "type": "single-choice",
+    "prompt": "What error occurs if an application repeatedly opens FileHandles without calling close()?",
+    "explanation": "Leaking open file handles exhausts operating system file descriptor limits, throwing an EMFILE error.",
+    "options": [
+      {
+        "id": "a",
+        "text": "ENOENT: no such file"
+      },
+      {
+        "id": "b",
+        "text": "EMFILE: too many open files"
+      },
+      {
+        "id": "c",
+        "text": "EEXIST: file exists"
+      },
+      {
+        "id": "d",
+        "text": "ECONNRESET: connection reset"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "file-system-paths-05",
+    "topic": "file-system-paths",
+    "lesson": "directory-operations-mkdir-readdir",
+    "type": "fill-blank",
+    "prompt": "Which option must you pass to mkdir to create nested directories without error if they already exist?",
+    "explanation": "Passing { recursive: true } creates parent directories recursively and ignores existing folders.",
+    "answer": [
+      "recursive: true",
+      "recursive",
+      "{ recursive: true }"
+    ]
+  },
+  {
+    "id": "file-system-paths-06",
+    "topic": "file-system-paths",
+    "lesson": "checking-file-existence",
+    "type": "single-choice",
+    "prompt": "Why should you avoid checking file existence with fs.access before opening a file?",
+    "explanation": "Check-then-act causes TOCTOU race conditions where the file may change or disappear between the check and use.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It creates a Time-Of-Check to Time-Of-Use (TOCTOU) race condition"
+      },
+      {
+        "id": "b",
+        "text": "fs.access is only available in browsers"
+      },
+      {
+        "id": "c",
+        "text": "Node deletes files tested by fs.access"
+      },
+      {
+        "id": "d",
+        "text": "fs.access requires superuser root privileges"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "file-system-paths-07",
+    "topic": "file-system-paths",
+    "lesson": "path-join-vs-resolve",
+    "type": "single-choice",
+    "prompt": "What is the primary difference between path.join and path.resolve?",
+    "explanation": "path.join normalizes and preserves relative paths, while path.resolve always returns an absolute path.",
+    "options": [
+      {
+        "id": "a",
+        "text": "path.join only works on Windows; path.resolve only works on Linux"
+      },
+      {
+        "id": "b",
+        "text": "path.join preserves relative paths; path.resolve always generates an absolute path"
+      },
+      {
+        "id": "c",
+        "text": "path.resolve deletes files while path.join creates them"
+      },
+      {
+        "id": "d",
+        "text": "path.join parses URLs while path.resolve parses files"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "file-system-paths-08",
+    "topic": "file-system-paths",
+    "lesson": "cross-platform-path-normalization",
+    "type": "match-pair",
+    "prompt": "Match each node:path utility to its primary behavior.",
+    "explanation": "path.sep provides the OS slash, path.parse breaks paths down, and path.normalize resolves relative segments.",
+    "pairs": [
+      {
+        "left": "path.sep",
+        "right": "Operating system specific path separator character"
+      },
+      {
+        "left": "path.parse",
+        "right": "Decomposes path into root, dir, base, ext, and name"
+      },
+      {
+        "left": "path.normalize",
+        "right": "Resolves relative segments and redundant slashes"
+      },
+      {
+        "left": "path.posix",
+        "right": "Forces forward slash behavior on any operating system"
+      }
+    ]
+  },
+  {
+    "id": "file-system-paths-09",
+    "topic": "file-system-paths",
+    "lesson": "watching-files-with-fs-watch",
+    "type": "single-choice",
+    "prompt": "Why do code editors often emit rename events in fs.watch instead of change events?",
+    "explanation": "Editors write to temporary files and perform atomic renames to prevent corruption when saving.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Editors constantly rename the project directory"
+      },
+      {
+        "id": "b",
+        "text": "Editors perform atomic saves by writing to temporary files and renaming them"
+      },
+      {
+        "id": "c",
+        "text": "fs.watch does not support change events"
+      },
+      {
+        "id": "d",
+        "text": "The operating system kernel corrupts file events"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "async-event-loop-01",
+    "topic": "async-event-loop",
+    "lesson": "error-first-callbacks",
+    "type": "single-choice",
+    "prompt": "In Node's error-first callback pattern, what is the value of the first parameter when an operation succeeds?",
+    "explanation": "On successful completion, the first parameter (err) is null or undefined.",
+    "options": [
+      {
+        "id": "a",
+        "text": "null or undefined"
+      },
+      {
+        "id": "b",
+        "text": "true"
+      },
+      {
+        "id": "c",
+        "text": "The returned data"
+      },
+      {
+        "id": "d",
+        "text": "0"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "async-event-loop-02",
+    "topic": "async-event-loop",
+    "lesson": "promises-and-async-await",
+    "type": "single-choice",
+    "prompt": "What does an async function always return in JavaScript?",
+    "explanation": "An async function always wraps its return value in a Promise.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A synchronous value"
+      },
+      {
+        "id": "b",
+        "text": "A Promise"
+      },
+      {
+        "id": "c",
+        "text": "An EventEmitter"
+      },
+      {
+        "id": "d",
+        "text": "A callback function"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "async-event-loop-03",
+    "topic": "async-event-loop",
+    "lesson": "util-promisify-bridge",
+    "type": "fill-blank",
+    "prompt": "Which function from the built-in node:util module converts error-first callbacks into Promise-returning functions?",
+    "explanation": "util.promisify wraps standard Node callbacks into native Promises.",
+    "answer": [
+      "promisify",
+      "util.promisify"
+    ]
+  },
+  {
+    "id": "async-event-loop-04",
+    "topic": "async-event-loop",
+    "lesson": "concurrent-promises-all-settled",
+    "type": "single-choice",
+    "prompt": "How does Promise.allSettled differ from Promise.all when one promise fails?",
+    "explanation": "Promise.all fails immediately on first error, while Promise.allSettled waits for all promises to finish.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Promise.allSettled rejects immediately"
+      },
+      {
+        "id": "b",
+        "text": "Promise.allSettled waits for all promises to finish and never rejects"
+      },
+      {
+        "id": "c",
+        "text": "Promise.allSettled cancels all other running operations"
+      },
+      {
+        "id": "d",
+        "text": "Promise.allSettled is only available in browsers"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "async-event-loop-05",
+    "topic": "async-event-loop",
+    "lesson": "unhandled-promise-rejections",
+    "type": "single-choice",
+    "prompt": "What is the default behavior in modern Node.js when an unhandled Promise rejection occurs?",
+    "explanation": "Modern Node treats unhandled rejections as fatal errors and terminates the process with exit code 1.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It logs a quiet warning and keeps running"
+      },
+      {
+        "id": "b",
+        "text": "It terminates the process with exit code 1"
+      },
+      {
+        "id": "c",
+        "text": "It retries the operation three times"
+      },
+      {
+        "id": "d",
+        "text": "It ignores the rejection completely"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "async-event-loop-06",
+    "topic": "async-event-loop",
+    "lesson": "event-loop-phases-overview",
+    "type": "ordering",
+    "prompt": "Order the four primary phases of the libuv event loop from first to last in a single tick.",
+    "explanation": "The loop executes Timers, Pending Callbacks, Poll (I/O), and Check (setImmediate).",
+    "items": [
+      {
+        "id": "timers",
+        "text": "Timers phase (setTimeout, setInterval)"
+      },
+      {
+        "id": "pending",
+        "text": "Pending callbacks phase"
+      },
+      {
+        "id": "poll",
+        "text": "Poll phase (I/O callbacks)"
+      },
+      {
+        "id": "check",
+        "text": "Check phase (setImmediate)"
+      }
+    ],
+    "answer": [
+      "timers",
+      "pending",
+      "poll",
+      "check"
+    ]
+  },
+  {
+    "id": "async-event-loop-07",
+    "topic": "async-event-loop",
+    "lesson": "libuv-thread-pool",
+    "type": "single-choice",
+    "prompt": "Which category of asynchronous I/O does NOT use libuv's background thread pool?",
+    "explanation": "Network sockets use direct OS kernel polling (epoll/kqueue) and do not use the thread pool.",
+    "options": [
+      {
+        "id": "a",
+        "text": "File system operations (fs.readFile)"
+      },
+      {
+        "id": "b",
+        "text": "Cryptographic hashing (crypto.pbkdf2)"
+      },
+      {
+        "id": "c",
+        "text": "Network TCP and HTTP sockets"
+      },
+      {
+        "id": "d",
+        "text": "DNS lookups (dns.lookup)"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "async-event-loop-08",
+    "topic": "async-event-loop",
+    "lesson": "microtasks-nexttick-vs-promisemicrotask",
+    "type": "single-choice",
+    "prompt": "Which queue executes with the highest priority immediately after the synchronous call stack empties?",
+    "explanation": "process.nextTick has the highest priority and drains before Promise microtasks.",
+    "options": [
+      {
+        "id": "a",
+        "text": "process.nextTick queue"
+      },
+      {
+        "id": "b",
+        "text": "Promise microtask queue"
+      },
+      {
+        "id": "c",
+        "text": "Timers queue (setTimeout)"
+      },
+      {
+        "id": "d",
+        "text": "Check queue (setImmediate)"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "async-event-loop-09",
+    "topic": "async-event-loop",
+    "lesson": "setimmediate-vs-settimeout",
+    "type": "single-choice",
+    "prompt": "Inside an asynchronous I/O callback, which timer is guaranteed to execute first?",
+    "explanation": "Inside an I/O callback (poll phase), setImmediate runs next in the Check phase before Timers in the next tick.",
+    "options": [
+      {
+        "id": "a",
+        "text": "setImmediate()"
+      },
+      {
+        "id": "b",
+        "text": "setTimeout(..., 0)"
+      },
+      {
+        "id": "c",
+        "text": "The order is always random"
+      },
+      {
+        "id": "d",
+        "text": "Neither can run inside I/O"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "async-event-loop-10",
+    "topic": "async-event-loop",
+    "lesson": "blocking-the-event-loop-pitfall",
+    "type": "multiple-choice",
+    "prompt": "Which operations can block Node's main event loop and degrade server throughput?",
+    "explanation": "Heavy synchronous crypto, massive JSON parsing, and unconstrained regular expressions block the single thread.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Synchronous cryptographic hashing (pbkdf2Sync)"
+      },
+      {
+        "id": "b",
+        "text": "Parsing massive 200MB JSON strings synchronously"
+      },
+      {
+        "id": "c",
+        "text": "Asynchronous streaming with pipeline()"
+      },
+      {
+        "id": "d",
+        "text": "Complex regular expressions susceptible to catastrophic backtracking (ReDoS)"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "events-eventemitter-01",
+    "topic": "events-eventemitter",
+    "lesson": "eventemitter-fundamentals",
+    "type": "single-choice",
+    "prompt": "How are event listeners executed by default when emitter.emit() is called?",
+    "explanation": "EventEmitter executes all registered listeners synchronously in registration order.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Asynchronously on a background worker thread"
+      },
+      {
+        "id": "b",
+        "text": "Synchronously on the main thread in the order they were registered"
+      },
+      {
+        "id": "c",
+        "text": "In random order after a 100ms delay"
+      },
+      {
+        "id": "d",
+        "text": "Parallelized across all available CPU cores"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "events-eventemitter-02",
+    "topic": "events-eventemitter",
+    "lesson": "listening-with-on-and-once",
+    "type": "single-choice",
+    "prompt": "How does emitter.once() behave differently from emitter.on()?",
+    "explanation": "emitter.once() registers a listener that triggers on the next emission and automatically removes itself.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It only listens to the error event"
+      },
+      {
+        "id": "b",
+        "text": "It invokes the listener once and unsubscribes immediately"
+      },
+      {
+        "id": "c",
+        "text": "It runs in the browser only"
+      },
+      {
+        "id": "d",
+        "text": "It runs once per hour"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "events-eventemitter-03",
+    "topic": "events-eventemitter",
+    "lesson": "emitting-custom-events",
+    "type": "single-choice",
+    "prompt": "What does emitter.emit() return if at least one listener was registered for that event?",
+    "explanation": "emit() returns true if listeners were invoked, and false if no listeners were attached.",
+    "options": [
+      {
+        "id": "a",
+        "text": "true"
+      },
+      {
+        "id": "b",
+        "text": "false"
+      },
+      {
+        "id": "c",
+        "text": "undefined"
+      },
+      {
+        "id": "d",
+        "text": "The return value of the listener"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "events-eventemitter-04",
+    "topic": "events-eventemitter",
+    "lesson": "handling-the-error-event",
+    "type": "single-choice",
+    "prompt": "What happens if an EventEmitter emits an 'error' event with zero listeners attached?",
+    "explanation": "An unhandled error event throws an uncaught exception and crashes the Node.js process.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is silently ignored"
+      },
+      {
+        "id": "b",
+        "text": "It throws an unhandled exception and crashes the process"
+      },
+      {
+        "id": "c",
+        "text": "It writes a message to console.log"
+      },
+      {
+        "id": "d",
+        "text": "It retries the event three times"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "events-eventemitter-05",
+    "topic": "events-eventemitter",
+    "lesson": "removing-listeners-and-cleanup",
+    "type": "single-choice",
+    "prompt": "Why does emitter.off('data', (d) => ...) with an anonymous arrow function fail to remove a listener?",
+    "explanation": "The arrow function passed to off() has a different memory reference than the function passed to on().",
+    "options": [
+      {
+        "id": "a",
+        "text": "Arrow functions are forbidden in Node.js"
+      },
+      {
+        "id": "b",
+        "text": "Anonymous functions have distinct memory identities; off() requires the exact same reference"
+      },
+      {
+        "id": "c",
+        "text": "emitter.off only works on CommonJS modules"
+      },
+      {
+        "id": "d",
+        "text": "The data event cannot be removed"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "events-eventemitter-06",
+    "topic": "events-eventemitter",
+    "lesson": "preventing-memory-leaks-maxlisteners",
+    "type": "fill-blank",
+    "prompt": "What is the default maximum number of listeners allowed on an EventEmitter before a warning is logged?",
+    "explanation": "The default max listeners threshold is 10.",
+    "answer": [
+      "10"
+    ]
+  },
+  {
+    "id": "events-eventemitter-07",
+    "topic": "events-eventemitter",
+    "lesson": "inheriting-from-eventemitter",
+    "type": "single-choice",
+    "prompt": "What must you call inside the constructor of a class extending EventEmitter?",
+    "explanation": "You must invoke super() to initialize EventEmitter's internal state and listener tables.",
+    "options": [
+      {
+        "id": "a",
+        "text": "this.init()"
+      },
+      {
+        "id": "b",
+        "text": "super()"
+      },
+      {
+        "id": "c",
+        "text": "EventEmitter.call()"
+      },
+      {
+        "id": "d",
+        "text": "process.init()"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "events-eventemitter-08",
+    "topic": "events-eventemitter",
+    "lesson": "async-iteration-with-events-on",
+    "type": "single-choice",
+    "prompt": "How can you cleanly break out of a for await...of loop consuming events.on()?",
+    "explanation": "Passing an AbortSignal from an AbortController cancels the listener and cleanly exits the loop.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Triggering an AbortSignal from an AbortController"
+      },
+      {
+        "id": "b",
+        "text": "Deleting the EventEmitter object"
+      },
+      {
+        "id": "c",
+        "text": "Closing the terminal"
+      },
+      {
+        "id": "d",
+        "text": "Calling process.exit()"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "buffers-binary-data-01",
+    "topic": "buffers-binary-data",
+    "lesson": "buffer-alloc-vs-allocunsafe",
+    "type": "single-choice",
+    "prompt": "Why is Buffer.alloc() preferred over Buffer.allocUnsafe() for general use?",
+    "explanation": "Buffer.alloc() zero-fills the memory, preventing sensitive residual data from leaking.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It zero-fills memory to prevent sensitive data leaks"
+      },
+      {
+        "id": "b",
+        "text": "It runs three times faster"
+      },
+      {
+        "id": "c",
+        "text": "It can only store numbers"
+      },
+      {
+        "id": "d",
+        "text": "It allocates memory on the GPU"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "buffers-binary-data-02",
+    "topic": "buffers-binary-data",
+    "lesson": "buffer-from-strings-and-arrays",
+    "type": "single-choice",
+    "prompt": "What happens to numbers greater than 255 passed to Buffer.from([number])?",
+    "explanation": "Each number is masked to an 8-bit unsigned integer (n & 255), so 256 wraps to 0.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An exception is thrown"
+      },
+      {
+        "id": "b",
+        "text": "The number overflows and is masked to an 8-bit unsigned integer (n & 255)"
+      },
+      {
+        "id": "c",
+        "text": "It allocates 16 bytes automatically"
+      },
+      {
+        "id": "d",
+        "text": "It is rounded down to 255"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "buffers-binary-data-03",
+    "topic": "buffers-binary-data",
+    "lesson": "character-encodings-utf8-hex-base64",
+    "type": "match-pair",
+    "prompt": "Match each character encoding to its description.",
+    "explanation": "utf8 is standard variable-length Unicode, hex uses pairs of hexadecimal digits, and base64 encodes binary for ASCII channels.",
+    "pairs": [
+      {
+        "left": "utf8",
+        "right": "Standard variable-length Unicode encoding (1 to 4 bytes)"
+      },
+      {
+        "left": "hex",
+        "right": "Encodes each byte as two hexadecimal characters"
+      },
+      {
+        "left": "base64",
+        "right": "Encodes binary into 64 ASCII characters for headers and URLs"
+      },
+      {
+        "left": "latin1",
+        "right": "One-byte-per-character ISO-8859-1 encoding"
+      }
+    ]
+  },
+  {
+    "id": "buffers-binary-data-04",
+    "topic": "buffers-binary-data",
+    "lesson": "slicing-vs-copying-buffers",
+    "type": "single-choice",
+    "prompt": "What happens when you modify a byte in a buffer returned by buf.subarray()?",
+    "explanation": "buf.subarray() shares underlying memory, so modifying the subarray directly mutates the parent buffer.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the subarray changes; parent is unaffected"
+      },
+      {
+        "id": "b",
+        "text": "The parent buffer is also mutated because memory is shared"
+      },
+      {
+        "id": "c",
+        "text": "A TypeError is thrown because subarrays are read-only"
+      },
+      {
+        "id": "d",
+        "text": "The buffer is deleted"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "buffers-binary-data-05",
+    "topic": "buffers-binary-data",
+    "lesson": "combining-buffers-with-concat",
+    "type": "fill-blank",
+    "prompt": "Which static Buffer method combines an array of Buffer chunks into a single contiguous Buffer?",
+    "explanation": "Buffer.concat(chunks, totalLength) concatenates multiple Buffer instances.",
+    "answer": [
+      "concat",
+      "Buffer.concat"
+    ]
+  },
+  {
+    "id": "buffers-binary-data-06",
+    "topic": "buffers-binary-data",
+    "lesson": "buffer-to-string-decoding",
+    "type": "single-choice",
+    "prompt": "What problem does StringDecoder solve when reading stream chunks?",
+    "explanation": "StringDecoder buffers incomplete multi-byte Unicode characters across chunk boundaries to prevent corruption.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It compresses text to save memory"
+      },
+      {
+        "id": "b",
+        "text": "It buffers incomplete multi-byte UTF-8 sequences split across chunks"
+      },
+      {
+        "id": "c",
+        "text": "It translates English into Spanish"
+      },
+      {
+        "id": "d",
+        "text": "It prevents SQL injection"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "buffers-binary-data-07",
+    "topic": "buffers-binary-data",
+    "lesson": "typedarrays-and-uint8array-interop",
+    "type": "single-choice",
+    "prompt": "Which standard JavaScript TypedArray does Node.js Buffer inherit from?",
+    "explanation": "Node.js Buffer directly extends Uint8Array.prototype.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Uint8Array"
+      },
+      {
+        "id": "b",
+        "text": "Int32Array"
+      },
+      {
+        "id": "c",
+        "text": "Float64Array"
+      },
+      {
+        "id": "d",
+        "text": "DataView"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "buffers-binary-data-08",
+    "topic": "buffers-binary-data",
+    "lesson": "buffer-byte-length-vs-string-length",
+    "type": "single-choice",
+    "prompt": "Why should you use Buffer.byteLength() instead of string.length for Content-Length headers?",
+    "explanation": "string.length counts UTF-16 code units, which is smaller than actual UTF-8 byte count for emojis or non-ASCII characters.",
+    "options": [
+      {
+        "id": "a",
+        "text": "string.length is deprecated in Node"
+      },
+      {
+        "id": "b",
+        "text": "Multibyte characters occupy more bytes than their character length, causing truncation"
+      },
+      {
+        "id": "c",
+        "text": "Buffer.byteLength converts text into uppercase"
+      },
+      {
+        "id": "d",
+        "text": "Web browsers reject string.length"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-01",
+    "topic": "streams-pipelines",
+    "lesson": "readable-streams-and-data-event",
+    "type": "single-choice",
+    "prompt": "Which event emits individual chunks of incoming data on a Readable stream in flowing mode?",
+    "explanation": "The 'data' event fires whenever a new chunk is ready for consumption.",
+    "options": [
+      {
+        "id": "a",
+        "text": "'chunk'"
+      },
+      {
+        "id": "b",
+        "text": "'data'"
+      },
+      {
+        "id": "c",
+        "text": "'message'"
+      },
+      {
+        "id": "d",
+        "text": "'read'"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-02",
+    "topic": "streams-pipelines",
+    "lesson": "writable-streams-and-end",
+    "type": "single-choice",
+    "prompt": "What method must you call to signal that no more data will be written to a Writable stream?",
+    "explanation": "Calling writable.end() signals that writing has finished and triggers stream completion.",
+    "options": [
+      {
+        "id": "a",
+        "text": "writable.close()"
+      },
+      {
+        "id": "b",
+        "text": "writable.end()"
+      },
+      {
+        "id": "c",
+        "text": "writable.stop()"
+      },
+      {
+        "id": "d",
+        "text": "writable.destroy()"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-03",
+    "topic": "streams-pipelines",
+    "lesson": "understanding-backpressure",
+    "type": "single-choice",
+    "prompt": "What does a return value of false from writable.write(chunk) indicate?",
+    "explanation": "A false return value indicates the internal buffer is full and the producer should pause writing until 'drain' fires.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The write failed with a fatal disk error"
+      },
+      {
+        "id": "b",
+        "text": "The internal buffer has reached highWaterMark; the producer should pause"
+      },
+      {
+        "id": "c",
+        "text": "The stream has closed permanently"
+      },
+      {
+        "id": "d",
+        "text": "The file was deleted"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-04",
+    "topic": "streams-pipelines",
+    "lesson": "safe-streaming-with-pipeline",
+    "type": "single-choice",
+    "prompt": "Why is stream.pipeline() preferred over readable.pipe()?",
+    "explanation": "stream.pipeline() coordinates errors and automatically destroys all connected streams if any stream fails.",
+    "options": [
+      {
+        "id": "a",
+        "text": "pipeline() is faster at compressing files"
+      },
+      {
+        "id": "b",
+        "text": "pipeline() handles errors properly and guarantees clean destruction of all streams"
+      },
+      {
+        "id": "c",
+        "text": "pipeline() only works with text files"
+      },
+      {
+        "id": "d",
+        "text": "pipe() is deprecated and throws runtime errors"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-05",
+    "topic": "streams-pipelines",
+    "lesson": "pipe-vs-pipeline-cleanup",
+    "type": "single-choice",
+    "prompt": "What happens to destination streams in legacy readable.pipe(destination) if the source errors?",
+    "explanation": "Legacy .pipe() does not close destination streams when a source errors, causing resource leaks.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are automatically closed and destroyed"
+      },
+      {
+        "id": "b",
+        "text": "They remain open and hanging, causing memory and file descriptor leaks"
+      },
+      {
+        "id": "c",
+        "text": "They retry the read operation three times"
+      },
+      {
+        "id": "d",
+        "text": "The process exits with code 0"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-06",
+    "topic": "streams-pipelines",
+    "lesson": "creating-transform-streams",
+    "type": "fill-blank",
+    "prompt": "Which method must you implement when subclassing Transform to process incoming chunks?",
+    "explanation": "Subclasses of Transform implement the _transform(chunk, encoding, callback) method.",
+    "answer": [
+      "_transform"
+    ]
+  },
+  {
+    "id": "streams-pipelines-07",
+    "topic": "streams-pipelines",
+    "lesson": "streaming-file-copies",
+    "type": "single-choice",
+    "prompt": "Why does streaming a 10 GB file with createReadStream consume only about 30 MB of RAM?",
+    "explanation": "Streams read data in small fixed-size chunks (e.g. 64 KB) and free them immediately after writing.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The file is compressed automatically to 30 MB"
+      },
+      {
+        "id": "b",
+        "text": "Data is processed in small sequential chunks rather than buffering the entire file"
+      },
+      {
+        "id": "c",
+        "text": "V8 swaps memory to the GPU"
+      },
+      {
+        "id": "d",
+        "text": "Node skips 90% of the file data"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "streams-pipelines-08",
+    "topic": "streams-pipelines",
+    "lesson": "async-iteration-over-readable-streams",
+    "type": "single-choice",
+    "prompt": "What happens when you break out of a for await...of loop reading a stream early?",
+    "explanation": "Breaking out of the loop invokes the iterator return method, which safely destroys the stream.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The stream hangs open forever"
+      },
+      {
+        "id": "b",
+        "text": "The stream is automatically destroyed and resources are released cleanly"
+      },
+      {
+        "id": "c",
+        "text": "A syntax error is thrown"
+      },
+      {
+        "id": "d",
+        "text": "The file on disk is deleted"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "http-networking-01",
+    "topic": "http-networking",
+    "lesson": "creating-an-http-server",
+    "type": "single-choice",
+    "prompt": "What stream types are req and res in Node's http.createServer callback?",
+    "explanation": "req is a Readable stream representing incoming client data, and res is a Writable stream for outgoing response bytes.",
+    "options": [
+      {
+        "id": "a",
+        "text": "req is Writable, res is Readable"
+      },
+      {
+        "id": "b",
+        "text": "req is a Readable stream; res is a Writable stream"
+      },
+      {
+        "id": "c",
+        "text": "Both are synchronous EventEmitters"
+      },
+      {
+        "id": "d",
+        "text": "Both are Web Workers"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "http-networking-02",
+    "topic": "http-networking",
+    "lesson": "reading-request-method-and-url",
+    "type": "single-choice",
+    "prompt": "How does Node normalize header keys inside req.headers?",
+    "explanation": "Node converts all incoming header keys to lowercase to ensure case-insensitive consistency.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It converts them to uppercase"
+      },
+      {
+        "id": "b",
+        "text": "It normalizes all header keys to lowercase"
+      },
+      {
+        "id": "c",
+        "text": "It leaves them exactly as sent by the client"
+      },
+      {
+        "id": "d",
+        "text": "It hashes them with MD5"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "http-networking-03",
+    "topic": "http-networking",
+    "lesson": "writing-http-headers-and-status",
+    "type": "single-choice",
+    "prompt": "What error occurs if you attempt to call res.setHeader() after calling res.end()?",
+    "explanation": "Setting headers after they have already been flushed to the network socket throws ERR_HTTP_HEADERS_SENT.",
+    "options": [
+      {
+        "id": "a",
+        "text": "ERR_STREAM_WRITE_AFTER_END"
+      },
+      {
+        "id": "b",
+        "text": "ERR_HTTP_HEADERS_SENT"
+      },
+      {
+        "id": "c",
+        "text": "ENOENT"
+      },
+      {
+        "id": "d",
+        "text": "ECONNRESET"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "http-networking-04",
+    "topic": "http-networking",
+    "lesson": "reading-request-body-chunks",
+    "type": "single-choice",
+    "prompt": "Why must you assemble incoming request body chunks inside the 'end' event handler?",
+    "explanation": "Because req is a stream, data arrives in multiple chunks and is only fully available once 'end' fires.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Payloads arrive in multiple stream chunks over time until the stream closes"
+      },
+      {
+        "id": "b",
+        "text": "The end event encrypts the data"
+      },
+      {
+        "id": "c",
+        "text": "Node does not support JSON"
+      },
+      {
+        "id": "d",
+        "text": "The end event is only used for GET requests"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "http-networking-05",
+    "topic": "http-networking",
+    "lesson": "parsing-url-and-query-strings",
+    "type": "fill-blank",
+    "prompt": "Which property on a WHATWG URL object returns the clean path without search parameters?",
+    "explanation": "The pathname property contains the path without query string parameters.",
+    "answer": [
+      "pathname",
+      "url.pathname"
+    ]
+  },
+  {
+    "id": "http-networking-06",
+    "topic": "http-networking",
+    "lesson": "serving-json-responses",
+    "type": "single-choice",
+    "prompt": "Which Content-Type header value informs clients that the response contains JSON data?",
+    "explanation": "The standard MIME type for JSON payloads is application/json.",
+    "options": [
+      {
+        "id": "a",
+        "text": "text/html"
+      },
+      {
+        "id": "b",
+        "text": "application/json"
+      },
+      {
+        "id": "c",
+        "text": "text/plain"
+      },
+      {
+        "id": "d",
+        "text": "multipart/form-data"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "http-networking-07",
+    "topic": "http-networking",
+    "lesson": "routing-without-frameworks",
+    "type": "match-pair",
+    "prompt": "Match each HTTP method to its standard REST architectural purpose.",
+    "explanation": "GET retrieves resources, POST creates new entities, PUT replaces them, and DELETE removes them.",
+    "pairs": [
+      {
+        "left": "GET",
+        "right": "Retrieve an existing resource"
+      },
+      {
+        "left": "POST",
+        "right": "Create a new resource"
+      },
+      {
+        "left": "PUT",
+        "right": "Replace or update an existing resource"
+      },
+      {
+        "left": "DELETE",
+        "right": "Remove a specified resource"
+      }
+    ]
+  },
+  {
+    "id": "http-networking-08",
+    "topic": "http-networking",
+    "lesson": "http-server-cleanup-and-close",
+    "type": "single-choice",
+    "prompt": "What does server.closeIdleConnections() do during a graceful shutdown?",
+    "explanation": "It terminates persistent Keep-Alive connections that are currently idle, preventing shutdown hangs.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It reboots the server machine"
+      },
+      {
+        "id": "b",
+        "text": "It closes idle Keep-Alive sockets waiting for new requests"
+      },
+      {
+        "id": "c",
+        "text": "It cancels in-flight active database transactions"
+      },
+      {
+        "id": "d",
+        "text": "It deletes the node_modules folder"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-apis-express-01",
+    "topic": "web-apis-express",
+    "lesson": "express-app-setup",
+    "type": "single-choice",
+    "prompt": "What does the app.listen() method in Express do behind the scenes?",
+    "explanation": "app.listen() creates a native Node http.Server instance and binds it to the specified port.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It compiles TypeScript code to WebAssembly"
+      },
+      {
+        "id": "b",
+        "text": "It creates a native Node http.Server with app as handler and calls listen()"
+      },
+      {
+        "id": "c",
+        "text": "It launches a headless Google Chrome browser"
+      },
+      {
+        "id": "d",
+        "text": "It connects to a MongoDB database"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-apis-express-02",
+    "topic": "web-apis-express",
+    "lesson": "express-routing-and-verbs",
+    "type": "single-choice",
+    "prompt": "Which Express method corresponds to creating a new resource in REST conventions?",
+    "explanation": "app.post() maps to the HTTP POST verb used for resource creation.",
+    "options": [
+      {
+        "id": "a",
+        "text": "app.get()"
+      },
+      {
+        "id": "b",
+        "text": "app.post()"
+      },
+      {
+        "id": "c",
+        "text": "app.put()"
+      },
+      {
+        "id": "d",
+        "text": "app.delete()"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-apis-express-03",
+    "topic": "web-apis-express",
+    "lesson": "route-params-and-query-strings",
+    "type": "single-choice",
+    "prompt": "Given the route \"/items/:itemId\", where does Express expose the value of :itemId?",
+    "explanation": "Named route parameters are exposed on the req.params object as string values.",
+    "options": [
+      {
+        "id": "a",
+        "text": "req.query.itemId"
+      },
+      {
+        "id": "b",
+        "text": "req.params.itemId"
+      },
+      {
+        "id": "c",
+        "text": "req.body.itemId"
+      },
+      {
+        "id": "d",
+        "text": "req.headers.itemId"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-apis-express-04",
+    "topic": "web-apis-express",
+    "lesson": "middleware-pipeline-and-next",
+    "type": "single-choice",
+    "prompt": "What must a middleware function call to pass execution to the next handler in the chain?",
+    "explanation": "Calling next() hands control over to the subsequent middleware function.",
+    "options": [
+      {
+        "id": "a",
+        "text": "continue()"
+      },
+      {
+        "id": "b",
+        "text": "next()"
+      },
+      {
+        "id": "c",
+        "text": "res.pass()"
+      },
+      {
+        "id": "d",
+        "text": "req.forward()"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-apis-express-05",
+    "topic": "web-apis-express",
+    "lesson": "parsing-json-bodies-in-express",
+    "type": "fill-blank",
+    "prompt": "Which built-in Express middleware function decodes incoming JSON request bodies into req.body?",
+    "explanation": "express.json() parses incoming application/json payloads.",
+    "answer": [
+      "express.json",
+      "express.json()"
+    ]
+  },
+  {
+    "id": "web-apis-express-06",
+    "topic": "web-apis-express",
+    "lesson": "centralized-error-handling-middleware",
+    "type": "single-choice",
+    "prompt": "How many parameters must an Express centralized error-handling middleware function declare?",
+    "explanation": "Express requires exactly 4 parameters: (err, req, res, next) to recognize error middleware.",
+    "options": [
+      {
+        "id": "a",
+        "text": "2 parameters (req, res)"
+      },
+      {
+        "id": "b",
+        "text": "3 parameters (err, req, res)"
+      },
+      {
+        "id": "c",
+        "text": "4 parameters (err, req, res, next)"
+      },
+      {
+        "id": "d",
+        "text": "1 parameter (err)"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "web-apis-express-07",
+    "topic": "web-apis-express",
+    "lesson": "modular-routes-with-express-router",
+    "type": "single-choice",
+    "prompt": "Which option must you pass to express.Router() to access route parameters defined on parent mount paths?",
+    "explanation": "Passing { mergeParams: true } allows child routers to access parameters from parent paths.",
+    "options": [
+      {
+        "id": "a",
+        "text": "{ inherit: true }"
+      },
+      {
+        "id": "b",
+        "text": "{ mergeParams: true }"
+      },
+      {
+        "id": "c",
+        "text": "{ strict: true }"
+      },
+      {
+        "id": "d",
+        "text": "{ parent: true }"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-apis-express-08",
+    "topic": "web-apis-express",
+    "lesson": "express-async-error-handling",
+    "type": "single-choice",
+    "prompt": "Why do async route handlers in Express 4 require try/catch or an asyncHandler wrapper?",
+    "explanation": "Express 4 does not automatically catch rejected Promises from async functions, leading to unhandled rejections.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Async functions are not supported in JavaScript"
+      },
+      {
+        "id": "b",
+        "text": "Express 4 does not automatically catch rejected Promises from async handlers"
+      },
+      {
+        "id": "c",
+        "text": "Promises are slower than callbacks"
+      },
+      {
+        "id": "d",
+        "text": "Express 4 only runs on Windows"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-01",
+    "topic": "concurrency-processes",
+    "lesson": "worker-threads-for-cpu-tasks",
+    "type": "single-choice",
+    "prompt": "For which type of workload are Worker Threads specifically designed?",
+    "explanation": "Worker Threads are designed for heavy CPU-bound computation without blocking the main event loop.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Serving static HTML files"
+      },
+      {
+        "id": "b",
+        "text": "CPU-bound computation like cryptography, image processing, or data crunching"
+      },
+      {
+        "id": "c",
+        "text": "Making database queries"
+      },
+      {
+        "id": "d",
+        "text": "Reading small configuration files"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-02",
+    "topic": "concurrency-processes",
+    "lesson": "worker-thread-message-passing",
+    "type": "single-choice",
+    "prompt": "How is data transferred between the main thread and worker threads by default in postMessage()?",
+    "explanation": "Data is cloned using the Structured Clone Algorithm, ensuring both threads hold independent copies.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It passes direct pointers to shared memory"
+      },
+      {
+        "id": "b",
+        "text": "It clones data using the Structured Clone Algorithm"
+      },
+      {
+        "id": "c",
+        "text": "It converts all objects to XML"
+      },
+      {
+        "id": "d",
+        "text": "It writes data to temporary disk files"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-03",
+    "topic": "concurrency-processes",
+    "lesson": "sharedarraybuffer-and-atomics",
+    "type": "single-choice",
+    "prompt": "Why must you use the Atomics object when modifying a SharedArrayBuffer across threads?",
+    "explanation": "Atomics ensures memory operations happen indivisibly, preventing race conditions and data corruption.",
+    "options": [
+      {
+        "id": "a",
+        "text": "To encrypt data in transit"
+      },
+      {
+        "id": "b",
+        "text": "To perform indivisible, thread-safe memory operations and prevent race conditions"
+      },
+      {
+        "id": "c",
+        "text": "To compress the memory array"
+      },
+      {
+        "id": "d",
+        "text": "To convert numbers to strings"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-04",
+    "topic": "concurrency-processes",
+    "lesson": "child-process-spawn-streaming",
+    "type": "single-choice",
+    "prompt": "What stream type are child.stdout and child.stderr on a spawned ChildProcess?",
+    "explanation": "child.stdout and child.stderr are standard Node.js Readable streams that emit data chunks in real time.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Writable streams"
+      },
+      {
+        "id": "b",
+        "text": "Readable streams"
+      },
+      {
+        "id": "c",
+        "text": "Synchronous arrays"
+      },
+      {
+        "id": "d",
+        "text": "WebSockets"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-05",
+    "topic": "concurrency-processes",
+    "lesson": "child-process-exec-vs-execfile",
+    "type": "single-choice",
+    "prompt": "What happens if a command executed via exec() outputs more data than maxBuffer (default 1 MB)?",
+    "explanation": "Node terminates the child process and throws an ERR_CHILD_PROCESS_STDIO_MAXBUFFER error.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The extra output is saved to disk"
+      },
+      {
+        "id": "b",
+        "text": "Node terminates the process with a maxBuffer exceeded error"
+      },
+      {
+        "id": "c",
+        "text": "The buffer automatically doubles in size infinitely"
+      },
+      {
+        "id": "d",
+        "text": "Output is silently truncated"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-06",
+    "topic": "concurrency-processes",
+    "lesson": "forking-node-processes-with-ipc",
+    "type": "fill-blank",
+    "prompt": "Which method in child_process spawns a new Node.js process with a built-in IPC channel?",
+    "explanation": "child_process.fork() spawns Node processes with integrated inter-process communication.",
+    "answer": [
+      "fork",
+      "child_process.fork"
+    ]
+  },
+  {
+    "id": "concurrency-processes-07",
+    "topic": "concurrency-processes",
+    "lesson": "command-injection-risks-in-exec",
+    "type": "single-choice",
+    "prompt": "Why does passing arguments as an array to execFile prevent command injection attacks?",
+    "explanation": "The kernel treats array items strictly as data arguments rather than shell code, ignoring shell metacharacters.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Node deletes all punctuation characters"
+      },
+      {
+        "id": "b",
+        "text": "Arguments bypass the shell completely and are passed directly to the binary as data"
+      },
+      {
+        "id": "c",
+        "text": "execFile runs with read-only permissions"
+      },
+      {
+        "id": "d",
+        "text": "execFile executes code inside a WebAssembly sandbox"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "concurrency-processes-08",
+    "topic": "concurrency-processes",
+    "lesson": "managing-child-process-lifecycles",
+    "type": "single-choice",
+    "prompt": "Which POSIX signal terminates an unresponsive child process immediately without allowing cleanup?",
+    "explanation": "SIGKILL forcefully and immediately terminates a process at the kernel level.",
+    "options": [
+      {
+        "id": "a",
+        "text": "SIGINT"
+      },
+      {
+        "id": "b",
+        "text": "SIGTERM"
+      },
+      {
+        "id": "c",
+        "text": "SIGKILL"
+      },
+      {
+        "id": "d",
+        "text": "SIGUSR1"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "testing-tooling-production-01",
+    "topic": "testing-tooling-production",
+    "lesson": "parsing-cli-flags-with-parseargs",
+    "type": "single-choice",
+    "prompt": "Which built-in module in modern Node.js provides native CLI argument parsing?",
+    "explanation": "node:util includes the parseArgs function for parsing command-line flags and options.",
+    "options": [
+      {
+        "id": "a",
+        "text": "node:cli"
+      },
+      {
+        "id": "b",
+        "text": "node:util"
+      },
+      {
+        "id": "c",
+        "text": "node:process"
+      },
+      {
+        "id": "d",
+        "text": "node:args"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-02",
+    "topic": "testing-tooling-production",
+    "lesson": "creating-executable-cli-binaries",
+    "type": "fill-blank",
+    "prompt": "What shebang string must be on line 1 of an executable Node.js CLI script?",
+    "explanation": "#!/usr/bin/env node directs operating systems to execute the script with the node binary.",
+    "answer": [
+      "#!/usr/bin/env node"
+    ]
+  },
+  {
+    "id": "testing-tooling-production-03",
+    "topic": "testing-tooling-production",
+    "lesson": "testing-with-node-test-runner",
+    "type": "single-choice",
+    "prompt": "Which CLI flag runs native test suites in Node.js?",
+    "explanation": "Running node --test executes test discovery and runs matching test files.",
+    "options": [
+      {
+        "id": "a",
+        "text": "node --run-tests"
+      },
+      {
+        "id": "b",
+        "text": "node --test"
+      },
+      {
+        "id": "c",
+        "text": "node --jest"
+      },
+      {
+        "id": "d",
+        "text": "node --spec"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-04",
+    "topic": "testing-tooling-production",
+    "lesson": "assertions-with-node-assert",
+    "type": "single-choice",
+    "prompt": "Why should you import assertions from node:assert/strict instead of node:assert?",
+    "explanation": "The strict assert subpath enforces strict (===) equality rather than loose (==) coercion.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It enforces strict (===) type and value equality"
+      },
+      {
+        "id": "b",
+        "text": "It runs on worker threads"
+      },
+      {
+        "id": "c",
+        "text": "It only tests numbers"
+      },
+      {
+        "id": "d",
+        "text": "It deletes failed tests"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "testing-tooling-production-05",
+    "topic": "testing-tooling-production",
+    "lesson": "test-mocking-and-timers",
+    "type": "single-choice",
+    "prompt": "How can you fast-forward timers by 5 seconds in node:test mock timers?",
+    "explanation": "Calling t.mock.timers.tick(5000) advances simulated time by 5,000 milliseconds instantly.",
+    "options": [
+      {
+        "id": "a",
+        "text": "t.mock.timers.tick(5000)"
+      },
+      {
+        "id": "b",
+        "text": "process.sleep(5000)"
+      },
+      {
+        "id": "c",
+        "text": "setTimeout.fastForward(5000)"
+      },
+      {
+        "id": "d",
+        "text": "clock.skip(5000)"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "testing-tooling-production-06",
+    "topic": "testing-tooling-production",
+    "lesson": "debugging-with-node-inspector",
+    "type": "single-choice",
+    "prompt": "Which flag pauses script execution on line 1 until a debugger connects?",
+    "explanation": "node --inspect-brk pauses execution at the very beginning of the script until attached.",
+    "options": [
+      {
+        "id": "a",
+        "text": "--inspect"
+      },
+      {
+        "id": "b",
+        "text": "--inspect-brk"
+      },
+      {
+        "id": "c",
+        "text": "--pause"
+      },
+      {
+        "id": "d",
+        "text": "--debug-all"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-07",
+    "topic": "testing-tooling-production",
+    "lesson": "measuring-performance-with-perf-hooks",
+    "type": "single-choice",
+    "prompt": "Why is performance.now() preferred over Date.now() for benchmarking execution time?",
+    "explanation": "performance.now() is monotonic and provides sub-millisecond microsecond resolution.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Date.now() only works on Windows"
+      },
+      {
+        "id": "b",
+        "text": "performance.now() is monotonic and provides sub-millisecond precision"
+      },
+      {
+        "id": "c",
+        "text": "performance.now() formats time in Roman numerals"
+      },
+      {
+        "id": "d",
+        "text": "Date.now() requires an internet connection"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-08",
+    "topic": "testing-tooling-production",
+    "lesson": "preventing-redos-and-prototype-pollution",
+    "type": "single-choice",
+    "prompt": "How can you create a clean dictionary object completely immune to prototype pollution?",
+    "explanation": "Object.create(null) creates an object with no prototype (__proto__ has no special meaning).",
+    "options": [
+      {
+        "id": "a",
+        "text": "const obj = {}"
+      },
+      {
+        "id": "b",
+        "text": "const obj = Object.create(null)"
+      },
+      {
+        "id": "c",
+        "text": "const obj = new Map()"
+      },
+      {
+        "id": "d",
+        "text": "const obj = Object.freeze({})"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-09",
+    "topic": "testing-tooling-production",
+    "lesson": "node-permission-model",
+    "type": "single-choice",
+    "prompt": "Which runtime flag enables Node.js's experimental permission model sandbox?",
+    "explanation": "The --permission flag activates capability-based access control.",
+    "options": [
+      {
+        "id": "a",
+        "text": "--sandbox"
+      },
+      {
+        "id": "b",
+        "text": "--permission"
+      },
+      {
+        "id": "c",
+        "text": "--secure-mode"
+      },
+      {
+        "id": "d",
+        "text": "--jail"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-10",
+    "topic": "testing-tooling-production",
+    "lesson": "environment-config-and-node-env",
+    "type": "multiple-choice",
+    "prompt": "What happens when NODE_ENV is set to \"production\"?",
+    "explanation": "View compilation is cached, error stacks are sanitized, and frameworks run fast-path optimizations.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Express caches compiled view templates in memory"
+      },
+      {
+        "id": "b",
+        "text": "Verbose debug stack traces are hidden from clients for security"
+      },
+      {
+        "id": "c",
+        "text": "Node deletes all files on disk"
+      },
+      {
+        "id": "d",
+        "text": "Development runtime validations are skipped for higher throughput"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "testing-tooling-production-11",
+    "topic": "testing-tooling-production",
+    "lesson": "graceful-shutdown-patterns",
+    "type": "single-choice",
+    "prompt": "What is the first step in a graceful HTTP server shutdown sequence?",
+    "explanation": "Calling server.close() stops accepting new connections while active requests finish.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Killing all processes immediately with SIGKILL"
+      },
+      {
+        "id": "b",
+        "text": "Calling server.close() to stop accepting new client connections"
+      },
+      {
+        "id": "c",
+        "text": "Deleting the database tables"
+      },
+      {
+        "id": "d",
+        "text": "Rebooting the host server"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "testing-tooling-production-12",
+    "topic": "testing-tooling-production",
+    "lesson": "containerizing-node-with-docker",
+    "type": "match-pair",
+    "prompt": "Match each Docker production practice to its security or operational benefit.",
+    "explanation": "Multi-stage builds reduce size, non-root users prevent breakouts, and dumb-init forwards signals.",
+    "pairs": [
+      {
+        "left": "USER node",
+        "right": "Prevents container breakout vulnerabilities by avoiding root"
+      },
+      {
+        "left": "Multi-stage build",
+        "right": "Keeps final image lean by leaving build tools behind"
+      },
+      {
+        "left": "dumb-init",
+        "right": "Properly forwards SIGTERM signals to Node for graceful shutdown"
+      },
+      {
+        "left": ".dockerignore",
+        "right": "Prevents copying local host node_modules into Linux containers"
+      }
+    ]
+  }
+]

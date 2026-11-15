@@ -1,0 +1,74 @@
+[
+  {
+    "id": "runtime-architecture",
+    "title": "Runtime & Architecture",
+    "blurb": "Understand Google V8, libuv, single-threaded execution, the REPL, and release schedules.",
+    "order": 1
+  },
+  {
+    "id": "modules-packages",
+    "title": "Modules & Packages",
+    "blurb": "Organize code with CommonJS and ES Modules, configure package.json, and manage dependencies with npm.",
+    "order": 2
+  },
+  {
+    "id": "globals-process-os",
+    "title": "Globals, Process & OS",
+    "blurb": "Inspect process environment and arguments, manage exit codes, and query system hardware.",
+    "order": 3
+  },
+  {
+    "id": "file-system-paths",
+    "title": "File System & Paths",
+    "blurb": "Manipulate files and directories using fs/promises, synchronous utilities, and the path module.",
+    "order": 4
+  },
+  {
+    "id": "async-event-loop",
+    "title": "Async Flow & Event Loop",
+    "blurb": "Master callbacks, Promises, async/await, microtasks, and the phases of the libuv event loop.",
+    "order": 5
+  },
+  {
+    "id": "events-eventemitter",
+    "title": "Events & EventEmitter",
+    "blurb": "Emit and listen to custom events, manage listener lifecycles, and handle error events safely.",
+    "order": 6
+  },
+  {
+    "id": "buffers-binary-data",
+    "title": "Buffers & Binary Data",
+    "blurb": "Allocate and manipulate raw memory buffers, work with character encodings, and interface with TypedArrays.",
+    "order": 7
+  },
+  {
+    "id": "streams-pipelines",
+    "title": "Streams & Pipelines",
+    "blurb": "Handle massive data with readable, writable, and transform streams, backpressure, and pipeline.",
+    "order": 8
+  },
+  {
+    "id": "http-networking",
+    "title": "HTTP & Networking",
+    "blurb": "Create HTTP servers, inspect requests, send status codes and headers, and stream JSON responses.",
+    "order": 9
+  },
+  {
+    "id": "web-apis-express",
+    "title": "Web APIs & Express",
+    "blurb": "Build scalable REST APIs with Express: routing, middleware chains, validation, and error handlers.",
+    "order": 10
+  },
+  {
+    "id": "concurrency-processes",
+    "title": "Concurrency & Processes",
+    "blurb": "Offload CPU-intensive tasks with Worker Threads and execute system commands with Child Processes.",
+    "order": 11
+  },
+  {
+    "id": "testing-tooling-production",
+    "title": "Testing, CLI, Security & Ops",
+    "blurb": "Build CLI tools, test with node:test, debug, audit security, and deploy with Docker and graceful shutdown.",
+    "order": 12
+  }
+]

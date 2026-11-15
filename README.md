@@ -1,149 +1,60 @@
-# Node.js Learning Portal
+# Node.js Learn
 
-A **server-rendered** learning platform for **Node.js** itself: read lessons, take
-quizzes, and track your progress. Built the way it teaches — with **Node.js**,
-**Express**, and **EJS** — and styled after [nodejs.org](https://nodejs.org).
+The content of the Node.js course at <https://learn-with-will.github.io/nodejs/>: 105 short lessons
+("bites") in 12 topics, each teaching one idea in 3–5 minutes, plus a bank of 105 quiz
+questions. It covers modern Node.js (22 LTS and 24): the V8 runtime and libuv architecture,
+CommonJS and ES Modules, npm and package management, global process and OS interactions,
+file system operations and paths, asynchronous patterns and the event loop phases,
+EventEmitter and reactive events, Buffers and binary data, streams and pipelines,
+HTTP servers and networking, building REST APIs with Express, concurrency with Worker Threads
+and Child Processes, unit testing with node:test, performance profiling, security best practices,
+and production containerization with Docker.
 
-This is the Node.js entry in a family of learning portals (see the sibling `angular/` and
-`react/` projects). Each teaches its own technology; this one teaches the Node.js runtime,
-its core library, and the practices that ship real services.
-
-## Features
-
-- **Roadmap** of 21 lessons grouped by level (beginner / intermediate / advanced).
-- **Lesson reader** with server-rendered Markdown, syntax highlighting (highlight.js), a
-  table of contents with scroll-spy, previous/next navigation, mark-complete, bookmarking,
-  and interactive **flash cards**.
-- **Quizzes** with five question types — single-choice, multiple-choice, fill-blank,
-  ordering, and match-pair — graded instantly with a review mode and explanations.
-- **Dashboard** with completion stats, per-level progress, average score, and quiz history.
-- **Search** and **bookmarks** pages.
-- **Dark mode** with persistence, and a responsive layout.
-- All progress persists to `localStorage` — no account, no database.
-
-Everything is **truthful and sourced from the official Node.js documentation** — every
-lesson links to `nodejs.org` (and, where relevant, MDN, npm, and Express docs).
-
-## Run it
-
-Requires an active LTS Node.js (18+; developed on Node 22/24).
-
-```bash
-npm install
-npm start          # http://localhost:3000
-npm run dev        # same, with auto-restart on file changes (node --watch)
-```
-
-## How it's built
-
-A classic Node web stack — the app genuinely *is* a Node.js program:
-
-- **Express** serves routes and static assets.
-- **EJS** templates render every page on the server.
-- **marked** + **highlight.js** turn lesson Markdown into highlighted HTML at load time.
-- **gray-matter** strips YAML front-matter from lessons.
-- A small amount of **vanilla client JS** adds the quiz engine, dark mode, flash-card
-  flips, TOC scroll-spy, and `localStorage` progress tracking.
-
-## Project structure
+This repository holds **content only**. The site itself (lesson reader, quizzes, progress,
+optional sign-in) is the shared [course shell](https://github.com/learn-with-will/course-shell),
+which every course uses.
 
 ```text
-nodejs/
-├── server.js              # Express app: view engine, static, routes, 404
-├── src/
-│   ├── content.js         # loads the manifest, lessons, and quizzes into a model
-│   └── markdown.js        # marked + highlight.js + heading ids + TOC extraction
-├── views/                 # EJS templates
-│   ├── partials/          # header (nav), footer, logo, lesson-card
-│   ├── home.ejs  roadmap.ejs  lesson.ejs  quiz.ejs
-│   └── dashboard.ejs  search.ejs  bookmarks.ejs  404.ejs
-├── public/
-│   ├── css/               # styles.css (Node-branded design system) + highlight.css
-│   ├── js/                # app.js, lesson.js, quiz.js, dashboard.js, search.js, bookmarks.js
-│   ├── content/           # lesson Markdown + course-manifest.json
-│   └── quizzes/           # one <lessonId>.json per quiz
-└── package.json
+course.json              name, brand colours, home page copy, code languages
+content/topics.json      the 12 topics
+content/lessons/*.md     one bite per file
+content/legacy.json      old long-lesson URLs → the bites that replaced them
+quiz/questions.json      the question bank
 ```
 
-## The curriculum
+## Working on the course
 
-| Level | Lessons |
-| --- | --- |
-| **Beginner** | What Is Node.js? · Modules (CommonJS & ESM) · npm & package.json · The Global Scope & `process` · Reading & Writing Files (`fs`) · Paths, `path` & `os` · Your First HTTP Server |
-| **Intermediate** | Async (callbacks → promises → async/await) · The Event Loop · Events & `EventEmitter` · Buffers & Binary Data · Streams & Pipelines · Error Handling & Debugging · Building CLIs |
-| **Advanced** | Testing with `node:test` · Worker Threads · Child Processes · Diagnostics & Performance · Security Best Practices · Building APIs with Express · Packaging & Deploying |
+Clone the shell next to this folder, then run its commands with this folder as the argument:
 
-## Adding content — no code changes required
-
-### Add a lesson
-
-1. Create a Markdown file under `public/content/<level>/`, e.g.
-   `public/content/beginner/lesson-22.md`, starting with YAML front-matter:
-
-   ```md
-   ---
-   id: lesson-22
-   slug: streams-in-practice
-   title: Streams in Practice
-   level: beginner
-   order: 22
-   duration: 20
-   tags: [streams, io]
-   ---
-
-   # Learning Objectives
-   ...
-   ```
-
-2. Add a matching entry to `public/content/course-manifest.json`:
-
-   ```json
-   {
-     "id": "lesson-22",
-     "slug": "streams-in-practice",
-     "title": "Streams in Practice",
-     "level": "beginner",
-     "order": 22,
-     "duration": 20,
-     "file": "beginner/lesson-22.md",
-     "summary": "Apply streams to a real task.",
-     "tags": ["streams", "io"]
-   }
-   ```
-
-The lesson now appears in the roadmap, sidebar, search, and home — automatically.
-
-> **Flash cards:** a heading titled `Flash Cards` followed by a list of `**Q:** … **A:** …`
-> items is turned into interactive flip cards in the browser.
-
-### Add a quiz
-
-Create `public/quizzes/<lessonId>.json` (e.g. `public/quizzes/lesson-22.json`):
-
-```json
-{
-  "id": "quiz-22",
-  "lessonId": "lesson-22",
-  "title": "Streams in Practice",
-  "passingScore": 70,
-  "questions": [
-    { "id": "q1", "type": "single-choice", "prompt": "…",
-      "options": [{ "id": "a", "text": "…" }], "answer": "a",
-      "explanation": "…" }
-  ]
-}
+```bash
+git clone https://github.com/learn-with-will/course-shell.git ../course-shell
+cd ../course-shell
+npm ci
+npm run dev -- ../nodejs                 # live preview at http://localhost:4200
+npm run validate -- ../nodejs --strict   # the check the deploy runs
 ```
 
-Supported question `type` values: `single-choice`, `multiple-choice`, `fill-blank`,
-`ordering`, `match-pair`. See `public/quizzes/lesson-05.json` (ordering) and
-`public/quizzes/lesson-02.json` (match-pair) for examples.
+Node 22.18 or later is required.
 
-## Tech stack
+## Adding a lesson
 
-Node.js · Express · EJS · marked · highlight.js · gray-matter · vanilla client JS ·
-`localStorage`.
+1. Create `content/lessons/<slug>.md` with front-matter (`slug`, `title`, `topic`, `kind`,
+   `summary`, `tags`, `related`) and the standard sections.
+2. Add questions for it to `quiz/questions.json` with `"topic"` and `"lesson"`.
+3. Run `npm run validate -- ../nodejs --strict` from the shell folder.
 
-## Notes
+The rules (length limits, which visual fits which kind of information, the diagram syntax) are
+in the shell's [CONTENT_GUIDE.md](https://github.com/learn-with-will/course-shell/blob/main/CONTENT_GUIDE.md).
 
-Node.js is a trademark of the OpenJS Foundation. This is an independent educational
-project; content is derived from the official Node.js documentation.
+## Accuracy
+
+Facts come from official Node.js documentation (<https://nodejs.org/docs/latest/api/>) and
+OpenJS Foundation specifications: an accurate bite with less content beats a fuller one with
+a single falsehood.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which calls the shell's reusable
+workflow: it validates this course in strict mode, builds it with the latest shell and
+pubishes it to GitHub Pages. To pick up a shell change without a content change, run the
+workflow by hand from the Actions tab.

@@ -1,25 +1,16 @@
-# Dependencies
-node_modules/
+# This repository holds course content only. The site is built by
+# learn-with-will/course-shell, so nothing is generated here.
 
-# Logs
-logs/
-*.log
-npm-debug.log*
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*~
 
-# Environment / secrets
-.env
-.env.*
-!.env.example
+# Claude Code local settings
+.claude/
 
-# OS / editor cruft
+# System files
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/*
-!.vscode/extensions.json
-
-# Build / coverage output
-dist/
-coverage/
-*.heapsnapshot
-*.cpuprofile
+*.log

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "nodejs",
+  "name": "Node.js Learn",
+  "subject": "Node.js",
+  "description": "Learn Node.js in five-minute bites: the V8 runtime, async event loop, streams, testing, APIs, and production deployment.",
+  "brand": {
+    "color": "#43853d",
+    "scale": {
+      "50": "#f2f9ef",
+      "100": "#e1f1d9",
+      "200": "#c4e3b4",
+      "300": "#9fd187",
+      "400": "#7cbb63",
+      "500": "#5aa347",
+      "600": "#43853d",
+      "700": "#366d32",
+      "800": "#2b5628",
+      "900": "#21451f",
+      "950": "#0f2410"
+    },
+    "gradient": [
+      "#7cbb63",
+      "#43853d",
+      "#21451f"
+    ],
+    "gradientDark": [
+      "#9fd187",
+      "#7cbb63",
+      "#43853d"
+    ]
+  },
+  "home": {
+    "badge": "Updated for Node.js 22 LTS & 24",
+    "headline": [
+      "Master Node.js in ",
+      "five‑minute bites",
+      "."
+    ],
+    "searchExamples": [
+      "event loop",
+      "streams",
+      "worker threads"
+    ],
+    "featuredLesson": "what-is-nodejs",
+    "featuredCode": {
+      "lang": "javascript",
+      "code": "import http from 'node:http';\n\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ status: 'healthy' }));\n});\n\nserver.listen(3000);"
+    },
+    "quizPreview": {
+      "topic": "Runtime & Architecture",
+      "prompt": "Which engine executes JavaScript inside Node.js?",
+      "options": [
+        "Google V8",
+        "SpiderMonkey",
+        "JavaScriptCore"
+      ],
+      "selected": 0
+    }
+  },
+  "codeLanguages": [
+    "javascript",
+    "bash",
+    "json",
+    "dockerfile",
+    "text"
+  ]
+}

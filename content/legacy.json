@@ -1,0 +1,254 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-nodejs",
+    "title": "What Is Node.js?",
+    "lessons": [
+      "what-is-nodejs",
+      "v8-javascript-engine",
+      "single-threaded-architecture",
+      "the-node-repl",
+      "running-node-scripts",
+      "lts-vs-current-releases",
+      "node-core-architecture",
+      "node-vs-browser-runtimes"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "modules-commonjs-esm",
+    "title": "Modules: CommonJS & ES Modules",
+    "lessons": [
+      "commonjs-modules",
+      "es-modules-in-node",
+      "package-json-type-module",
+      "commonjs-esm-interop"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "npm-and-package-json",
+    "title": "npm & package.json",
+    "lessons": [
+      "npm-init-and-package-json",
+      "dependencies-vs-dev-dependencies",
+      "semantic-versioning-rules",
+      "package-lock-and-npm-ci",
+      "npm-scripts-automation",
+      "running-tools-with-npx"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "globals-and-process",
+    "title": "The Global Scope & the process Object",
+    "lessons": [
+      "the-globalthis-scope",
+      "reading-environment-variables",
+      "command-line-arguments-argv",
+      "process-exit-codes",
+      "dirname-and-filename-resolution",
+      "standard-io-streams",
+      "process-events-and-signals"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "file-system-fs",
+    "title": "Reading & Writing Files with fs",
+    "lessons": [
+      "reading-files-with-promises",
+      "writing-and-appending-files",
+      "synchronous-vs-async-fs",
+      "filehandle-and-descriptors",
+      "directory-operations-mkdir-readdir",
+      "checking-file-existence",
+      "watching-files-with-fs-watch"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "path-and-os",
+    "title": "Paths, path, and the os Module",
+    "lessons": [
+      "path-join-vs-resolve",
+      "cross-platform-path-normalization",
+      "querying-os-information"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "first-http-server",
+    "title": "Your First HTTP Server with http",
+    "lessons": [
+      "creating-an-http-server",
+      "reading-request-method-and-url",
+      "writing-http-headers-and-status",
+      "reading-request-body-chunks",
+      "parsing-url-and-query-strings",
+      "serving-json-responses",
+      "routing-without-frameworks",
+      "http-server-cleanup-and-close"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "async-callbacks-promises-async-await",
+    "title": "Asynchronous JavaScript in Node",
+    "lessons": [
+      "error-first-callbacks",
+      "promises-and-async-await",
+      "util-promisify-bridge",
+      "concurrent-promises-all-settled",
+      "unhandled-promise-rejections"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "event-loop-non-blocking-io",
+    "title": "The Event Loop & Non-Blocking I/O",
+    "lessons": [
+      "event-loop-phases-overview",
+      "libuv-thread-pool",
+      "microtasks-nexttick-vs-promisemicrotask",
+      "setimmediate-vs-settimeout",
+      "blocking-the-event-loop-pitfall"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "events-eventemitter",
+    "title": "Events & the EventEmitter",
+    "lessons": [
+      "eventemitter-fundamentals",
+      "listening-with-on-and-once",
+      "emitting-custom-events",
+      "handling-the-error-event",
+      "removing-listeners-and-cleanup",
+      "preventing-memory-leaks-maxlisteners",
+      "inheriting-from-eventemitter",
+      "async-iteration-with-events-on"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "buffers-binary-data",
+    "title": "Buffers & Binary Data",
+    "lessons": [
+      "buffer-alloc-vs-allocunsafe",
+      "buffer-from-strings-and-arrays",
+      "character-encodings-utf8-hex-base64",
+      "slicing-vs-copying-buffers",
+      "combining-buffers-with-concat",
+      "buffer-to-string-decoding",
+      "typedarrays-and-uint8array-interop",
+      "buffer-byte-length-vs-string-length"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "streams-and-pipelines",
+    "title": "Streams & Pipelines",
+    "lessons": [
+      "readable-streams-and-data-event",
+      "writable-streams-and-end",
+      "understanding-backpressure",
+      "safe-streaming-with-pipeline",
+      "pipe-vs-pipeline-cleanup",
+      "creating-transform-streams",
+      "streaming-file-copies",
+      "async-iteration-over-readable-streams"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "error-handling-and-debugging",
+    "title": "Error Handling & Debugging",
+    "lessons": [
+      "debugging-with-node-inspector"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "building-command-line-tools",
+    "title": "Building Command-Line Tools",
+    "lessons": [
+      "parsing-cli-flags-with-parseargs",
+      "creating-executable-cli-binaries"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "testing-with-node-test",
+    "title": "Testing with node:test",
+    "lessons": [
+      "testing-with-node-test-runner",
+      "assertions-with-node-assert",
+      "test-mocking-and-timers"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "worker-threads",
+    "title": "Worker Threads",
+    "lessons": [
+      "worker-threads-for-cpu-tasks",
+      "worker-thread-message-passing",
+      "sharedarraybuffer-and-atomics"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "child-processes",
+    "title": "Child Processes",
+    "lessons": [
+      "child-process-spawn-streaming",
+      "child-process-exec-vs-execfile",
+      "forking-node-processes-with-ipc",
+      "command-injection-risks-in-exec",
+      "managing-child-process-lifecycles"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "diagnostics-and-performance",
+    "title": "Diagnostics & Performance",
+    "lessons": [
+      "measuring-performance-with-perf-hooks"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "security-best-practices",
+    "title": "Security Best Practices",
+    "lessons": [
+      "preventing-redos-and-prototype-pollution",
+      "node-permission-model"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "building-apis-with-express",
+    "title": "Building APIs with Express",
+    "lessons": [
+      "express-app-setup",
+      "express-routing-and-verbs",
+      "route-params-and-query-strings",
+      "middleware-pipeline-and-next",
+      "parsing-json-bodies-in-express",
+      "centralized-error-handling-middleware",
+      "modular-routes-with-express-router",
+      "express-async-error-handling"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "packaging-and-deploying",
+    "title": "Packaging & Deploying Node.js Apps",
+    "lessons": [
+      "environment-config-and-node-env",
+      "graceful-shutdown-patterns",
+      "containerizing-node-with-docker"
+    ]
+  }
+]
