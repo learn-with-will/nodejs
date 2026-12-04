@@ -269,5 +269,133 @@
     ],
     "answer": "c",
     "explanation": "A standalone -- tells npm to stop parsing its own options and forward remaining flags directly to the script."
+  },
+  {
+    "id": "process-and-environment-01",
+    "topic": "process-and-environment",
+    "lesson": "globals-and-os",
+    "type": "single-choice",
+    "prompt": "Which property gives an ES Module the path to its own containing directory in Node.js 24?",
+    "options": [
+      { "id": "a", "text": "__dirname" },
+      { "id": "b", "text": "globalThis.dirname" },
+      { "id": "c", "text": "process.dirname()" },
+      { "id": "d", "text": "import.meta.dirname" }
+    ],
+    "answer": "d",
+    "explanation": "ES Modules do not define CommonJS __dirname; modern Node.js exposes import.meta.dirname directly."
+  },
+  {
+    "id": "process-and-environment-02",
+    "topic": "process-and-environment",
+    "lesson": "globals-and-os",
+    "type": "single-choice",
+    "prompt": "What does os.platform() return when Node.js runs on 64-bit Windows?",
+    "options": [
+      { "id": "a", "text": "win32" },
+      { "id": "b", "text": "win64" },
+      { "id": "c", "text": "windows" },
+      { "id": "d", "text": "nt" }
+    ],
+    "answer": "a",
+    "explanation": "Node.js reports 'win32' for all Windows builds regardless of 32-bit or 64-bit CPU architecture; os.arch() reports 'x64' or 'arm64'."
+  },
+  {
+    "id": "process-and-environment-03",
+    "topic": "process-and-environment",
+    "lesson": "env-and-cli-args",
+    "type": "single-choice",
+    "prompt": "If you run node receipt.js Espresso 2, what value is stored in process.argv[2]?",
+    "options": [
+      { "id": "a", "text": "The path to the node executable" },
+      { "id": "b", "text": "Espresso" },
+      { "id": "c", "text": "receipt.js" },
+      { "id": "d", "text": "2" }
+    ],
+    "answer": "b",
+    "explanation": "process.argv[0] is the node binary, process.argv[1] is the script path, and user arguments begin at index 2."
+  },
+  {
+    "id": "process-and-environment-04",
+    "topic": "process-and-environment",
+    "lesson": "env-and-cli-args",
+    "type": "single-choice",
+    "prompt": "Why does if (process.env.DEBUG) evaluate to true when DEBUG=false is set in .env?",
+    "options": [
+      { "id": "a", "text": "Node.js enables DEBUG automatically in development" },
+      { "id": "b", "text": "process.env parses 'false' as an object" },
+      { "id": "c", "text": "Every value in process.env is a string, and the non-empty string 'false' is truthy" },
+      { "id": "d", "text": ".env files ignore false values" }
+    ],
+    "answer": "c",
+    "explanation": "Environment variables are always stored as strings in process.env, so compare explicitly with === 'true'."
+  },
+  {
+    "id": "process-and-environment-05",
+    "topic": "process-and-environment",
+    "lesson": "env-and-cli-args",
+    "type": "fill-blank",
+    "prompt": "Which built-in CLI flag loads variables from .env into process.env before your script runs?",
+    "answer": ["--env-file=.env", "--env-file"],
+    "explanation": "Passing --env-file=.env lets Node.js load environment variables natively without needing dotenv."
+  },
+  {
+    "id": "process-and-environment-06",
+    "topic": "process-and-environment",
+    "lesson": "stdio-and-exit-codes",
+    "type": "single-choice",
+    "prompt": "Why is setting process.exitCode = 1 preferred over calling process.exit(1) after logging an error?",
+    "options": [
+      { "id": "a", "text": "process.exitCode = 1 lets buffered stdout/stderr writes and cleanup finish before exiting" },
+      { "id": "b", "text": "process.exit(1) throws an uncaught exception" },
+      { "id": "c", "text": "process.exitCode = 1 automatically restarts the script" },
+      { "id": "d", "text": "process.exit(1) always returns exit code 0 on Linux" }
+    ],
+    "answer": "a",
+    "explanation": "process.exit() terminates immediately and can truncate buffered writes, while process.exitCode lets the event loop drain cleanly."
+  },
+  {
+    "id": "process-and-environment-07",
+    "topic": "process-and-environment",
+    "lesson": "stdio-and-exit-codes",
+    "type": "match-pair",
+    "prompt": "Match each process stream or signal to its role.",
+    "pairs": [
+      { "left": "process.stdin", "right": "Reads piped or terminal input into the program" },
+      { "left": "process.stdout", "right": "Writes normal program output" },
+      { "left": "process.stderr", "right": "Writes diagnostics and error messages separately" },
+      { "left": "SIGTERM", "right": "Polite termination request sent by Docker or process managers" }
+    ],
+    "explanation": "Standard streams separate normal output from error logs, while SIGTERM signals a graceful stop."
+  },
+  {
+    "id": "process-and-environment-08",
+    "topic": "process-and-environment",
+    "lesson": "stdio-and-exit-codes",
+    "type": "single-choice",
+    "prompt": "What happens if your script handles SIGINT but forgets to clear an active setInterval timer?",
+    "options": [
+      { "id": "a", "text": "Node.js clears all timers automatically" },
+      { "id": "b", "text": "The timer stops after one more tick" },
+      { "id": "c", "text": "The operating system deletes the script" },
+      { "id": "d", "text": "The active timer keeps the event loop alive so the process does not exit" }
+    ],
+    "answer": "d",
+    "explanation": "Adding a SIGINT handler overrides the default immediate exit, so you must clear timers or close servers to let Node.js exit."
+  },
+  {
+    "id": "process-and-environment-09",
+    "topic": "process-and-environment",
+    "lesson": "project-cafe-receipt-cli",
+    "type": "multiple-choice",
+    "prompt": "In the Corner Cafe receipt CLI, which checks protect against invalid CLI inputs?",
+    "options": [
+      { "id": "a", "text": "Verifying drink is non-empty" },
+      { "id": "b", "text": "Checking Number.isInteger(qty) && qty > 0" },
+      { "id": "c", "text": "Reading user inputs from process.argv[0]" },
+      { "id": "d", "text": "Setting process.exitCode = 1 when validation fails" }
+    ],
+    "answer": ["a", "b", "d"],
+    "explanation": "Validating non-empty arguments, positive integer quantities, and returning a non-zero exit code prevents silent bad receipts."
   }
 ]

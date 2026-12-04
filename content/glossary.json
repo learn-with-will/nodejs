@@ -82,5 +82,23 @@
     "aliases": [],
     "definition": "An npm command runner that executes local project binaries or downloads one-off CLI packages temporarily.",
     "definedIn": "npm-scripts-and-lockfiles"
+  },
+  {
+    "term": "globalThis",
+    "aliases": [],
+    "definition": "The standard JavaScript global object shared across a Node.js process, holding console, fetch, setTimeout, and process.",
+    "definedIn": "globals-and-os"
+  },
+  {
+    "term": "environment variable",
+    "aliases": ["environment variables"],
+    "definition": "A KEY=VALUE setting passed into a process by the operating system or a .env file via process.env.",
+    "definedIn": "env-and-cli-args"
+  },
+  {
+    "term": "exit code",
+    "aliases": ["exit codes"],
+    "definition": "A small integer (0 for success, non-zero for failure) returned by a process to the terminal when it finishes.",
+    "definedIn": "stdio-and-exit-codes"
   }
 ]
