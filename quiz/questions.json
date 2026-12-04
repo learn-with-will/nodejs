@@ -1052,5 +1052,133 @@
     ],
     "answer": "c",
     "explanation": "Extending EventEmitter lets your domain class inherit on(), once(), off(), and emit() directly."
+  },
+  {
+    "id": "buffers-01",
+    "topic": "buffers",
+    "lesson": "buffers-and-encodings",
+    "type": "single-choice",
+    "prompt": "Why does Buffer.allocUnsafe(1024) carry a security risk if sent directly over a network socket?",
+    "options": [
+      { "id": "a", "text": "It allocates memory outside the computer's RAM" },
+      { "id": "b", "text": "It throws an error on strings longer than 8 bytes" },
+      { "id": "c", "text": "It skips zero-filling, so recycled memory may contain old tokens or data from earlier requests" },
+      { "id": "d", "text": "It automatically encodes bytes as hex" }
+    ],
+    "answer": "c",
+    "explanation": "Buffer.allocUnsafe() does not clear old memory slabs; always use Buffer.alloc() unless you overwrite every byte yourself."
+  },
+  {
+    "id": "buffers-02",
+    "topic": "buffers",
+    "lesson": "buffers-and-encodings",
+    "type": "single-choice",
+    "prompt": "What does Buffer.byteLength('Café ☕', 'utf8') return compared to 'Café ☕'.length?",
+    "options": [
+      { "id": "a", "text": "Both return 6" },
+      { "id": "b", "text": "byteLength returns 4 because spaces and symbols are skipped" },
+      { "id": "c", "text": "string.length is always larger than byteLength" },
+      { "id": "d", "text": "byteLength returns 9 while string.length returns 6, because é and ☕ take multiple UTF-8 bytes" }
+    ],
+    "answer": "d",
+    "explanation": "UTF-8 encodes non-ASCII characters like é (2 bytes) and ☕ (3 bytes) across multiple bytes, so HTTP Content-Length must use Buffer.byteLength()."
+  },
+  {
+    "id": "buffers-03",
+    "topic": "buffers",
+    "lesson": "buffers-and-encodings",
+    "type": "fill-blank",
+    "prompt": "Which encoding name passed to buf.toString(...) produces URL-safe Base64 output using - and _ instead of + and /?",
+    "answer": ["base64url"],
+    "explanation": "The 'base64url' encoding produces URL- and filename-safe encoded strings commonly used in tokens."
+  },
+  {
+    "id": "buffers-04",
+    "topic": "buffers",
+    "lesson": "buffer-operations",
+    "type": "single-choice",
+    "prompt": "If const view = buf.subarray(0, 4) and you assign view[0] = 0x41, what happens to the original buf?",
+    "options": [
+      { "id": "a", "text": "buf stays unchanged because subarray() copies bytes" },
+      { "id": "b", "text": "subarray() throws a ReadOnlyError" },
+      { "id": "c", "text": "buf[0] also becomes 0x41 because subarray() shares the same backing memory" },
+      { "id": "d", "text": "buf shrinks to 4 bytes" }
+    ],
+    "answer": "c",
+    "explanation": "Buffer.prototype.subarray() creates a view over the same underlying memory; wrap in Buffer.from() when you need an independent copy."
+  },
+  {
+    "id": "buffers-05",
+    "topic": "buffers",
+    "lesson": "buffer-operations",
+    "type": "single-choice",
+    "prompt": "What is the safest way to combine an array of incoming binary Buffer chunks into one Buffer?",
+    "options": [
+      { "id": "a", "text": "chunks.join('')" },
+      { "id": "b", "text": "chunk1 + chunk2" },
+      { "id": "c", "text": "JSON.stringify(chunks)" },
+      { "id": "d", "text": "Buffer.concat(chunks)" }
+    ],
+    "answer": "d",
+    "explanation": "Buffer.concat(chunks) allocates a single combined Buffer without converting raw bytes to strings first."
+  },
+  {
+    "id": "buffers-06",
+    "topic": "buffers",
+    "lesson": "buffer-operations",
+    "type": "single-choice",
+    "prompt": "Which built-in helper prevents broken replacement characters when multi-byte UTF-8 text arrives split across Buffer chunks?",
+    "options": [
+      { "id": "a", "text": "os.platform()" },
+      { "id": "b", "text": "path.normalize()" },
+      { "id": "c", "text": "StringDecoder from node:string_decoder" },
+      { "id": "d", "text": "Buffer.allocUnsafe()" }
+    ],
+    "answer": "c",
+    "explanation": "StringDecoder buffers incomplete trailing multi-byte sequences until the next chunk delivers the remaining bytes."
+  },
+  {
+    "id": "buffers-07",
+    "topic": "buffers",
+    "lesson": "buffer-operations",
+    "type": "match-pair",
+    "prompt": "Match each Buffer method or property to its behavior.",
+    "pairs": [
+      { "left": "Buffer.alloc(8)", "right": "Allocates 8 zero-filled bytes safely" },
+      { "left": "Buffer.byteLength(s, 'utf8')", "right": "Counts exact UTF-8 bytes rather than JS string code units" },
+      { "left": "buf.subarray(0, 4)", "right": "Creates a shared-memory view without copying bytes" },
+      { "left": "Buffer.from(buf.subarray(0, 4))", "right": "Copies those 4 bytes into independent memory" }
+    ],
+    "explanation": "Distinguishing allocation safety, byte lengths, views, and copies prevents subtle binary bugs."
+  },
+  {
+    "id": "buffers-08",
+    "topic": "buffers",
+    "lesson": "buffer-operations",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about Buffer and Uint8Array in Node.js?",
+    "options": [
+      { "id": "a", "text": "Buffer is completely unrelated to Uint8Array and cannot be passed to Web APIs" },
+      { "id": "b", "text": "Every Buffer instance satisfies buf instanceof Uint8Array" },
+      { "id": "c", "text": "Using + to join two Buffers coerces them into strings instead of concatenating raw bytes" },
+      { "id": "d", "text": "new Buffer(10) is deprecated in favor of Buffer.alloc() and Buffer.from()" }
+    ],
+    "answer": ["b", "c", "d"],
+    "explanation": "Buffer subclasses Uint8Array directly; avoid + concatenation and deprecated new Buffer() constructors."
+  },
+  {
+    "id": "buffers-09",
+    "topic": "buffers",
+    "lesson": "buffers-and-encodings",
+    "type": "single-choice",
+    "prompt": "Which encoding turns binary hash bytes into lowercase hexadecimal characters like 436166?",
+    "options": [
+      { "id": "a", "text": "utf8" },
+      { "id": "b", "text": "ascii" },
+      { "id": "c", "text": "hex" },
+      { "id": "d", "text": "latin1" }
+    ],
+    "answer": "c",
+    "explanation": "Passing 'hex' to toString() or Buffer.from() encodes each byte as two hexadecimal characters."
   }
 ]

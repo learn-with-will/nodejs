@@ -148,5 +148,11 @@
     "aliases": [],
     "definition": "Node.js's built-in publish-subscribe class from node:events for emitting named events and running registered listeners.",
     "definedIn": "eventemitter-basics"
+  },
+  {
+    "term": "Buffer",
+    "aliases": ["Buffers"],
+    "definition": "Node.js's fixed-length array of raw binary bytes (a Uint8Array subclass) used for files, sockets, and cryptography.",
+    "definedIn": "buffers-and-encodings"
   }
 ]
