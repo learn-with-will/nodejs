@@ -190,5 +190,11 @@
     "aliases": [],
     "definition": "Hash-based Message Authentication Code: a cryptographic digest keyed with a secret to verify message integrity and sender.",
     "definedIn": "node-crypto"
+  },
+  {
+    "term": "shebang",
+    "aliases": [],
+    "definition": "The #!/usr/bin/env node directive on line 1 of a script telling the OS shell which runtime executes the file.",
+    "definedIn": "creating-executable-cli-binaries"
   }
 ]

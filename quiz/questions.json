@@ -1579,5 +1579,133 @@
     ],
     "answer": "d",
     "explanation": "timingSafeEqual() requires both Buffers to share the exact same byteLength, otherwise it throws RangeError."
+  },
+  {
+    "id": "cli-tools-01",
+    "topic": "cli-tools",
+    "lesson": "parsing-cli-flags-with-parseargs",
+    "type": "single-choice",
+    "prompt": "Which built-in module provides parseArgs() and styleText() in Node.js 24?",
+    "options": [
+      { "id": "a", "text": "node:os" },
+      { "id": "b", "text": "node:cli" },
+      { "id": "c", "text": "node:util" },
+      { "id": "d", "text": "node:process" }
+    ],
+    "answer": "c",
+    "explanation": "Both parseArgs() and styleText() live in Node.js's built-in node:util module."
+  },
+  {
+    "id": "cli-tools-02",
+    "topic": "cli-tools",
+    "lesson": "parsing-cli-flags-with-parseargs",
+    "type": "single-choice",
+    "prompt": "What happens by default when a user runs your CLI with a positional argument like 'Latte' and allowPositionals is omitted from parseArgs()?",
+    "options": [
+      { "id": "a", "text": "parseArgs() puts 'Latte' into values.positional" },
+      { "id": "b", "text": "parseArgs() silently ignores 'Latte'" },
+      { "id": "c", "text": "parseArgs() converts 'Latte' into a boolean flag" },
+      { "id": "d", "text": "parseArgs() throws ERR_PARSE_ARGS_UNEXPECTED_POSITIONAL because allowPositionals defaults to false" }
+    ],
+    "answer": "d",
+    "explanation": "Strict validation is on by default in parseArgs(); set allowPositionals: true whenever your CLI accepts positional arguments."
+  },
+  {
+    "id": "cli-tools-03",
+    "topic": "cli-tools",
+    "lesson": "parsing-cli-flags-with-parseargs",
+    "type": "fill-blank",
+    "prompt": "Which boolean option property in parseArgs() allows a flag such as --tag to be passed multiple times and collected into an array?",
+    "answer": ["multiple"],
+    "explanation": "Setting multiple: true on an option tells parseArgs() to return an array of all repeated values instead of overwriting with the last one."
+  },
+  {
+    "id": "cli-tools-04",
+    "topic": "cli-tools",
+    "lesson": "parsing-cli-flags-with-parseargs",
+    "type": "single-choice",
+    "prompt": "Why is util.styleText('green', msg) safer than hardcoding raw ANSI escape codes in CLI scripts?",
+    "options": [
+      { "id": "a", "text": "It automatically translates messages into multiple languages" },
+      { "id": "b", "text": "It respects TTY detection and NO_COLOR so piped files do not fill with escape sequences" },
+      { "id": "c", "text": "It writes output to stderr instead of stdout" },
+      { "id": "d", "text": "It validates CLI arguments automatically" }
+    ],
+    "answer": "b",
+    "explanation": "styleText() checks stream color capabilities and NO_COLOR conventions automatically."
+  },
+  {
+    "id": "cli-tools-05",
+    "topic": "cli-tools",
+    "lesson": "creating-executable-cli-binaries",
+    "type": "single-choice",
+    "prompt": "Where must #!/usr/bin/env node be placed inside an executable CLI entry file?",
+    "options": [
+      { "id": "a", "text": "Right after import statements" },
+      { "id": "b", "text": "Inside package.json" },
+      { "id": "c", "text": "On the very first line starting at byte 0 with LF line endings" },
+      { "id": "d", "text": "Inside a multi-line comment" }
+    ],
+    "answer": "c",
+    "explanation": "Operating systems inspect the first two bytes (#!) of line 1 to locate the interpreter, and CRLF breaks Linux env resolution."
+  },
+  {
+    "id": "cli-tools-06",
+    "topic": "cli-tools",
+    "lesson": "creating-executable-cli-binaries",
+    "type": "single-choice",
+    "prompt": "Why does a CLI script saved with Windows CRLF (\\r\\n) line endings fail on Linux with 'node\\r: No such file or directory'?",
+    "options": [
+      { "id": "a", "text": "Linux shells cannot run JavaScript" },
+      { "id": "b", "text": "package.json forbids Windows files" },
+      { "id": "c", "text": "V8 rejects LF line endings" },
+      { "id": "d", "text": "Linux treats the trailing carriage return (\\r) as part of the 'node' command name on the shebang line" }
+    ],
+    "answer": "d",
+    "explanation": "Unix kernels split the shebang line on LF (\\n), leaving \\r attached to 'node' if CRLF is used."
+  },
+  {
+    "id": "cli-tools-07",
+    "topic": "cli-tools",
+    "lesson": "creating-executable-cli-binaries",
+    "type": "match-pair",
+    "prompt": "Match each CLI packaging piece to its role.",
+    "pairs": [
+      { "left": "#!/usr/bin/env node", "right": "Tells POSIX shells to execute the file using Node.js from PATH" },
+      { "left": "package.json bin", "right": "Maps global or local command names to script entry files" },
+      { "left": "npm link", "right": "Creates a local global symlink so you can test the command name right away" },
+      { "left": "chmod +x", "right": "Marks the entry script as executable on Unix systems" }
+    ],
+    "explanation": "Shebangs, bin entries, execute permissions, and npm link work together for cross-platform CLIs."
+  },
+  {
+    "id": "cli-tools-08",
+    "topic": "cli-tools",
+    "lesson": "parsing-cli-flags-with-parseargs",
+    "type": "multiple-choice",
+    "prompt": "Which features are supported directly by util.parseArgs()?",
+    "options": [
+      { "id": "a", "text": "Automatic SQLite database persistence" },
+      { "id": "b", "text": "Short single-letter aliases like short: 's' for --size" },
+      { "id": "c", "text": "Strict error throwing on unknown flags by default" },
+      { "id": "d", "text": "Default option values via default: 'M'" }
+    ],
+    "answer": ["b", "c", "d"],
+    "explanation": "util.parseArgs() supports short aliases, default values, strict validation, string/boolean types, and optional positionals."
+  },
+  {
+    "id": "cli-tools-09",
+    "topic": "cli-tools",
+    "lesson": "creating-executable-cli-binaries",
+    "type": "single-choice",
+    "prompt": "How does npm make a package's bin command runnable on Windows as well as macOS and Linux?",
+    "options": [
+      { "id": "a", "text": "It compiles the JavaScript into a C++ .exe" },
+      { "id": "b", "text": "Windows ignores bin entries completely" },
+      { "id": "c", "text": "npm automatically generates .cmd and PowerShell wrapper shims next to the symlink" },
+      { "id": "d", "text": "Users must rewrite the script in Batch" }
+    ],
+    "answer": "c",
+    "explanation": "During install or npm link, npm generates Windows .cmd/.ps1 shims from the package.json bin mapping."
   }
 ]
