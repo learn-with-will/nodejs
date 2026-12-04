@@ -5,13 +5,8 @@
     "title": "What Is Node.js?",
     "lessons": [
       "what-is-nodejs",
-      "v8-javascript-engine",
-      "single-threaded-architecture",
-      "the-node-repl",
-      "running-node-scripts",
-      "lts-vs-current-releases",
-      "node-core-architecture",
-      "node-vs-browser-runtimes"
+      "node-setup-and-repl",
+      "running-scripts"
     ]
   },
   {
@@ -19,10 +14,8 @@
     "slug": "modules-commonjs-esm",
     "title": "Modules: CommonJS & ES Modules",
     "lessons": [
-      "commonjs-modules",
       "es-modules-in-node",
-      "package-json-type-module",
-      "commonjs-esm-interop"
+      "commonjs-and-interop"
     ]
   },
   {
@@ -30,12 +23,8 @@
     "slug": "npm-and-package-json",
     "title": "npm & package.json",
     "lessons": [
-      "npm-init-and-package-json",
-      "dependencies-vs-dev-dependencies",
-      "semantic-versioning-rules",
-      "package-lock-and-npm-ci",
-      "npm-scripts-automation",
-      "running-tools-with-npx"
+      "package-json-and-npm",
+      "npm-scripts-and-lockfiles"
     ]
   },
   {
@@ -43,13 +32,9 @@
     "slug": "globals-and-process",
     "title": "The Global Scope & the process Object",
     "lessons": [
-      "the-globalthis-scope",
-      "reading-environment-variables",
-      "command-line-arguments-argv",
-      "process-exit-codes",
-      "dirname-and-filename-resolution",
-      "standard-io-streams",
-      "process-events-and-signals"
+      "globals-and-os",
+      "env-and-cli-args",
+      "stdio-and-exit-codes"
     ]
   },
   {
@@ -57,13 +42,8 @@
     "slug": "file-system-fs",
     "title": "Reading & Writing Files with fs",
     "lessons": [
-      "reading-files-with-promises",
-      "writing-and-appending-files",
-      "synchronous-vs-async-fs",
-      "filehandle-and-descriptors",
-      "directory-operations-mkdir-readdir",
-      "checking-file-existence",
-      "watching-files-with-fs-watch"
+      "reading-and-writing-files",
+      "directories-and-watching"
     ]
   },
   {
@@ -71,9 +51,8 @@
     "slug": "path-and-os",
     "title": "Paths, path, and the os Module",
     "lessons": [
-      "path-join-vs-resolve",
-      "cross-platform-path-normalization",
-      "querying-os-information"
+      "paths-and-normalization",
+      "globals-and-os"
     ]
   },
   {
@@ -82,13 +61,7 @@
     "title": "Your First HTTP Server with http",
     "lessons": [
       "creating-an-http-server",
-      "reading-request-method-and-url",
-      "writing-http-headers-and-status",
-      "reading-request-body-chunks",
-      "parsing-url-and-query-strings",
-      "serving-json-responses",
-      "routing-without-frameworks",
-      "http-server-cleanup-and-close"
+      "http-routing-and-json"
     ]
   },
   {
@@ -96,11 +69,8 @@
     "slug": "async-callbacks-promises-async-await",
     "title": "Asynchronous JavaScript in Node",
     "lessons": [
-      "error-first-callbacks",
-      "promises-and-async-await",
-      "util-promisify-bridge",
-      "concurrent-promises-all-settled",
-      "unhandled-promise-rejections"
+      "async-and-promises",
+      "concurrent-promises-and-errors"
     ]
   },
   {
@@ -108,11 +78,9 @@
     "slug": "event-loop-non-blocking-io",
     "title": "The Event Loop & Non-Blocking I/O",
     "lessons": [
-      "event-loop-phases-overview",
-      "libuv-thread-pool",
-      "microtasks-nexttick-vs-promisemicrotask",
-      "setimmediate-vs-settimeout",
-      "blocking-the-event-loop-pitfall"
+      "event-loop-and-libuv",
+      "microtasks-and-timers",
+      "fixing-blocked-event-loop"
     ]
   },
   {
@@ -120,14 +88,8 @@
     "slug": "events-eventemitter",
     "title": "Events & the EventEmitter",
     "lessons": [
-      "eventemitter-fundamentals",
-      "listening-with-on-and-once",
-      "emitting-custom-events",
-      "handling-the-error-event",
-      "removing-listeners-and-cleanup",
-      "preventing-memory-leaks-maxlisteners",
-      "inheriting-from-eventemitter",
-      "async-iteration-with-events-on"
+      "eventemitter-basics",
+      "eventemitter-errors-and-cleanup"
     ]
   },
   {
@@ -135,14 +97,8 @@
     "slug": "buffers-binary-data",
     "title": "Buffers & Binary Data",
     "lessons": [
-      "buffer-alloc-vs-allocunsafe",
-      "buffer-from-strings-and-arrays",
-      "character-encodings-utf8-hex-base64",
-      "slicing-vs-copying-buffers",
-      "combining-buffers-with-concat",
-      "buffer-to-string-decoding",
-      "typedarrays-and-uint8array-interop",
-      "buffer-byte-length-vs-string-length"
+      "buffers-and-encodings",
+      "buffer-operations"
     ]
   },
   {
@@ -150,14 +106,9 @@
     "slug": "streams-and-pipelines",
     "title": "Streams & Pipelines",
     "lessons": [
-      "readable-streams-and-data-event",
-      "writable-streams-and-end",
-      "understanding-backpressure",
-      "safe-streaming-with-pipeline",
-      "pipe-vs-pipeline-cleanup",
-      "creating-transform-streams",
-      "streaming-file-copies",
-      "async-iteration-over-readable-streams"
+      "readable-writable-backpressure",
+      "streams-pipeline-and-iteration",
+      "transform-streams"
     ]
   },
   {
@@ -182,8 +133,7 @@
     "slug": "testing-with-node-test",
     "title": "Testing with node:test",
     "lessons": [
-      "testing-with-node-test-runner",
-      "assertions-with-node-assert",
+      "node-test-and-assert",
       "test-mocking-and-timers"
     ]
   },
@@ -192,8 +142,7 @@
     "slug": "worker-threads",
     "title": "Worker Threads",
     "lessons": [
-      "worker-threads-for-cpu-tasks",
-      "worker-thread-message-passing",
+      "worker-threads-basics",
       "sharedarraybuffer-and-atomics"
     ]
   },
@@ -202,11 +151,8 @@
     "slug": "child-processes",
     "title": "Child Processes",
     "lessons": [
-      "child-process-spawn-streaming",
-      "child-process-exec-vs-execfile",
-      "forking-node-processes-with-ipc",
-      "command-injection-risks-in-exec",
-      "managing-child-process-lifecycles"
+      "spawning-child-processes",
+      "child-process-ipc-and-lifecycle"
     ]
   },
   {
@@ -214,7 +160,7 @@
     "slug": "diagnostics-and-performance",
     "title": "Diagnostics & Performance",
     "lessons": [
-      "measuring-performance-with-perf-hooks"
+      "perf-hooks-and-async-context"
     ]
   },
   {
@@ -222,8 +168,7 @@
     "slug": "security-best-practices",
     "title": "Security Best Practices",
     "lessons": [
-      "preventing-redos-and-prototype-pollution",
-      "node-permission-model"
+      "security-and-permissions"
     ]
   },
   {
@@ -231,14 +176,9 @@
     "slug": "building-apis-with-express",
     "title": "Building APIs with Express",
     "lessons": [
-      "express-app-setup",
-      "express-routing-and-verbs",
-      "route-params-and-query-strings",
-      "middleware-pipeline-and-next",
-      "parsing-json-bodies-in-express",
-      "centralized-error-handling-middleware",
-      "modular-routes-with-express-router",
-      "express-async-error-handling"
+      "express-setup-and-routing",
+      "express-middleware-and-json",
+      "express-routers-and-errors"
     ]
   },
   {
@@ -246,9 +186,8 @@
     "slug": "packaging-and-deploying",
     "title": "Packaging & Deploying Node.js Apps",
     "lessons": [
-      "environment-config-and-node-env",
-      "graceful-shutdown-patterns",
-      "containerizing-node-with-docker"
+      "env-and-cli-args",
+      "graceful-shutdown-and-docker"
     ]
   }
 ]

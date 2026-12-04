@@ -3,7 +3,54 @@
   "id": "nodejs",
   "name": "Node.js Learn",
   "subject": "Node.js",
-  "description": "Learn Node.js in five-minute bites: the V8 runtime, async event loop, streams, testing, APIs, and production deployment.",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From installing Node.js and running scripts to ES modules, npm, files, environment variables, and your first HTTP server.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-backends",
+      "title": "Building real backends",
+      "blurb": "Master the event loop, EventEmitter, Buffers, Streams, Express 5 REST APIs, SQLite, crypto, CLI tools, and node:test.",
+      "level": "intermediate"
+    },
+    {
+      "id": "production",
+      "title": "Production Node.js",
+      "blurb": "Scale CPU work with Worker Threads and Child Processes, trace async context, profile, harden security, and deploy with Docker.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Node.js step by step: clear lessons in a sensible order, quizzes and progress tracking.",
   "brand": {
     "color": "#43853d",
     "scale": {
@@ -31,38 +78,33 @@
     ]
   },
   "home": {
-    "badge": "Updated for Node.js 22 LTS & 24",
-    "headline": [
-      "Master Node.js in ",
-      "five‑minute bites",
-      "."
-    ],
+    "badge": "Rebuilt for Node.js 24 LTS: a clear path for beginners",
     "searchExamples": [
       "event loop",
       "streams",
-      "worker threads"
+      "node:test"
     ],
     "featuredLesson": "what-is-nodejs",
     "featuredCode": {
       "lang": "javascript",
-      "code": "import http from 'node:http';\n\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ status: 'healthy' }));\n});\n\nserver.listen(3000);"
+      "code": "import http from 'node:http';\n\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ cafe: 'Corner Café', status: 'open' }));\n});\n\nserver.listen(3000);"
     },
     "quizPreview": {
-      "topic": "Runtime & Architecture",
-      "prompt": "Which engine executes JavaScript inside Node.js?",
+      "topic": "Node.js and your setup",
+      "prompt": "Which C library does Node.js pair with Google V8 to handle non-blocking I/O and the event loop?",
       "options": [
-        "Google V8",
-        "SpiderMonkey",
-        "JavaScriptCore"
+        "OpenSSL",
+        "libuv",
+        "zlib"
       ],
-      "selected": 0
+      "selected": 1
     }
   },
   "codeLanguages": [
     "javascript",
+    "typescript",
     "bash",
     "json",
-    "dockerfile",
-    "text"
+    "dockerfile"
   ]
 }

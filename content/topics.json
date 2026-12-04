@@ -1,74 +1,214 @@
 [
   {
-    "id": "runtime-architecture",
-    "title": "Runtime & Architecture",
-    "blurb": "Understand Google V8, libuv, single-threaded execution, the REPL, and release schedules.",
-    "order": 1
+    "id": "getting-started",
+    "title": "Node.js and your setup",
+    "blurb": "What Node.js is, how V8 and libuv run your code, and how to install LTS releases, use the REPL, and run scripts.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "what-is-nodejs",
+      "node-setup-and-repl",
+      "running-scripts"
+    ]
   },
   {
-    "id": "modules-packages",
-    "title": "Modules & Packages",
-    "blurb": "Organize code with CommonJS and ES Modules, configure package.json, and manage dependencies with npm.",
-    "order": 2
+    "id": "modules-and-packages",
+    "title": "Modules and packages",
+    "blurb": "Organize code with ES Modules, understand CommonJS interop, and manage dependencies and scripts in package.json.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "es-modules-in-node",
+      "commonjs-and-interop",
+      "package-json-and-npm",
+      "npm-scripts-and-lockfiles"
+    ]
   },
   {
-    "id": "globals-process-os",
-    "title": "Globals, Process & OS",
-    "blurb": "Inspect process environment and arguments, manage exit codes, and query system hardware.",
-    "order": 3
+    "id": "process-and-environment",
+    "title": "Globals, process and environment",
+    "blurb": "Use globalThis, module paths, OS metrics, environment files, CLI arguments, stdio streams, exit codes, and signals.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "globals-and-os",
+      "env-and-cli-args",
+      "stdio-and-exit-codes",
+      "project-cafe-receipt-cli"
+    ]
   },
   {
-    "id": "file-system-paths",
-    "title": "File System & Paths",
-    "blurb": "Manipulate files and directories using fs/promises, synchronous utilities, and the path module.",
-    "order": 4
+    "id": "files-and-paths",
+    "title": "Files and paths",
+    "blurb": "Build cross-platform paths with node:path, read and write files with fs/promises, and manage directories and file watchers.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "paths-and-normalization",
+      "reading-and-writing-files",
+      "directories-and-watching",
+      "project-cafe-ledger"
+    ]
   },
   {
-    "id": "async-event-loop",
-    "title": "Async Flow & Event Loop",
-    "blurb": "Master callbacks, Promises, async/await, microtasks, and the phases of the libuv event loop.",
-    "order": 5
+    "id": "async-fundamentals",
+    "title": "Asynchronous JavaScript in Node.js",
+    "blurb": "Use async/await and Promises cleanly, bridge legacy callbacks, run concurrent tasks, and prevent unhandled rejections.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "async-and-promises",
+      "concurrent-promises-and-errors"
+    ]
   },
   {
-    "id": "events-eventemitter",
-    "title": "Events & EventEmitter",
-    "blurb": "Emit and listen to custom events, manage listener lifecycles, and handle error events safely.",
-    "order": 6
+    "id": "http-basics",
+    "title": "Your first HTTP server and fetch client",
+    "blurb": "Serve HTTP JSON APIs with node:http, parse URLs and request bodies, call external services with fetch, and build an API.",
+    "order": 6,
+    "track": "foundations",
+    "lessons": [
+      "creating-an-http-server",
+      "http-routing-and-json",
+      "http-client-fetch",
+      "project-cafe-http-api"
+    ]
   },
   {
-    "id": "buffers-binary-data",
-    "title": "Buffers & Binary Data",
-    "blurb": "Allocate and manipulate raw memory buffers, work with character encodings, and interface with TypedArrays.",
-    "order": 7
+    "id": "event-loop",
+    "title": "The event loop and non-blocking I/O",
+    "blurb": "Trace libuv event loop phases, microtask vs timer ordering, and diagnose and fix a blocked event loop.",
+    "order": 7,
+    "track": "real-backends",
+    "lessons": [
+      "event-loop-and-libuv",
+      "microtasks-and-timers",
+      "fixing-blocked-event-loop"
+    ]
   },
   {
-    "id": "streams-pipelines",
-    "title": "Streams & Pipelines",
-    "blurb": "Handle massive data with readable, writable, and transform streams, backpressure, and pipeline.",
-    "order": 8
+    "id": "events",
+    "title": "Events and EventEmitter",
+    "blurb": "Emit and listen to domain events, handle error events safely, clean up listeners, and iterate events asynchronously.",
+    "order": 8,
+    "track": "real-backends",
+    "lessons": [
+      "eventemitter-basics",
+      "eventemitter-errors-and-cleanup"
+    ]
   },
   {
-    "id": "http-networking",
-    "title": "HTTP & Networking",
-    "blurb": "Create HTTP servers, inspect requests, send status codes and headers, and stream JSON responses.",
-    "order": 9
+    "id": "buffers",
+    "title": "Buffers and binary data",
+    "blurb": "Allocate Buffers safely, convert character encodings, slice without corrupting memory, and work with Uint8Array.",
+    "order": 9,
+    "track": "real-backends",
+    "lessons": [
+      "buffers-and-encodings",
+      "buffer-operations"
+    ]
   },
   {
-    "id": "web-apis-express",
-    "title": "Web APIs & Express",
-    "blurb": "Build scalable REST APIs with Express: routing, middleware chains, validation, and error handlers.",
-    "order": 10
+    "id": "streams",
+    "title": "Streams and pipelines",
+    "blurb": "Process large data without loading it into memory using streams, backpressure, pipeline, async iteration, and transforms.",
+    "order": 10,
+    "track": "real-backends",
+    "lessons": [
+      "readable-writable-backpressure",
+      "streams-pipeline-and-iteration",
+      "transform-streams"
+    ]
   },
   {
-    "id": "concurrency-processes",
-    "title": "Concurrency & Processes",
-    "blurb": "Offload CPU-intensive tasks with Worker Threads and execute system commands with Child Processes.",
-    "order": 11
+    "id": "express-apis",
+    "title": "Building REST APIs with Express 5",
+    "blurb": "Structure Express 5 routes, middleware chains, JSON body parsing, modular routers, and centralized async error handlers.",
+    "order": 11,
+    "track": "real-backends",
+    "lessons": [
+      "express-setup-and-routing",
+      "express-middleware-and-json",
+      "express-routers-and-errors"
+    ]
   },
   {
-    "id": "testing-tooling-production",
-    "title": "Testing, CLI, Security & Ops",
-    "blurb": "Build CLI tools, test with node:test, debug, audit security, and deploy with Docker and graceful shutdown.",
-    "order": 12
+    "id": "data-and-crypto",
+    "title": "Data persistence and cryptography",
+    "blurb": "Store relational data with node:sqlite, hash passwords and verify webhooks with node:crypto, and build a persistent API.",
+    "order": 12,
+    "track": "real-backends",
+    "lessons": [
+      "node-sqlite",
+      "node-crypto",
+      "project-cafe-express-api"
+    ]
+  },
+  {
+    "id": "cli-tools",
+    "title": "Building CLI tools",
+    "blurb": "Parse command-line options with util.parseArgs and package cross-platform executable CLI binaries.",
+    "order": 13,
+    "track": "real-backends",
+    "lessons": [
+      "parsing-cli-flags-with-parseargs",
+      "creating-executable-cli-binaries"
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "Testing with node:test",
+    "blurb": "Write unit and integration tests using node:test, strict assertions, function mocks, and fake timers.",
+    "order": 14,
+    "track": "real-backends",
+    "lessons": [
+      "node-test-and-assert",
+      "test-mocking-and-timers"
+    ]
+  },
+  {
+    "id": "worker-threads",
+    "title": "Worker threads and shared memory",
+    "blurb": "Offload heavy CPU work onto Worker Threads and coordinate shared binary memory safely with Atomics.",
+    "order": 15,
+    "track": "production",
+    "lessons": [
+      "worker-threads-basics",
+      "sharedarraybuffer-and-atomics"
+    ]
+  },
+  {
+    "id": "child-processes",
+    "title": "Child processes",
+    "blurb": "Spawn streaming external commands safely without shell injection, exchange IPC messages with forks, and manage lifecycles.",
+    "order": 16,
+    "track": "production",
+    "lessons": [
+      "spawning-child-processes",
+      "child-process-ipc-and-lifecycle"
+    ]
+  },
+  {
+    "id": "diagnostics-and-debugging",
+    "title": "Diagnostics, debugging and tracing",
+    "blurb": "Measure timing with perf_hooks, carry request context across async boundaries with AsyncLocalStorage, and inspect live apps.",
+    "order": 17,
+    "track": "production",
+    "lessons": [
+      "perf-hooks-and-async-context",
+      "debugging-with-node-inspector"
+    ]
+  },
+  {
+    "id": "security-and-deployment",
+    "title": "Security and production deployment",
+    "blurb": "Prevent ReDoS and prototype pollution, lock down scripts with --permission, shut down cleanly, and ship in Docker.",
+    "order": 18,
+    "track": "production",
+    "lessons": [
+      "security-and-permissions",
+      "graceful-shutdown-and-docker",
+      "project-cafe-production-service"
+    ]
   }
 ]
