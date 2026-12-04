@@ -6,6 +6,12 @@
     "definedIn": "what-is-nodejs"
   },
   {
+    "term": "terminal",
+    "aliases": [],
+    "definition": "A text window where you type commands for your operating system to run.",
+    "definedIn": "what-is-nodejs"
+  },
+  {
     "term": "event loop",
     "aliases": [],
     "definition": "The central loop in libuv that waits for finished I/O work and dispatches each waiting callback back to V8.",
@@ -30,12 +36,6 @@
     "definedIn": "node-setup-and-repl"
   },
   {
-    "term": "terminal",
-    "aliases": [],
-    "definition": "A text window where you type commands for your operating system to run.",
-    "definedIn": "what-is-nodejs"
-  },
-  {
     "term": "script",
     "aliases": ["scripts"],
     "definition": "A plain text .js or .ts file that Node.js executes from top to bottom.",
@@ -46,5 +46,41 @@
     "aliases": [],
     "definition": "Removing erasable TypeScript type annotations in memory before passing plain JavaScript to V8.",
     "definedIn": "running-scripts"
+  },
+  {
+    "term": "ES Module",
+    "aliases": ["ESM", "ES Modules"],
+    "definition": "JavaScript's standard module format using static import and export statements.",
+    "definedIn": "es-modules-in-node"
+  },
+  {
+    "term": "CommonJS",
+    "aliases": ["CJS"],
+    "definition": "Node.js's original module format that loads modules synchronously with require() and exports values via module.exports.",
+    "definedIn": "commonjs-and-interop"
+  },
+  {
+    "term": "npm",
+    "aliases": [],
+    "definition": "Node Package Manager: the public JavaScript package registry and CLI tool shipped with Node.js.",
+    "definedIn": "package-json-and-npm"
+  },
+  {
+    "term": "SemVer",
+    "aliases": ["Semantic Versioning"],
+    "definition": "A three-part version format (MAJOR.MINOR.PATCH) signaling breaking changes, new features, or bug fixes.",
+    "definedIn": "package-json-and-npm"
+  },
+  {
+    "term": "lockfile",
+    "aliases": [],
+    "definition": "package-lock.json, an auto-generated file pinning the exact version and hash of every installed package.",
+    "definedIn": "npm-scripts-and-lockfiles"
+  },
+  {
+    "term": "npx",
+    "aliases": [],
+    "definition": "An npm command runner that executes local project binaries or downloads one-off CLI packages temporarily.",
+    "definedIn": "npm-scripts-and-lockfiles"
   }
 ]

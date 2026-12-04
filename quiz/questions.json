@@ -126,5 +126,148 @@
     ],
     "answer": "a",
     "explanation": "node -p evaluates the expression you pass and prints its return value directly to stdout."
+  },
+  {
+    "id": "modules-and-packages-01",
+    "topic": "modules-and-packages",
+    "lesson": "es-modules-in-node",
+    "type": "single-choice",
+    "prompt": "What happens when an ES Module writes import { formatCents } from './money' without the .js file extension?",
+    "options": [
+      { "id": "a", "text": "Node.js automatically tries .js, .mjs, and .json in order" },
+      { "id": "b", "text": "Node.js loads money.js if it sits in the same folder" },
+      { "id": "c", "text": "Node.js throws ERR_MODULE_NOT_FOUND because relative ESM imports require extensions" },
+      { "id": "d", "text": "Node.js treats the file as CommonJS instead" }
+    ],
+    "answer": "c",
+    "explanation": "Unlike CommonJS require(), Node.js ES Module resolution requires full file extensions on relative imports."
+  },
+  {
+    "id": "modules-and-packages-02",
+    "topic": "modules-and-packages",
+    "lesson": "es-modules-in-node",
+    "type": "fill-blank",
+    "prompt": "Which property and value in package.json tells Node.js to treat .js files in that project as ES Modules? Set type to:",
+    "answer": ["module"],
+    "explanation": "Setting \"type\": \"module\" in package.json makes Node.js load .js files in that package scope as ES Modules."
+  },
+  {
+    "id": "modules-and-packages-03",
+    "topic": "modules-and-packages",
+    "lesson": "es-modules-in-node",
+    "type": "single-choice",
+    "prompt": "Why should you write import fs from 'node:fs/promises' instead of 'fs/promises'?",
+    "options": [
+      { "id": "a", "text": "The node: prefix makes it explicit that the module is built in and is required for modules like node:test" },
+      { "id": "b", "text": "Without node:, fs/promises runs synchronously" },
+      { "id": "c", "text": "The node: prefix converts CommonJS packages into ES Modules" },
+      { "id": "d", "text": "Built-in modules cannot be imported in ESM without node:" }
+    ],
+    "answer": "a",
+    "explanation": "The node: URL scheme prevents collisions with third-party npm packages and is mandatory for newer built-ins like node:test and node:sqlite."
+  },
+  {
+    "id": "modules-and-packages-04",
+    "topic": "modules-and-packages",
+    "lesson": "commonjs-and-interop",
+    "type": "single-choice",
+    "prompt": "In Node.js 24 LTS, what happens when a CommonJS file calls require() on an ES Module that uses top-level await?",
+    "options": [
+      { "id": "a", "text": "require() waits until the top-level await resolves and returns the exports" },
+      { "id": "b", "text": "require() throws ERR_REQUIRE_ASYNC_MODULE; you must use dynamic import() instead" },
+      { "id": "c", "text": "require() returns an empty object silently" },
+      { "id": "d", "text": "Node.js rewrites the file as CommonJS before loading" }
+    ],
+    "answer": "b",
+    "explanation": "Node.js 24 allows require() on synchronous ES Modules, but an ESM graph containing top-level await throws ERR_REQUIRE_ASYNC_MODULE."
+  },
+  {
+    "id": "modules-and-packages-05",
+    "topic": "modules-and-packages",
+    "lesson": "commonjs-and-interop",
+    "type": "match-pair",
+    "prompt": "Match each file extension or mechanism to how Node.js loads it.",
+    "pairs": [
+      { "left": ".mjs", "right": "Always loaded as an ES Module" },
+      { "left": ".cjs", "right": "Always loaded as CommonJS" },
+      { "left": "import()", "right": "Loads any module asynchronously and returns a Promise" },
+      { "left": "module.exports", "right": "Exposes values from a CommonJS module" }
+    ],
+    "explanation": ".mjs and .cjs override package.json type settings, while dynamic import() works from both CJS and ESM."
+  },
+  {
+    "id": "modules-and-packages-06",
+    "topic": "modules-and-packages",
+    "lesson": "package-json-and-npm",
+    "type": "single-choice",
+    "prompt": "If package.json lists a dependency as \"^5.1.0\", which version range does npm allow on update?",
+    "options": [
+      { "id": "a", "text": "Only 5.1.0 exactly" },
+      { "id": "b", "text": "5.1.x patch releases only (< 5.2.0)" },
+      { "id": "c", "text": "Any version including 6.0.0 and above" },
+      { "id": "d", "text": "Compatible 5.x.x minor and patch updates (>= 5.1.0 < 6.0.0)" }
+    ],
+    "answer": "d",
+    "explanation": "The caret (^) allows minor and patch updates that keep the same non-zero major version."
+  },
+  {
+    "id": "modules-and-packages-07",
+    "topic": "modules-and-packages",
+    "lesson": "package-json-and-npm",
+    "type": "single-choice",
+    "prompt": "Where should a testing or linting package used only during development be recorded?",
+    "options": [
+      { "id": "a", "text": "devDependencies via npm install -D" },
+      { "id": "b", "text": "dependencies via npm install" },
+      { "id": "c", "text": "scripts inside package.json" },
+      { "id": "d", "text": "global node_modules only" }
+    ],
+    "answer": "a",
+    "explanation": "devDependencies keeps build, lint, and test tools separate so production installs can skip them with --omit=dev."
+  },
+  {
+    "id": "modules-and-packages-08",
+    "topic": "modules-and-packages",
+    "lesson": "npm-scripts-and-lockfiles",
+    "type": "single-choice",
+    "prompt": "Why do CI pipelines run npm ci instead of npm install?",
+    "options": [
+      { "id": "a", "text": "npm ci automatically upgrades every package to the latest major release" },
+      { "id": "b", "text": "npm ci installs strictly from package-lock.json after wiping node_modules and fails if the lockfile is out of sync" },
+      { "id": "c", "text": "npm ci creates package.json if it is missing" },
+      { "id": "d", "text": "npm ci skips downloading packages from the registry" }
+    ],
+    "answer": "b",
+    "explanation": "npm ci guarantees clean, deterministic installs that match package-lock.json byte for byte."
+  },
+  {
+    "id": "modules-and-packages-09",
+    "topic": "modules-and-packages",
+    "lesson": "npm-scripts-and-lockfiles",
+    "type": "multiple-choice",
+    "prompt": "Which statements about npm scripts and npx are true?",
+    "options": [
+      { "id": "a", "text": "npm scripts automatically add node_modules/.bin to PATH while running" },
+      { "id": "b", "text": "You must type npm run start because start has no shortcut" },
+      { "id": "c", "text": "npx checks local node_modules/.bin before global or temporary installs" },
+      { "id": "d", "text": "Pass -- before extra flags forwarded to an npm script" }
+    ],
+    "answer": ["a", "c", "d"],
+    "explanation": "npm start and npm test are built-in shortcuts (no run keyword needed), while PATH resolution, npx lookup order, and -- flag forwarding work as described."
+  },
+  {
+    "id": "modules-and-packages-10",
+    "topic": "modules-and-packages",
+    "lesson": "npm-scripts-and-lockfiles",
+    "type": "single-choice",
+    "prompt": "How do you pass --watch to the underlying command configured in npm test?",
+    "options": [
+      { "id": "a", "text": "npm test --watch" },
+      { "id": "b", "text": "npm run --watch test" },
+      { "id": "c", "text": "npm test -- --watch" },
+      { "id": "d", "text": "npx test --watch" }
+    ],
+    "answer": "c",
+    "explanation": "A standalone -- tells npm to stop parsing its own options and forward remaining flags directly to the script."
   }
 ]
