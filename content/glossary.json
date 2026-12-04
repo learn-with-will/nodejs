@@ -154,5 +154,23 @@
     "aliases": ["Buffers"],
     "definition": "Node.js's fixed-length array of raw binary bytes (a Uint8Array subclass) used for files, sockets, and cryptography.",
     "definedIn": "buffers-and-encodings"
+  },
+  {
+    "term": "stream",
+    "aliases": ["streams"],
+    "definition": "A sequence of data chunks processed incrementally over time rather than buffered all at once in memory.",
+    "definedIn": "readable-writable-backpressure"
+  },
+  {
+    "term": "backpressure",
+    "aliases": [],
+    "definition": "The flow-control signal a slower Writable sends back to pause a faster Readable so unread chunks do not overflow RAM.",
+    "definedIn": "readable-writable-backpressure"
+  },
+  {
+    "term": "Transform stream",
+    "aliases": ["Transform"],
+    "definition": "A duplex stream whose output is computed chunk-by-chunk from its input inside a streaming pipeline.",
+    "definedIn": "transform-streams"
   }
 ]

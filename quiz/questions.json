@@ -1179,6 +1179,134 @@
       { "id": "d", "text": "latin1" }
     ],
     "answer": "c",
-    "explanation": "Passing 'hex' to toString() or Buffer.from() encodes each byte as two hexadecimal characters."
+    "explanation": "Encoding bytes as 'hex' represents each byte using two hexadecimal digits."
+  },
+  {
+    "id": "streams-01",
+    "topic": "streams",
+    "lesson": "readable-writable-backpressure",
+    "type": "single-choice",
+    "prompt": "What does writer.write(chunk) returning false signal to the Readable producer?",
+    "options": [
+      { "id": "a", "text": "The file was deleted" },
+      { "id": "b", "text": "The Writable stream finished and closed" },
+      { "id": "c", "text": "The internal buffer reached highWaterMark, so the producer should pause until the drain event fires" },
+      { "id": "d", "text": "The chunk contained invalid UTF-8" }
+    ],
+    "answer": "c",
+    "explanation": "A false return value triggers backpressure: pause the Readable and call resume() when the Writable emits 'drain'."
+  },
+  {
+    "id": "streams-02",
+    "topic": "streams",
+    "lesson": "readable-writable-backpressure",
+    "type": "single-choice",
+    "prompt": "Why is createReadStream() preferred over readFile() when serving a 1.5 GB export file?",
+    "options": [
+      { "id": "a", "text": "createReadStream() deletes the file after reading" },
+      { "id": "b", "text": "readFile() cannot read binary files" },
+      { "id": "c", "text": "createReadStream() compresses the file automatically" },
+      { "id": "d", "text": "createReadStream() keeps memory near constant by processing small chunks instead of buffering 1.5 GB in RAM" }
+    ],
+    "answer": "d",
+    "explanation": "Streaming processes small fixed-size buffers (default 64 KB) rather than loading the entire file into memory."
+  },
+  {
+    "id": "streams-03",
+    "topic": "streams",
+    "lesson": "streams-pipeline-and-iteration",
+    "type": "single-choice",
+    "prompt": "Why should production code use await pipeline(src, dest) from node:stream/promises instead of src.pipe(dest)?",
+    "options": [
+      { "id": "a", "text": "pipe() does not support backpressure" },
+      { "id": "b", "text": "pipeline() works only with text files" },
+      { "id": "c", "text": "pipeline() forwards errors across all stages, destroys streams on failure, and returns a Promise" },
+      { "id": "d", "text": "pipe() has been removed from Node.js 24" }
+    ],
+    "answer": "c",
+    "explanation": ".pipe() neither propagates errors down a chain nor cleans up earlier streams when a downstream stage fails."
+  },
+  {
+    "id": "streams-04",
+    "topic": "streams",
+    "lesson": "streams-pipeline-and-iteration",
+    "type": "fill-blank",
+    "prompt": "Which built-in module specifier exports the Promise-based pipeline() helper you can await?",
+    "answer": ["node:stream/promises"],
+    "explanation": "Import { pipeline } from 'node:stream/promises' to use streams cleanly with async/await and try/catch."
+  },
+  {
+    "id": "streams-05",
+    "topic": "streams",
+    "lesson": "streams-pipeline-and-iteration",
+    "type": "ordering",
+    "prompt": "Order the stages inside a streaming compression pipeline from source to destination.",
+    "items": [
+      { "id": "st1", "text": "createReadStream('orders.jsonl')" },
+      { "id": "st2", "text": "upperCase Transform stream" },
+      { "id": "st3", "text": "createGzip() compression stream" },
+      { "id": "st4", "text": "createWriteStream('orders.jsonl.gz')" }
+    ],
+    "answer": ["st1", "st2", "st3", "st4"],
+    "explanation": "pipeline() accepts a Readable first, zero or more Transform/Duplex streams in order, and a Writable last."
+  },
+  {
+    "id": "streams-06",
+    "topic": "streams",
+    "lesson": "transform-streams",
+    "type": "single-choice",
+    "prompt": "Inside new Transform({ transform(chunk, enc, callback) { ... } }), what happens if you return a string without calling callback?",
+    "options": [
+      { "id": "a", "text": "Node.js forwards the returned string automatically" },
+      { "id": "b", "text": "The stream skips the chunk and moves on" },
+      { "id": "c", "text": "Node.js converts the return value into an Error" },
+      { "id": "d", "text": "The pipeline hangs waiting for callback() because Node.js ignores return values from transform()" }
+    ],
+    "answer": "d",
+    "explanation": "Transform implementations must call callback(null, data) (or this.push(data) followed by callback()) to advance the stream."
+  },
+  {
+    "id": "streams-07",
+    "topic": "streams",
+    "lesson": "transform-streams",
+    "type": "single-choice",
+    "prompt": "Which optional method on a Transform stream emits leftover buffered data right before the stream finishes?",
+    "options": [
+      { "id": "a", "text": "drain(callback)" },
+      { "id": "b", "text": "close(callback)" },
+      { "id": "c", "text": "flush(callback)" },
+      { "id": "d", "text": "pause(callback)" }
+    ],
+    "answer": "c",
+    "explanation": "flush(callback) runs once after all input chunks have been processed so trailing partial lines or trailers can be pushed."
+  },
+  {
+    "id": "streams-08",
+    "topic": "streams",
+    "lesson": "streams-pipeline-and-iteration",
+    "type": "multiple-choice",
+    "prompt": "Which statements about consuming Readable streams in Node.js are correct?",
+    "options": [
+      { "id": "a", "text": "pipe() automatically closes all upstream streams if the writable throws an error" },
+      { "id": "b", "text": "for await (const chunk of readable) applies backpressure between loop iterations" },
+      { "id": "c", "text": "highWaterMark controls the internal buffer threshold before pausing" },
+      { "id": "d", "text": "await pipeline(...) cleans up every stream even when a middle Transform fails" }
+    ],
+    "answer": ["b", "c", "d"],
+    "explanation": "for await...of, highWaterMark, and pipeline() handle backpressure and cleanup safely; .pipe() does not clean up on failure."
+  },
+  {
+    "id": "streams-09",
+    "topic": "streams",
+    "lesson": "transform-streams",
+    "type": "match-pair",
+    "prompt": "Match each stream class or method to its role.",
+    "pairs": [
+      { "left": "createReadStream", "right": "Produces file chunks incrementally as a Readable stream" },
+      { "left": "createWriteStream", "right": "Consumes chunks incrementally and emits drain when ready" },
+      { "left": "createGzip", "right": "Built-in Transform stream that compresses chunks" },
+      { "left": "flush", "right": "Emits any buffered remainder when upstream input ends" }
+    ],
+    "explanation": "Readable sources, Transform middle stages, and Writable destinations compose cleanly inside pipeline()."
   }
 ]
