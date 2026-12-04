@@ -525,5 +525,133 @@
     ],
     "answer": ["a", "b", "c"],
     "explanation": "path.join ensures cross-platform paths, integer cents prevent float drift, and JSONL supports safe appends without blocking HTTP requests."
+  },
+  {
+    "id": "async-fundamentals-01",
+    "topic": "async-fundamentals",
+    "lesson": "async-and-promises",
+    "type": "single-choice",
+    "prompt": "In Node.js's classic error-first callback convention, what is passed as the first argument to the callback when an operation succeeds?",
+    "options": [
+      { "id": "a", "text": "true" },
+      { "id": "b", "text": "The result object" },
+      { "id": "c", "text": "null (or undefined)" },
+      { "id": "d", "text": "An empty Error" }
+    ],
+    "answer": "c",
+    "explanation": "Error-first callbacks pass (err, result), placing null in the error slot when the operation succeeds."
+  },
+  {
+    "id": "async-fundamentals-02",
+    "topic": "async-fundamentals",
+    "lesson": "async-and-promises",
+    "type": "single-choice",
+    "prompt": "What does the await keyword do while waiting for an async file read to finish?",
+    "options": [
+      { "id": "a", "text": "Pauses only the enclosing async function so the Node.js event loop stays free for other work" },
+      { "id": "b", "text": "Blocks the entire V8 thread just like readFileSync" },
+      { "id": "c", "text": "Spawns a new operating system process per line" },
+      { "id": "d", "text": "Converts the Promise into a callback automatically" }
+    ],
+    "answer": "a",
+    "explanation": "await yields control back to the event loop until the Promise settles, keeping the server responsive."
+  },
+  {
+    "id": "async-fundamentals-03",
+    "topic": "async-fundamentals",
+    "lesson": "async-and-promises",
+    "type": "fill-blank",
+    "prompt": "Which function from node:util wraps an error-first callback function so it returns a Promise?",
+    "answer": ["promisify", "util.promisify"],
+    "explanation": "util.promisify converts standard (err, value) callback functions into Promise-returning functions."
+  },
+  {
+    "id": "async-fundamentals-04",
+    "topic": "async-fundamentals",
+    "lesson": "async-and-promises",
+    "type": "single-choice",
+    "prompt": "Which built-in module gives you an awaitable setTimeout delay without writing new Promise manually?",
+    "options": [
+      { "id": "a", "text": "node:fs/promises" },
+      { "id": "b", "text": "node:timers/promises" },
+      { "id": "c", "text": "node:os" },
+      { "id": "d", "text": "node:path" }
+    ],
+    "answer": "b",
+    "explanation": "node:timers/promises exports Promise-based setTimeout and setInterval helpers."
+  },
+  {
+    "id": "async-fundamentals-05",
+    "topic": "async-fundamentals",
+    "lesson": "concurrent-promises-and-errors",
+    "type": "single-choice",
+    "prompt": "If two independent API calls take 100 ms each and one fails, what does Promise.allSettled() return?",
+    "options": [
+      { "id": "a", "text": "It rejects immediately on the failing call" },
+      { "id": "b", "text": "It retries the failed call three times" },
+      { "id": "c", "text": "It returns only the single fulfilled value" },
+      { "id": "d", "text": "An array containing both status objects (one fulfilled, one rejected) without throwing" }
+    ],
+    "answer": "d",
+    "explanation": "Promise.allSettled waits for every Promise to finish and gives each entry's status ('fulfilled' or 'rejected')."
+  },
+  {
+    "id": "async-fundamentals-06",
+    "topic": "async-fundamentals",
+    "lesson": "concurrent-promises-and-errors",
+    "type": "single-choice",
+    "prompt": "What happens by default in Node.js 24 when a Promise rejects and has no await try/catch or .catch() handler?",
+    "options": [
+      { "id": "a", "text": "Node.js ignores it silently" },
+      { "id": "b", "text": "Node.js exits the process with a non-zero exit code (1)" },
+      { "id": "c", "text": "Node.js resolves the Promise to undefined" },
+      { "id": "d", "text": "Node.js opens the REPL automatically" }
+    ],
+    "answer": "b",
+    "explanation": "Modern Node.js defaults to throwing on unhandled Promise rejections, crashing the process with exit code 1."
+  },
+  {
+    "id": "async-fundamentals-07",
+    "topic": "async-fundamentals",
+    "lesson": "concurrent-promises-and-errors",
+    "type": "match-pair",
+    "prompt": "Match each Promise helper or utility to its behavior.",
+    "pairs": [
+      { "left": "Promise.all", "right": "Rejects immediately as soon as any Promise in the array fails" },
+      { "left": "Promise.allSettled", "right": "Collects every fulfilled value and rejection reason without rejecting" },
+      { "left": "Promise.race", "right": "Settles with the outcome of whichever Promise finishes first" },
+      { "left": "AbortSignal.timeout", "right": "Creates a signal that automatically aborts after a set number of milliseconds" }
+    ],
+    "explanation": "Choosing the right combinator and cancellation signal keeps concurrent operations fast and predictable."
+  },
+  {
+    "id": "async-fundamentals-08",
+    "topic": "async-fundamentals",
+    "lesson": "concurrent-promises-and-errors",
+    "type": "multiple-choice",
+    "prompt": "Which mistakes lead to slow or crashing asynchronous Node.js code?",
+    "options": [
+      { "id": "a", "text": "Starting an async task without awaiting it or chaining .catch()" },
+      { "id": "b", "text": "Awaiting independent requests one by one inside a loop when Promise.all fits" },
+      { "id": "c", "text": "Using try/catch around await inside an async function" },
+      { "id": "d", "text": "Calling util.promisify on a callback that does not pass (err, result)" }
+    ],
+    "answer": ["a", "b", "d"],
+    "explanation": "try/catch around await is the standard safe pattern; missing rejection handlers, accidental serial loops, and non-standard callbacks cause bugs."
+  },
+  {
+    "id": "async-fundamentals-09",
+    "topic": "async-fundamentals",
+    "lesson": "async-and-promises",
+    "type": "single-choice",
+    "prompt": "If you forget the await keyword when calling an async function fetchMenu(), what does fetchMenu() return synchronously?",
+    "options": [
+      { "id": "a", "text": "A pending Promise object" },
+      { "id": "b", "text": "null" },
+      { "id": "c", "text": "The parsed menu object" },
+      { "id": "d", "text": "A SyntaxError" }
+    ],
+    "answer": "a",
+    "explanation": "Every async function always returns a Promise; without await, you receive the Promise wrapper rather than its resolved value."
   }
 ]

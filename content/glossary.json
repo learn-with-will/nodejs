@@ -112,5 +112,17 @@
     "aliases": ["file descriptors"],
     "definition": "An integer handle issued by the OS to track an open file or stream until your program closes it.",
     "definedIn": "directories-and-watching"
+  },
+  {
+    "term": "error-first callback",
+    "aliases": ["error-first callbacks"],
+    "definition": "A Node.js callback convention where the first argument is an Error (or null on success) and the second is the result.",
+    "definedIn": "async-and-promises"
+  },
+  {
+    "term": "Promise",
+    "aliases": ["Promises"],
+    "definition": "An object representing an asynchronous task that will either fulfill with a value or reject with an error.",
+    "definedIn": "async-and-promises"
   }
 ]
