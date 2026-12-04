@@ -653,5 +653,148 @@
     ],
     "answer": "a",
     "explanation": "Every async function always returns a Promise; without await, you receive the Promise wrapper rather than its resolved value."
+  },
+  {
+    "id": "http-basics-01",
+    "topic": "http-basics",
+    "lesson": "creating-an-http-server",
+    "type": "single-choice",
+    "prompt": "What happens in a node:http server if your callback writes text with res.write('Hi') but forgets to call res.end()?",
+    "options": [
+      { "id": "a", "text": "Node.js closes the socket automatically after res.write()" },
+      { "id": "b", "text": "The client connection stays open waiting for the rest of the response until it times out" },
+      { "id": "c", "text": "Node.js returns HTTP 404 automatically" },
+      { "id": "d", "text": "res.write() throws ERR_HTTP_HEADERS_SENT" }
+    ],
+    "answer": "b",
+    "explanation": "Every HTTP request handler must call res.end() to signal that the response body is complete."
+  },
+  {
+    "id": "http-basics-02",
+    "topic": "http-basics",
+    "lesson": "creating-an-http-server",
+    "type": "single-choice",
+    "prompt": "When does Node.js throw ERR_HTTP_HEADERS_SENT in a request handler?",
+    "options": [
+      { "id": "a", "text": "When the client sends an empty POST body" },
+      { "id": "b", "text": "When server.close() is called before listen()" },
+      { "id": "c", "text": "When your handler calls res.writeHead() after body chunks or res.end() were already sent" },
+      { "id": "d", "text": "When req.url contains a query string" }
+    ],
+    "answer": "c",
+    "explanation": "HTTP headers precede the response body, so modifying headers after writing or ending a response throws ERR_HTTP_HEADERS_SENT."
+  },
+  {
+    "id": "http-basics-03",
+    "topic": "http-basics",
+    "lesson": "http-routing-and-json",
+    "type": "single-choice",
+    "prompt": "Given const u = new URL('/menu?maxCents=480', 'http://localhost'), which property equals '/menu' without the query string?",
+    "options": [
+      { "id": "a", "text": "u.pathname" },
+      { "id": "b", "text": "u.search" },
+      { "id": "c", "text": "u.origin" },
+      { "id": "d", "text": "u.href" }
+    ],
+    "answer": "a",
+    "explanation": "url.pathname isolates the path portion ('/menu'), while url.searchParams holds parsed query key-value pairs."
+  },
+  {
+    "id": "http-basics-04",
+    "topic": "http-basics",
+    "lesson": "http-routing-and-json",
+    "type": "single-choice",
+    "prompt": "In a raw node:http server, how do you read a JSON body sent by a POST request?",
+    "options": [
+      { "id": "a", "text": "Read req.body directly" },
+      { "id": "b", "text": "Call req.json()" },
+      { "id": "c", "text": "Read req.url.body" },
+      { "id": "d", "text": "Collect incoming chunks with for await (const chunk of req) and call JSON.parse()" }
+    ],
+    "answer": "d",
+    "explanation": "Raw node:http IncomingMessage objects are readable streams; req.body is only populated by framework middleware or your own chunk collector."
+  },
+  {
+    "id": "http-basics-05",
+    "topic": "http-basics",
+    "lesson": "http-client-fetch",
+    "type": "single-choice",
+    "prompt": "What does await fetch('http://127.0.0.1:3000/missing') do when the server responds with HTTP 404?",
+    "options": [
+      { "id": "a", "text": "It resolves with a Response whose res.ok property is false and res.status is 404" },
+      { "id": "b", "text": "It automatically rejects with an HttpError" },
+      { "id": "c", "text": "It retries the request three times" },
+      { "id": "d", "text": "It returns null" }
+    ],
+    "answer": "a",
+    "explanation": "fetch() only rejects on network failures or aborts; HTTP error statuses like 404 and 500 resolve with res.ok === false."
+  },
+  {
+    "id": "http-basics-06",
+    "topic": "http-basics",
+    "lesson": "http-client-fetch",
+    "type": "fill-blank",
+    "prompt": "Which built-in static method creates an abort signal that automatically cancels a slow fetch() request after N milliseconds?",
+    "answer": ["AbortSignal.timeout"],
+    "explanation": "Passing signal: AbortSignal.timeout(3000) aborts a fetch call if it does not finish within 3 seconds."
+  },
+  {
+    "id": "http-basics-07",
+    "topic": "http-basics",
+    "lesson": "http-client-fetch",
+    "type": "multiple-choice",
+    "prompt": "Which options are needed when sending a JSON object with built-in fetch() to POST /orders?",
+    "options": [
+      { "id": "a", "text": "method: 'POST'" },
+      { "id": "b", "text": "headers: { 'Content-Type': 'application/json' }" },
+      { "id": "c", "text": "body: JSON.stringify(payload)" },
+      { "id": "d", "text": "Passing a raw JavaScript object directly as body" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "Passing an unserialized object to body coerces it to '[object Object]'; serialize with JSON.stringify() and set Content-Type."
+  },
+  {
+    "id": "http-basics-08",
+    "topic": "http-basics",
+    "lesson": "project-cafe-http-api",
+    "type": "match-pair",
+    "prompt": "Match each HTTP status code or helper to its role in the Corner Cafe HTTP API.",
+    "pairs": [
+      { "left": "200", "right": "Successful GET response returning menu or order list JSON" },
+      { "left": "201", "right": "Order created successfully by POST /orders" },
+      { "left": "400", "right": "Client sent an unknown drink or invalid quantity" },
+      { "left": "server.listen(0)", "right": "Binds to an open ephemeral port for conflict-free self-tests" }
+    ],
+    "explanation": "Consistent HTTP status codes and ephemeral test ports keep APIs predictable and easy to verify."
+  },
+  {
+    "id": "http-basics-09",
+    "topic": "http-basics",
+    "lesson": "creating-an-http-server",
+    "type": "single-choice",
+    "prompt": "What does server.close() do when a Node.js HTTP server is shutting down?",
+    "options": [
+      { "id": "a", "text": "Deletes incoming request logs" },
+      { "id": "b", "text": "Stops accepting new connections while letting in-flight requests finish" },
+      { "id": "c", "text": "Restarts the server on a new port" },
+      { "id": "d", "text": "Terminates the V8 process mid-response" }
+    ],
+    "answer": "b",
+    "explanation": "server.close() stops new connections and waits for active requests to finish before firing its callback."
+  },
+  {
+    "id": "http-basics-10",
+    "topic": "http-basics",
+    "lesson": "http-routing-and-json",
+    "type": "single-choice",
+    "prompt": "Which Content-Type header should an API send so clients parse the response body as JSON?",
+    "options": [
+      { "id": "a", "text": "text/plain" },
+      { "id": "b", "text": "application/octet-stream" },
+      { "id": "c", "text": "text/html" },
+      { "id": "d", "text": "application/json" }
+    ],
+    "answer": "d",
+    "explanation": "Setting Content-Type: application/json signals to fetch clients and browsers that the response payload is JSON."
   }
 ]

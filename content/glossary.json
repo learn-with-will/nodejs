@@ -124,5 +124,11 @@
     "aliases": ["Promises"],
     "definition": "An object representing an asynchronous task that will either fulfill with a value or reject with an error.",
     "definedIn": "async-and-promises"
+  },
+  {
+    "term": "HTTP",
+    "aliases": [],
+    "definition": "Hypertext Transfer Protocol: the request-and-response protocol used by browsers, APIs, and fetch clients.",
+    "definedIn": "creating-an-http-server"
   }
 ]
