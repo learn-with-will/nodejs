@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "term": "runtime",
+    "aliases": [],
+    "definition": "An environment that executes your code and supplies built-in APIs like file access and networking.",
+    "definedIn": "what-is-nodejs"
+  },
+  {
+    "term": "event loop",
+    "aliases": [],
+    "definition": "The central loop in libuv that waits for finished I/O work and dispatches each waiting callback back to V8.",
+    "definedIn": "what-is-nodejs"
+  },
+  {
+    "term": "non-blocking I/O",
+    "aliases": ["non-blocking"],
+    "definition": "Starting an input or output operation without pausing the main thread while the disk or network responds.",
+    "definedIn": "what-is-nodejs"
+  },
+  {
+    "term": "LTS",
+    "aliases": ["Long-Term Support"],
+    "definition": "A Node.js release line maintained with security fixes and bug patches for 30 months.",
+    "definedIn": "node-setup-and-repl"
+  },
+  {
+    "term": "REPL",
+    "aliases": [],
+    "definition": "Read-Eval-Print Loop: an interactive terminal prompt (>) that evaluates code and prints results immediately.",
+    "definedIn": "node-setup-and-repl"
+  },
+  {
+    "term": "terminal",
+    "aliases": [],
+    "definition": "A text window where you type commands for your operating system to run.",
+    "definedIn": "what-is-nodejs"
+  },
+  {
+    "term": "script",
+    "aliases": ["scripts"],
+    "definition": "A plain text .js or .ts file that Node.js executes from top to bottom.",
+    "definedIn": "running-scripts"
+  },
+  {
+    "term": "type stripping",
+    "aliases": [],
+    "definition": "Removing erasable TypeScript type annotations in memory before passing plain JavaScript to V8.",
+    "definedIn": "running-scripts"
+  }
+]

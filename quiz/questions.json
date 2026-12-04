@@ -1,1 +1,130 @@
-[]
+[
+  {
+    "id": "getting-started-01",
+    "topic": "getting-started",
+    "lesson": "what-is-nodejs",
+    "type": "single-choice",
+    "prompt": "Which two components form the core of the Node.js runtime?",
+    "options": [
+      { "id": "a", "text": "Google V8 and libuv" },
+      { "id": "b", "text": "SpiderMonkey and Webpack" },
+      { "id": "c", "text": "TypeScript and Express" },
+      { "id": "d", "text": "Blink DOM and npm" }
+    ],
+    "answer": "a",
+    "explanation": "Node.js pairs Google's V8 JavaScript engine with libuv, a C library that provides the event loop and non-blocking I/O."
+  },
+  {
+    "id": "getting-started-02",
+    "topic": "getting-started",
+    "lesson": "what-is-nodejs",
+    "type": "single-choice",
+    "prompt": "What happens when a Node.js script tries to read window.location?",
+    "options": [
+      { "id": "a", "text": "It returns the current working directory path" },
+      { "id": "b", "text": "It throws ReferenceError: window is not defined" },
+      { "id": "c", "text": "It opens the default web browser automatically" },
+      { "id": "d", "text": "It returns undefined without throwing" }
+    ],
+    "answer": "b",
+    "explanation": "Browser DOM globals like window and document do not exist in Node.js, so accessing window throws a ReferenceError."
+  },
+  {
+    "id": "getting-started-03",
+    "topic": "getting-started",
+    "lesson": "what-is-nodejs",
+    "type": "ordering",
+    "prompt": "Order the steps Node.js takes when a script performs an asynchronous file read.",
+    "items": [
+      { "id": "s1", "text": "V8 runs JavaScript that calls a node:fs read function" },
+      { "id": "s2", "text": "libuv queues the I/O task in the background so V8 stays free" },
+      { "id": "s3", "text": "The operating system finishes reading bytes from disk" },
+      { "id": "s4", "text": "The event loop dispatches the callback back to V8" }
+    ],
+    "answer": ["s1", "s2", "s3", "s4"],
+    "explanation": "V8 hands I/O through Node bindings to libuv, which delegates to the OS and schedules your callback once the read completes."
+  },
+  {
+    "id": "getting-started-04",
+    "topic": "getting-started",
+    "lesson": "node-setup-and-repl",
+    "type": "single-choice",
+    "prompt": "Which Node.js release track receives 30 months of security and bug-fix support?",
+    "options": [
+      { "id": "a", "text": "Odd-numbered Current releases" },
+      { "id": "b", "text": "Nightly canary builds" },
+      { "id": "c", "text": "Even-numbered LTS releases" },
+      { "id": "d", "text": "All releases with a minor version above 10" }
+    ],
+    "answer": "c",
+    "explanation": "Even-numbered Node.js major releases enter Long-Term Support (LTS) with a 30-month support window."
+  },
+  {
+    "id": "getting-started-05",
+    "topic": "getting-started",
+    "lesson": "node-setup-and-repl",
+    "type": "fill-blank",
+    "prompt": "In the Node.js REPL, which special variable holds the result of the most recently evaluated expression?",
+    "answer": ["_"],
+    "explanation": "The underscore (_) variable stores the value produced by the previous REPL command."
+  },
+  {
+    "id": "getting-started-06",
+    "topic": "getting-started",
+    "lesson": "node-setup-and-repl",
+    "type": "match-pair",
+    "prompt": "Match each Node.js REPL dot command to what it does.",
+    "pairs": [
+      { "left": ".help", "right": "Displays all available REPL commands" },
+      { "left": ".break", "right": "Cancels the current multi-line input block" },
+      { "left": ".load", "right": "Runs a JavaScript file into the active REPL session" },
+      { "left": ".exit", "right": "Closes the REPL and returns to the shell" }
+    ],
+    "explanation": "REPL dot commands control the interactive session without running JavaScript expressions."
+  },
+  {
+    "id": "getting-started-07",
+    "topic": "getting-started",
+    "lesson": "running-scripts",
+    "type": "single-choice",
+    "prompt": "Which command automatically restarts menu.js whenever you save changes to the file?",
+    "options": [
+      { "id": "a", "text": "node -e menu.js" },
+      { "id": "b", "text": "node -p menu.js" },
+      { "id": "c", "text": "node --reload menu.js" },
+      { "id": "d", "text": "node --watch menu.js" }
+    ],
+    "answer": "d",
+    "explanation": "The built-in --watch flag monitors the entry script and imported modules and restarts automatically on edits."
+  },
+  {
+    "id": "getting-started-08",
+    "topic": "getting-started",
+    "lesson": "running-scripts",
+    "type": "multiple-choice",
+    "prompt": "Which TypeScript constructs work natively in Node.js 24 default strip-only mode without extra flags?",
+    "options": [
+      { "id": "a", "text": "interface declarations" },
+      { "id": "b", "text": "enum declarations" },
+      { "id": "c", "text": "Parameter and variable type annotations" },
+      { "id": "d", "text": "namespace blocks" }
+    ],
+    "answer": ["a", "c"],
+    "explanation": "Default type stripping removes erasable syntax like interfaces and type annotations, while enum and namespace require --experimental-transform-types."
+  },
+  {
+    "id": "getting-started-09",
+    "topic": "getting-started",
+    "lesson": "running-scripts",
+    "type": "single-choice",
+    "prompt": "What does the -p flag do when passed to the node command?",
+    "options": [
+      { "id": "a", "text": "Evaluates an inline expression and prints the result" },
+      { "id": "b", "text": "Enables the Node.js permission sandbox" },
+      { "id": "c", "text": "Formats code using Prettier rules" },
+      { "id": "d", "text": "Runs a script in parallel worker threads" }
+    ],
+    "answer": "a",
+    "explanation": "node -p evaluates the expression you pass and prints its return value directly to stdout."
+  }
+]
