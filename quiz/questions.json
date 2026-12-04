@@ -1835,5 +1835,133 @@
     ],
     "answer": "d",
     "explanation": "An open listening socket keeps the Node.js event loop open until server.close() shuts it down."
+  },
+  {
+    "id": "worker-threads-01",
+    "topic": "worker-threads",
+    "lesson": "worker-threads-basics",
+    "type": "single-choice",
+    "prompt": "When should a Node.js backend offload work to Worker Threads?",
+    "options": [
+      { "id": "a", "text": "For everyday HTTP fetch() requests" },
+      { "id": "b", "text": "For simple fs/promises file reads" },
+      { "id": "c", "text": "For heavy CPU-bound JavaScript computations that would otherwise block the main event loop" },
+      { "id": "d", "text": "To replace package.json scripts" }
+    ],
+    "answer": "c",
+    "explanation": "I/O is already non-blocking via libuv, whereas Worker Threads give CPU-intensive JavaScript code separate V8 threads."
+  },
+  {
+    "id": "worker-threads-02",
+    "topic": "worker-threads",
+    "lesson": "worker-threads-basics",
+    "type": "single-choice",
+    "prompt": "Why should production servers pool a fixed number of Worker Threads instead of calling new Worker() inside every HTTP request?",
+    "options": [
+      { "id": "a", "text": "Node.js allows only one Worker per process" },
+      { "id": "b", "text": "new Worker() blocks the main thread synchronously for 10 seconds" },
+      { "id": "c", "text": "Worker Threads cannot use postMessage() more than once" },
+      { "id": "d", "text": "Spawning a fresh V8 isolate per request adds heavy memory and startup overhead and can exhaust RAM under load" }
+    ],
+    "answer": "d",
+    "explanation": "Each Worker creates its own V8 isolate and event loop; reusing a small pool avoids repeated boot cost and memory exhaustion."
+  },
+  {
+    "id": "worker-threads-03",
+    "topic": "worker-threads",
+    "lesson": "worker-threads-basics",
+    "type": "fill-blank",
+    "prompt": "Which boolean export from node:worker_threads is true in the entry thread and false inside spawned workers?",
+    "answer": ["isMainThread"],
+    "explanation": "Checking isMainThread lets a single module act as both the parent launcher and the worker script."
+  },
+  {
+    "id": "worker-threads-04",
+    "topic": "worker-threads",
+    "lesson": "worker-threads-basics",
+    "type": "single-choice",
+    "prompt": "Inside a spawned Worker Thread, which object sends results back to the parent thread?",
+    "options": [
+      { "id": "a", "text": "parentPort.postMessage()" },
+      { "id": "b", "text": "process.stdout.send()" },
+      { "id": "c", "text": "globalThis.reply()" },
+      { "id": "d", "text": "workerData.emit()" }
+    ],
+    "answer": "a",
+    "explanation": "Inside a worker, parentPort provides postMessage() and message events to communicate with the parent thread."
+  },
+  {
+    "id": "worker-threads-05",
+    "topic": "worker-threads",
+    "lesson": "sharedarraybuffer-and-atomics",
+    "type": "single-choice",
+    "prompt": "Why does plain counter[0]++ on an Int32Array backed by SharedArrayBuffer lose counts when two Workers run concurrently?",
+    "options": [
+      { "id": "a", "text": "Int32Array resets to zero after 1,000 writes" },
+      { "id": "b", "text": "Reading, adding 1, and writing back happen in separate steps, allowing both threads to read the same old value" },
+      { "id": "c", "text": "SharedArrayBuffer is read-only inside workers" },
+      { "id": "d", "text": "V8 skips odd numbers across threads" }
+    ],
+    "answer": "b",
+    "explanation": "Without Atomics.add(), two threads can read the same value simultaneously and overwrite each other's increment."
+  },
+  {
+    "id": "worker-threads-06",
+    "topic": "worker-threads",
+    "lesson": "sharedarraybuffer-and-atomics",
+    "type": "single-choice",
+    "prompt": "What happens if you call synchronous Atomics.wait() on the Node.js main thread?",
+    "options": [
+      { "id": "a", "text": "It pauses only the current async function" },
+      { "id": "b", "text": "It speeds up the event loop" },
+      { "id": "c", "text": "Node.js throws a TypeError because blocking the main thread is forbidden" },
+      { "id": "d", "text": "It converts SharedArrayBuffer into a Buffer" }
+    ],
+    "answer": "c",
+    "explanation": "Atomics.wait() blocks the calling thread and is disallowed on the main thread; use Atomics.waitAsync() or postMessage() there."
+  },
+  {
+    "id": "worker-threads-07",
+    "topic": "worker-threads",
+    "lesson": "sharedarraybuffer-and-atomics",
+    "type": "match-pair",
+    "prompt": "Match each Worker Thread or Atomics primitive to its role.",
+    "pairs": [
+      { "left": "workerData", "right": "Cloned startup payload passed into a new Worker" },
+      { "left": "SharedArrayBuffer", "right": "Raw binary memory shared directly across threads without copying" },
+      { "left": "Atomics.add()", "right": "Thread-safe read-modify-write integer addition" },
+      { "left": "Atomics.load()", "right": "Atomic read from a shared TypedArray slot" }
+    ],
+    "explanation": "workerData passes startup arguments while SharedArrayBuffer and Atomics synchronize shared binary counters."
+  },
+  {
+    "id": "worker-threads-08",
+    "topic": "worker-threads",
+    "lesson": "sharedarraybuffer-and-atomics",
+    "type": "multiple-choice",
+    "prompt": "Which statements accurately compare postMessage() and SharedArrayBuffer?",
+    "options": [
+      { "id": "a", "text": "postMessage() copies data safely between threads and is the simplest default" },
+      { "id": "b", "text": "SharedArrayBuffer avoids copying bytes when workers share a raw binary buffer" },
+      { "id": "c", "text": "SharedArrayBuffer writes must use Atomics to prevent race conditions" },
+      { "id": "d", "text": "SharedArrayBuffer automatically wraps every JavaScript object" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "SharedArrayBuffer only holds raw bytes (via TypedArrays + Atomics), whereas postMessage() clones structured JS values."
+  },
+  {
+    "id": "worker-threads-09",
+    "topic": "worker-threads",
+    "lesson": "worker-threads-basics",
+    "type": "single-choice",
+    "prompt": "Which property on a Worker instance emits uncaught exceptions thrown inside the worker thread?",
+    "options": [
+      { "id": "a", "text": "worker.on('crash')" },
+      { "id": "b", "text": "worker.on('fail')" },
+      { "id": "c", "text": "worker.on('reject')" },
+      { "id": "d", "text": "worker.on('error')" }
+    ],
+    "answer": "d",
+    "explanation": "Like all Node.js EventEmitters, Workers emit an 'error' event if an unhandled exception occurs inside the worker."
   }
 ]
