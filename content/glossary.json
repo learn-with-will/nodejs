@@ -100,5 +100,17 @@
     "aliases": ["exit codes"],
     "definition": "A small integer (0 for success, non-zero for failure) returned by a process to the terminal when it finishes.",
     "definedIn": "stdio-and-exit-codes"
+  },
+  {
+    "term": "absolute path",
+    "aliases": ["absolute paths"],
+    "definition": "A complete file location starting from the filesystem root (/ or C:\\) rather than the current working directory.",
+    "definedIn": "paths-and-normalization"
+  },
+  {
+    "term": "file descriptor",
+    "aliases": ["file descriptors"],
+    "definition": "An integer handle issued by the OS to track an open file or stream until your program closes it.",
+    "definedIn": "directories-and-watching"
   }
 ]

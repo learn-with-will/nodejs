@@ -397,5 +397,133 @@
     ],
     "answer": ["a", "b", "d"],
     "explanation": "Validating non-empty arguments, positive integer quantities, and returning a non-zero exit code prevents silent bad receipts."
+  },
+  {
+    "id": "files-and-paths-01",
+    "topic": "files-and-paths",
+    "lesson": "paths-and-normalization",
+    "type": "single-choice",
+    "prompt": "What does path.resolve('/app/data', '/etc/menu.json') return on Linux?",
+    "options": [
+      { "id": "a", "text": "/app/data/etc/menu.json" },
+      { "id": "b", "text": "/etc/menu.json because path.resolve treats a leading slash as a new root" },
+      { "id": "c", "text": "data/etc/menu.json" },
+      { "id": "d", "text": "It throws an invalid path error" }
+    ],
+    "answer": "b",
+    "explanation": "path.resolve processes segments right to left and stops as soon as an argument forms an absolute path starting at root."
+  },
+  {
+    "id": "files-and-paths-02",
+    "topic": "files-and-paths",
+    "lesson": "paths-and-normalization",
+    "type": "single-choice",
+    "prompt": "What does path.normalize('data//orders/../menu.json') do?",
+    "options": [
+      { "id": "a", "text": "Verifies on disk that menu.json exists" },
+      { "id": "b", "text": "Prepends the current working directory" },
+      { "id": "c", "text": "Simplifies duplicate slashes and .. segments inside the path string" },
+      { "id": "d", "text": "Reads the JSON file into an object" }
+    ],
+    "answer": "c",
+    "explanation": "path.normalize cleans redundant separators and relative dots purely in memory without touching the filesystem."
+  },
+  {
+    "id": "files-and-paths-03",
+    "topic": "files-and-paths",
+    "lesson": "reading-and-writing-files",
+    "type": "single-choice",
+    "prompt": "What does await readFile('menu.json') return if you omit the 'utf8' encoding argument?",
+    "options": [
+      { "id": "a", "text": "A decoded JavaScript string" },
+      { "id": "b", "text": "A parsed JavaScript object" },
+      { "id": "c", "text": "undefined" },
+      { "id": "d", "text": "A binary Buffer instance" }
+    ],
+    "answer": "d",
+    "explanation": "Without an encoding option, fs/promises readFile resolves to a raw Buffer of bytes."
+  },
+  {
+    "id": "files-and-paths-04",
+    "topic": "files-and-paths",
+    "lesson": "reading-and-writing-files",
+    "type": "fill-blank",
+    "prompt": "Which err.code string does Node.js set when readFile() cannot find the requested file?",
+    "answer": ["ENOENT"],
+    "explanation": "ENOENT stands for Error NO ENTry and signals that the target file or directory path does not exist."
+  },
+  {
+    "id": "files-and-paths-05",
+    "topic": "files-and-paths",
+    "lesson": "reading-and-writing-files",
+    "type": "single-choice",
+    "prompt": "Which node:fs/promises function adds a new line to an existing sales.jsonl log without erasing earlier lines?",
+    "options": [
+      { "id": "a", "text": "appendFile()" },
+      { "id": "b", "text": "writeFile()" },
+      { "id": "c", "text": "readFile()" },
+      { "id": "d", "text": "mkdir()" }
+    ],
+    "answer": "a",
+    "explanation": "writeFile() replaces existing content, whereas appendFile() writes new data to the end of the file."
+  },
+  {
+    "id": "files-and-paths-06",
+    "topic": "files-and-paths",
+    "lesson": "directories-and-watching",
+    "type": "single-choice",
+    "prompt": "Why is calling access(path) immediately before readFile(path) considered an anti-pattern?",
+    "options": [
+      { "id": "a", "text": "access() deletes the file after checking" },
+      { "id": "b", "text": "Another process can remove or alter the file between access() and readFile(), creating a race condition" },
+      { "id": "c", "text": "access() blocks the event loop synchronously" },
+      { "id": "d", "text": "readFile() refuses to run after access()" }
+    ],
+    "answer": "b",
+    "explanation": "Attempt the read directly inside try/catch and handle ENOENT rather than doing a racy pre-check."
+  },
+  {
+    "id": "files-and-paths-07",
+    "topic": "files-and-paths",
+    "lesson": "directories-and-watching",
+    "type": "match-pair",
+    "prompt": "Match each node:fs/promises function or option to what it does.",
+    "pairs": [
+      { "left": "mkdir(dir, { recursive: true })", "right": "Creates missing parent directories without failing if the target exists" },
+      { "left": "readdir(dir, { withFileTypes: true })", "right": "Lists directory entries as Dirent objects with isFile() helpers" },
+      { "left": "fh.close()", "right": "Releases an open FileHandle descriptor back to the OS" },
+      { "left": "watch(file, { signal })", "right": "Streams filesystem change events until aborted" }
+    ],
+    "explanation": "Using recursive mkdir, Dirent entries, finally-closed handles, and AbortController-backed watch keeps filesystem code safe."
+  },
+  {
+    "id": "files-and-paths-08",
+    "topic": "files-and-paths",
+    "lesson": "directories-and-watching",
+    "type": "single-choice",
+    "prompt": "What happens if an async function calls open('menu.json', 'r') repeatedly without calling fh.close()?",
+    "options": [
+      { "id": "a", "text": "Node.js automatically limits files to one per folder" },
+      { "id": "b", "text": "The OS overwrites menu.json with zeros" },
+      { "id": "c", "text": "Open file descriptors leak until the OS raises an EMFILE too-many-open-files error" },
+      { "id": "d", "text": "The process switches to CommonJS mode" }
+    ],
+    "answer": "c",
+    "explanation": "Every open() allocates an OS file descriptor; always close FileHandles inside a finally block."
+  },
+  {
+    "id": "files-and-paths-09",
+    "topic": "files-and-paths",
+    "lesson": "project-cafe-ledger",
+    "type": "multiple-choice",
+    "prompt": "Which practices make the Corner Cafe sales ledger portable and reliable?",
+    "options": [
+      { "id": "a", "text": "Building paths with path.join(import.meta.dirname, ...)" },
+      { "id": "b", "text": "Storing prices in integer cents rather than floating-point dollars" },
+      { "id": "c", "text": "Appending single-line JSON records to a .jsonl file" },
+      { "id": "d", "text": "Using readFileSync inside every HTTP route handler" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "path.join ensures cross-platform paths, integer cents prevent float drift, and JSONL supports safe appends without blocking HTTP requests."
   }
 ]
