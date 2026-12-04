@@ -220,5 +220,11 @@
     "aliases": ["Inter-Process Communication"],
     "definition": "A message channel created by child_process.fork() allowing parent and child Node.js processes to exchange messages.",
     "definedIn": "child-process-ipc-and-lifecycle"
+  },
+  {
+    "term": "AsyncLocalStorage",
+    "aliases": [],
+    "definition": "A node:async_hooks class that preserves request-scoped context across async/await, timers, and callbacks.",
+    "definedIn": "perf-hooks-and-async-context"
   }
 ]

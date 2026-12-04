@@ -2091,5 +2091,133 @@
     ],
     "answer": "d",
     "explanation": "fork() wires .send() and 'message' events on both child (in the parent) and process (in the child)."
+  },
+  {
+    "id": "diagnostics-and-debugging-01",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "perf-hooks-and-async-context",
+    "type": "single-choice",
+    "prompt": "Why does AsyncLocalStorage prevent request IDs from mixing between concurrent HTTP requests where a module-level variable fails?",
+    "options": [
+      { "id": "a", "text": "AsyncLocalStorage pauses Request B until Request A finishes" },
+      { "id": "b", "text": "AsyncLocalStorage writes request IDs into SQLite" },
+      { "id": "c", "text": "AsyncLocalStorage binds the store object to each async execution chain across await and callbacks" },
+      { "id": "d", "text": "Module variables are always constants in Node.js" }
+    ],
+    "answer": "c",
+    "explanation": "AsyncLocalStorage isolates context per async call chain created inside store.run(), whereas shared module variables get overwritten across interleaved awaits."
+  },
+  {
+    "id": "diagnostics-and-debugging-02",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "perf-hooks-and-async-context",
+    "type": "single-choice",
+    "prompt": "Why is performance.now() or performance.mark() preferred over Date.now() for timing code spans?",
+    "options": [
+      { "id": "a", "text": "Date.now() throws in ES Modules" },
+      { "id": "b", "text": "performance.now() stops garbage collection" },
+      { "id": "c", "text": "Date.now() returns strings instead of numbers" },
+      { "id": "d", "text": "perf_hooks uses a monotonic high-resolution clock immune to system wall-clock jumps" }
+    ],
+    "answer": "d",
+    "explanation": "System clocks can jump forward or backward via NTP, while perf_hooks provides monotonic sub-millisecond precision."
+  },
+  {
+    "id": "diagnostics-and-debugging-03",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "perf-hooks-and-async-context",
+    "type": "fill-blank",
+    "prompt": "Which built-in module specifier exports AsyncLocalStorage in Node.js?",
+    "answer": ["node:async_hooks"],
+    "explanation": "Import { AsyncLocalStorage } from 'node:async_hooks' to maintain async request-scoped stores."
+  },
+  {
+    "id": "diagnostics-and-debugging-04",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "perf-hooks-and-async-context",
+    "type": "single-choice",
+    "prompt": "What does store.getStore() return when called outside of any store.run() callback?",
+    "options": [
+      { "id": "a", "text": "undefined" },
+      { "id": "b", "text": "An empty array" },
+      { "id": "c", "text": "The global process object" },
+      { "id": "d", "text": "It throws a ReferenceError" }
+    ],
+    "answer": "a",
+    "explanation": "store.getStore() safely returns undefined when invoked outside an active store.run() context."
+  },
+  {
+    "id": "diagnostics-and-debugging-05",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "debugging-with-node-inspector",
+    "type": "single-choice",
+    "prompt": "When debugging a short CLI script that finishes in 10 milliseconds, which flag pauses execution on line 1 until your debugger attaches?",
+    "options": [
+      { "id": "a", "text": "--watch" },
+      { "id": "b", "text": "--inspect-brk" },
+      { "id": "c", "text": "--permission" },
+      { "id": "d", "text": "--test" }
+    ],
+    "answer": "b",
+    "explanation": "--inspect-brk starts the V8 Inspector and breaks immediately before running user code on line 1."
+  },
+  {
+    "id": "diagnostics-and-debugging-06",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "debugging-with-node-inspector",
+    "type": "single-choice",
+    "prompt": "Why should you never bind --inspect=0.0.0.0:9229 on a publicly reachable server?",
+    "options": [
+      { "id": "a", "text": "Port 9229 disables HTTPS" },
+      { "id": "b", "text": "Chrome DevTools only connects on port 80" },
+      { "id": "c", "text": "Anyone able to reach the inspector WebSocket gains full remote code execution inside your Node.js process" },
+      { "id": "d", "text": "0.0.0.0 is invalid syntax in Node.js" }
+    ],
+    "answer": "c",
+    "explanation": "The V8 Inspector can evaluate arbitrary JavaScript in the target process, so keep it bound to 127.0.0.1 or behind a secure SSH tunnel."
+  },
+  {
+    "id": "diagnostics-and-debugging-07",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "debugging-with-node-inspector",
+    "type": "match-pair",
+    "prompt": "Match each debugging or profiling tool to its best use case.",
+    "pairs": [
+      { "left": "node --inspect", "right": "Attaches Chrome DevTools or VS Code to a running server without pausing at start" },
+      { "left": "node --inspect-brk", "right": "Pauses on line 1 so you can debug fast-exiting scripts from the start" },
+      { "left": "Heap Snapshots", "right": "Compares retained objects over time to track down memory leaks" },
+      { "left": "PerformanceObserver", "right": "Collects high-resolution performance.measure() timing spans" }
+    ],
+    "explanation": "Combining inspector breakpoints, heap snapshots, and perf_hooks covers logic bugs, leaks, and latency."
+  },
+  {
+    "id": "diagnostics-and-debugging-08",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "perf-hooks-and-async-context",
+    "type": "multiple-choice",
+    "prompt": "Which statements about AsyncLocalStorage and perf_hooks are accurate?",
+    "options": [
+      { "id": "a", "text": "AsyncLocalStorage propagates context across Promise awaits and timers started inside store.run()" },
+      { "id": "b", "text": "performance.measure() computes duration between two performance.mark() calls" },
+      { "id": "c", "text": "store.getStore() returns undefined outside store.run()" },
+      { "id": "d", "text": "Chrome Inspector port 9229 is safe to expose publicly without authentication" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "AsyncLocalStorage and perf_hooks provide safe tracing and timing, whereas inspector ports must never be exposed publicly."
+  },
+  {
+    "id": "diagnostics-and-debugging-09",
+    "topic": "diagnostics-and-debugging",
+    "lesson": "debugging-with-node-inspector",
+    "type": "single-choice",
+    "prompt": "Which browser URL opens Chrome's built-in panel for attaching to a local Node.js --inspect session?",
+    "options": [
+      { "id": "a", "text": "chrome://settings" },
+      { "id": "b", "text": "chrome://flags" },
+      { "id": "c", "text": "chrome://extensions" },
+      { "id": "d", "text": "chrome://inspect" }
+    ],
+    "answer": "d",
+    "explanation": "Navigating to chrome://inspect lists local Node.js inspector targets on port 9229."
   }
 ]
