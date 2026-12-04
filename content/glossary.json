@@ -172,5 +172,23 @@
     "aliases": ["Transform"],
     "definition": "A duplex stream whose output is computed chunk-by-chunk from its input inside a streaming pipeline.",
     "definedIn": "transform-streams"
+  },
+  {
+    "term": "middleware",
+    "aliases": [],
+    "definition": "An Express function receiving (req, res, next) that inspects, transforms, or responds to requests in pipeline order.",
+    "definedIn": "express-setup-and-routing"
+  },
+  {
+    "term": "SQLite",
+    "aliases": [],
+    "definition": "A serverless, single-file relational SQL database engine embedded directly inside Node.js via node:sqlite.",
+    "definedIn": "node-sqlite"
+  },
+  {
+    "term": "HMAC",
+    "aliases": [],
+    "definition": "Hash-based Message Authentication Code: a cryptographic digest keyed with a secret to verify message integrity and sender.",
+    "definedIn": "node-crypto"
   }
 ]

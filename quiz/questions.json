@@ -1308,5 +1308,276 @@
       { "left": "flush", "right": "Emits any buffered remainder when upstream input ends" }
     ],
     "explanation": "Readable sources, Transform middle stages, and Writable destinations compose cleanly inside pipeline()."
+  },
+  {
+    "id": "express-apis-01",
+    "topic": "express-apis",
+    "lesson": "express-setup-and-routing",
+    "type": "single-choice",
+    "prompt": "In an Express route defined as app.get('/menu/:id', handler), where is the value '42' stored when a client requests GET /menu/42?",
+    "options": [
+      { "id": "a", "text": "req.query.id" },
+      { "id": "b", "text": "req.body.id" },
+      { "id": "c", "text": "req.params.id" },
+      { "id": "d", "text": "req.headers.id" }
+    ],
+    "answer": "c",
+    "explanation": "Named URL path segments like :id are populated as strings on req.params."
+  },
+  {
+    "id": "express-apis-02",
+    "topic": "express-apis",
+    "lesson": "express-setup-and-routing",
+    "type": "single-choice",
+    "prompt": "Why should static routes like /menu/featured be registered before /menu/:id in Express?",
+    "options": [
+      { "id": "a", "text": "Static routes cannot use res.json()" },
+      { "id": "b", "text": "Express deletes duplicate routes on startup" },
+      { "id": "c", "text": "/menu/:id only matches numbers" },
+      { "id": "d", "text": "Express matches routes top-to-bottom, so /menu/:id registered first would treat 'featured' as :id" }
+    ],
+    "answer": "d",
+    "explanation": "Express invokes the first matching route in registration order, so specific paths must precede wildcard :param paths."
+  },
+  {
+    "id": "express-apis-03",
+    "topic": "express-apis",
+    "lesson": "express-middleware-and-json",
+    "type": "single-choice",
+    "prompt": "What happens if an Express route is defined above app.use(express.json()) and tries to read req.body?",
+    "options": [
+      { "id": "a", "text": "Express automatically lifts express.json() to the top" },
+      { "id": "b", "text": "req.body is still parsed as raw text" },
+      { "id": "c", "text": "req.body is undefined because middleware runs strictly in registration order" },
+      { "id": "d", "text": "Express throws a startup error" }
+    ],
+    "answer": "c",
+    "explanation": "Middleware only applies to routes registered after it in the Express pipeline."
+  },
+  {
+    "id": "express-apis-04",
+    "topic": "express-apis",
+    "lesson": "express-middleware-and-json",
+    "type": "single-choice",
+    "prompt": "What happens if custom middleware logs a request and returns without calling next() or sending a response?",
+    "options": [
+      { "id": "a", "text": "Express calls the next route automatically" },
+      { "id": "b", "text": "Express returns 204 No Content" },
+      { "id": "c", "text": "Express restarts the server" },
+      { "id": "d", "text": "The client request hangs indefinitely waiting for a response" }
+    ],
+    "answer": "d",
+    "explanation": "Every middleware must either terminate the response (res.json, res.send, res.end) or invoke next()."
+  },
+  {
+    "id": "express-apis-05",
+    "topic": "express-apis",
+    "lesson": "express-middleware-and-json",
+    "type": "fill-blank",
+    "prompt": "Which built-in Express middleware function parses incoming application/json request bodies into req.body?",
+    "answer": ["express.json()", "express.json"],
+    "explanation": "Mounting app.use(express.json()) parses JSON payloads and optionally enforces a size limit like { limit: '100kb' }."
+  },
+  {
+    "id": "express-apis-06",
+    "topic": "express-apis",
+    "lesson": "express-routers-and-errors",
+    "type": "single-choice",
+    "prompt": "How does Express 5 handle an error thrown inside an async route handler like app.get('/x', async (req, res) => { throw new Error('fail'); })?",
+    "options": [
+      { "id": "a", "text": "It crashes Node.js unless wrapped in asyncHandler" },
+      { "id": "b", "text": "It ignores the rejected Promise" },
+      { "id": "c", "text": "Express 5 automatically catches the rejected Promise and forwards it to your error-handling middleware" },
+      { "id": "d", "text": "It retries the route automatically" }
+    ],
+    "answer": "c",
+    "explanation": "Express 5 natively supports async route handlers and forwards returned Promise rejections to (err, req, res, next) middleware."
+  },
+  {
+    "id": "express-apis-07",
+    "topic": "express-apis",
+    "lesson": "express-routers-and-errors",
+    "type": "single-choice",
+    "prompt": "Why does removing the unused 4th parameter _next from app.use((err, req, res) => ...) break Express error handling?",
+    "options": [
+      { "id": "a", "text": "JavaScript forbids 3-parameter arrow functions" },
+      { "id": "b", "text": "Express only accepts named functions for errors" },
+      { "id": "c", "text": "res.status() requires 4 parameters" },
+      { "id": "d", "text": "Express checks function arity (4 parameters) to distinguish error middleware from normal middleware" }
+    ],
+    "answer": "d",
+    "explanation": "Express inspects fn.length === 4 to register error-handling middleware; 3-parameter middleware receives (req, res, next) instead."
+  },
+  {
+    "id": "express-apis-08",
+    "topic": "express-apis",
+    "lesson": "express-routers-and-errors",
+    "type": "match-pair",
+    "prompt": "Match each Express 5 component to its responsibility.",
+    "pairs": [
+      { "left": "express.Router()", "right": "Groups related feature routes into a mountable module" },
+      { "left": "express.json({ limit: '100kb' })", "right": "Parses JSON bodies while capping payload size" },
+      { "left": "req.params", "right": "Holds named path parameters such as :id" },
+      { "left": "(err, req, res, next)", "right": "Centralized error handler registered after all routes" }
+    ],
+    "explanation": "Routers, JSON body parsing, route parameters, and 4-parameter error middleware form a clean Express 5 API."
+  },
+  {
+    "id": "express-apis-09",
+    "topic": "express-apis",
+    "lesson": "express-routers-and-errors",
+    "type": "multiple-choice",
+    "prompt": "Which rules keep an Express 5 API reliable?",
+    "options": [
+      { "id": "a", "text": "Mounting error middleware before any routes" },
+      { "id": "b", "text": "Calling return before res.status(404).json(...) on early exits" },
+      { "id": "c", "text": "Registering app.use(express.json()) before POST/PATCH routes" },
+      { "id": "d", "text": "Keeping all 4 parameters in centralized error middleware" }
+    ],
+    "answer": ["b", "c", "d"],
+    "explanation": "Error middleware must come last (after routes), while early returns, middleware order, and 4-parameter signatures prevent bugs."
+  },
+  {
+    "id": "express-apis-10",
+    "topic": "express-apis",
+    "lesson": "express-setup-and-routing",
+    "type": "single-choice",
+    "prompt": "Which property contains '480' when a client requests GET /menu?maxCents=480 in Express?",
+    "options": [
+      { "id": "a", "text": "req.params.maxCents" },
+      { "id": "b", "text": "req.body.maxCents" },
+      { "id": "c", "text": "req.query.maxCents" },
+      { "id": "d", "text": "req.path.maxCents" }
+    ],
+    "answer": "c",
+    "explanation": "Express automatically parses query string key-value pairs into req.query."
+  },
+  {
+    "id": "data-and-crypto-01",
+    "topic": "data-and-crypto",
+    "lesson": "node-sqlite",
+    "type": "single-choice",
+    "prompt": "How must you import DatabaseSync from Node.js's built-in SQLite module?",
+    "options": [
+      { "id": "a", "text": "import { DatabaseSync } from 'sqlite'" },
+      { "id": "b", "text": "import { DatabaseSync } from 'sqlite3'" },
+      { "id": "c", "text": "import { DatabaseSync } from 'node:sqlite'" },
+      { "id": "d", "text": "import { DatabaseSync } from 'node:fs/sqlite'" }
+    ],
+    "answer": "c",
+    "explanation": "node:sqlite is exposed strictly under the node: prefix and fails if imported without node:."
+  },
+  {
+    "id": "data-and-crypto-02",
+    "topic": "data-and-crypto",
+    "lesson": "node-sqlite",
+    "type": "single-choice",
+    "prompt": "Why should you pass user input with ? placeholders in db.prepare('SELECT * FROM orders WHERE drink = ?').all(drink)?",
+    "options": [
+      { "id": "a", "text": "Placeholders compress the database file" },
+      { "id": "b", "text": "Placeholders convert queries to async Promises" },
+      { "id": "c", "text": "SQLite refuses to run SELECT without ?" },
+      { "id": "d", "text": "Parameterized queries keep user text separate from SQL syntax, preventing SQL injection" }
+    ],
+    "answer": "d",
+    "explanation": "Interpolating untrusted strings directly into SQL enables SQL injection; prepared statement placeholders bind values safely."
+  },
+  {
+    "id": "data-and-crypto-03",
+    "topic": "data-and-crypto",
+    "lesson": "node-sqlite",
+    "type": "fill-blank",
+    "prompt": "Which special path string passed to new DatabaseSync(...) creates a fast in-memory SQLite database for tests?",
+    "answer": [":memory:"],
+    "explanation": "Passing ':memory:' opens an isolated, in-RAM SQLite database that disappears cleanly when closed."
+  },
+  {
+    "id": "data-and-crypto-04",
+    "topic": "data-and-crypto",
+    "lesson": "node-crypto",
+    "type": "single-choice",
+    "prompt": "Why should webhook HMAC signatures be compared with timingSafeEqual() rather than ===?",
+    "options": [
+      { "id": "a", "text": "timingSafeEqual() converts hex to UTF-8" },
+      { "id": "b", "text": "=== fails on strings longer than 32 characters" },
+      { "id": "c", "text": "=== returns early at the first differing byte, leaking timing clues to attackers" },
+      { "id": "d", "text": "timingSafeEqual() hashes the payload automatically" }
+    ],
+    "answer": "c",
+    "explanation": "Constant-time comparison inspects every byte of equal-length Buffers so timing measurements cannot reveal partial signature matches."
+  },
+  {
+    "id": "data-and-crypto-05",
+    "topic": "data-and-crypto",
+    "lesson": "node-crypto",
+    "type": "single-choice",
+    "prompt": "Why is plain SHA-256 unsuitable for storing user passwords compared to crypto.scrypt()?",
+    "options": [
+      { "id": "a", "text": "SHA-256 output changes every time you run it" },
+      { "id": "b", "text": "SHA-256 is too slow on Node.js" },
+      { "id": "c", "text": "scrypt() is reversible so servers can recover forgotten passwords" },
+      { "id": "d", "text": "SHA-256 is fast on GPUs, whereas salted scrypt() is deliberately memory- and compute-hard against brute force" }
+    ],
+    "answer": "d",
+    "explanation": "Password storage requires a slow, salted key-derivation function like async crypto.scrypt() rather than a fast checksum like SHA-256."
+  },
+  {
+    "id": "data-and-crypto-06",
+    "topic": "data-and-crypto",
+    "lesson": "node-crypto",
+    "type": "match-pair",
+    "prompt": "Match each node:crypto function to its purpose.",
+    "pairs": [
+      { "left": "randomUUID()", "right": "Generates a cryptographically random v4 UUID" },
+      { "left": "createHash('sha256')", "right": "Computes a fast fixed-size integrity digest" },
+      { "left": "createHmac('sha256', secret)", "right": "Produces a secret-keyed signature for webhooks or tokens" },
+      { "left": "scrypt()", "right": "Derives salted password hashes resistant to brute-force cracking" }
+    ],
+    "explanation": "Choosing the right cryptographic primitive matches each security requirement."
+  },
+  {
+    "id": "data-and-crypto-07",
+    "topic": "data-and-crypto",
+    "lesson": "node-sqlite",
+    "type": "single-choice",
+    "prompt": "Which prepared statement method executes an INSERT and returns { changes, lastInsertRowid }?",
+    "options": [
+      { "id": "a", "text": "stmt.get()" },
+      { "id": "b", "text": "stmt.all()" },
+      { "id": "c", "text": "stmt.run()" },
+      { "id": "d", "text": "stmt.fetch()" }
+    ],
+    "answer": "c",
+    "explanation": "stmt.run(...) executes write statements and reports affected row count and lastInsertRowid."
+  },
+  {
+    "id": "data-and-crypto-08",
+    "topic": "data-and-crypto",
+    "lesson": "project-cafe-express-api",
+    "type": "multiple-choice",
+    "prompt": "Which safeguards belong in the Corner Cafe Express 5 and SQLite API?",
+    "options": [
+      { "id": "a", "text": "Building SQL statements with template literal interpolation" },
+      { "id": "b", "text": "Validating drink existence and positive integer qty before inserting" },
+      { "id": "c", "text": "Using ? placeholders in db.prepare(...).run(...)" },
+      { "id": "d", "text": "Closing the HTTP server and SQLite database cleanly after tests" }
+    ],
+    "answer": ["b", "c", "d"],
+    "explanation": "Input validation, parameterized SQL queries, and clean server/DB teardown prevent corruption and injection."
+  },
+  {
+    "id": "data-and-crypto-09",
+    "topic": "data-and-crypto",
+    "lesson": "node-crypto",
+    "type": "single-choice",
+    "prompt": "What happens if you pass two Buffers of different lengths to timingSafeEqual(a, b)?",
+    "options": [
+      { "id": "a", "text": "It pads the shorter Buffer with zeros" },
+      { "id": "b", "text": "It returns false silently" },
+      { "id": "c", "text": "It truncates the longer Buffer" },
+      { "id": "d", "text": "It throws a RangeError requiring equal byte lengths" }
+    ],
+    "answer": "d",
+    "explanation": "timingSafeEqual() requires both Buffers to share the exact same byteLength, otherwise it throws RangeError."
   }
 ]
