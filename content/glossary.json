@@ -142,5 +142,11 @@
     "aliases": ["microtasks"],
     "definition": "A short callback queued via Promise.then, await, or queueMicrotask() that drains right after the current call stack clears.",
     "definedIn": "microtasks-and-timers"
+  },
+  {
+    "term": "EventEmitter",
+    "aliases": [],
+    "definition": "Node.js's built-in publish-subscribe class from node:events for emitting named events and running registered listeners.",
+    "definedIn": "eventemitter-basics"
   }
 ]

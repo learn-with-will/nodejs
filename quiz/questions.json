@@ -924,5 +924,133 @@
       { "left": "Catastrophic regex backtracking", "right": "Simplify the regular expression and cap input length" }
     ],
     "explanation": "Matching the blocking culprit to the right non-blocking tool restores low request latency."
+  },
+  {
+    "id": "events-01",
+    "topic": "events",
+    "lesson": "eventemitter-basics",
+    "type": "single-choice",
+    "prompt": "How does emitter.emit('order', payload) invoke listeners registered with emitter.on('order', fn)?",
+    "options": [
+      { "id": "a", "text": "In random order on a background worker thread" },
+      { "id": "b", "text": "On the next event loop timers phase" },
+      { "id": "c", "text": "Synchronously, in the exact order they were registered" },
+      { "id": "d", "text": "Only after process.nextTick drains" }
+    ],
+    "answer": "c",
+    "explanation": "EventEmitter.emit() invokes every listener synchronously in registration order before returning."
+  },
+  {
+    "id": "events-02",
+    "topic": "events",
+    "lesson": "eventemitter-basics",
+    "type": "single-choice",
+    "prompt": "How many times will a listener registered with queue.once('order', fn) run if queue.emit('order') is called three times?",
+    "options": [
+      { "id": "a", "text": "Three times" },
+      { "id": "b", "text": "Zero times" },
+      { "id": "c", "text": "Twice" },
+      { "id": "d", "text": "Once, because once() removes the listener immediately after its first invocation" }
+    ],
+    "answer": "d",
+    "explanation": "once() attaches a one-shot listener that automatically unsubscribes on the very first matching event."
+  },
+  {
+    "id": "events-03",
+    "topic": "events",
+    "lesson": "eventemitter-basics",
+    "type": "fill-blank",
+    "prompt": "Which built-in module specifier provides the EventEmitter class and the async on() helper?",
+    "answer": ["node:events"],
+    "explanation": "Import { EventEmitter, on } from 'node:events' to use Node.js's built-in event utilities."
+  },
+  {
+    "id": "events-04",
+    "topic": "events",
+    "lesson": "eventemitter-errors-and-cleanup",
+    "type": "single-choice",
+    "prompt": "What happens if an EventEmitter calls emit('error', new Error('Disk full')) when no 'error' listener is registered?",
+    "options": [
+      { "id": "a", "text": "Node.js throws the error as an uncaught exception and crashes the process" },
+      { "id": "b", "text": "emit() returns false and ignores the error silently" },
+      { "id": "c", "text": "Node.js logs a warning and keeps running" },
+      { "id": "d", "text": "The error is queued until an error listener is added later" }
+    ],
+    "answer": "a",
+    "explanation": "EventEmitter treats 'error' specially: an unhandled 'error' event throws immediately and crashes the process."
+  },
+  {
+    "id": "events-05",
+    "topic": "events",
+    "lesson": "eventemitter-errors-and-cleanup",
+    "type": "single-choice",
+    "prompt": "Why does emitter.off('order', (o) => log(o)) fail to remove a listener registered earlier with emitter.on('order', (o) => log(o))?",
+    "options": [
+      { "id": "a", "text": "off() only works on once() listeners" },
+      { "id": "b", "text": "Each arrow function literal creates a distinct function reference in memory" },
+      { "id": "c", "text": "off() requires async/await" },
+      { "id": "d", "text": "EventEmitter ignores arrow functions" }
+    ],
+    "answer": "b",
+    "explanation": "off() matches listeners by function identity (===), so you must save the callback in a variable to remove it later."
+  },
+  {
+    "id": "events-06",
+    "topic": "events",
+    "lesson": "eventemitter-errors-and-cleanup",
+    "type": "single-choice",
+    "prompt": "What is the default listener count threshold per event before EventEmitter prints MaxListenersExceededWarning?",
+    "options": [
+      { "id": "a", "text": "5" },
+      { "id": "b", "text": "10" },
+      { "id": "c", "text": "50" },
+      { "id": "d", "text": "100" }
+    ],
+    "answer": "b",
+    "explanation": "EventEmitter warns once more than 10 listeners are registered on the same event name so memory leaks are caught early."
+  },
+  {
+    "id": "events-07",
+    "topic": "events",
+    "lesson": "eventemitter-errors-and-cleanup",
+    "type": "match-pair",
+    "prompt": "Match each EventEmitter method or helper to its purpose.",
+    "pairs": [
+      { "left": "emitter.on('error', fn)", "right": "Prevents an emitted error from crashing the Node.js process" },
+      { "left": "emitter.off('order', fn)", "right": "Detaches a previously saved listener function" },
+      { "left": "emitter.setMaxListeners(20)", "right": "Raises the warning threshold when many listeners are intentional" },
+      { "left": "on(bus, 'order', { signal })", "right": "Iterates events with for await...of and cleans up when aborted" }
+    ],
+    "explanation": "Handling errors, detaching listeners, and using AbortController-backed async iteration keep event-driven code leak-free."
+  },
+  {
+    "id": "events-08",
+    "topic": "events",
+    "lesson": "eventemitter-errors-and-cleanup",
+    "type": "multiple-choice",
+    "prompt": "Which habits prevent EventEmitter memory leaks in long-running Node.js servers?",
+    "options": [
+      { "id": "a", "text": "Using once() for single-shot events" },
+      { "id": "b", "text": "Saving listener references and removing them with off() when done" },
+      { "id": "c", "text": "Passing an AbortSignal to events.on() so listeners detach on abort" },
+      { "id": "d", "text": "Calling emitter.on() inside every HTTP request without ever removing it" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "Attaching a fresh persistent listener per request leaks references; once(), off(), and AbortSignal prevent leaks."
+  },
+  {
+    "id": "events-09",
+    "topic": "events",
+    "lesson": "eventemitter-basics",
+    "type": "single-choice",
+    "prompt": "What does class OrderQueue extends EventEmitter enable?",
+    "options": [
+      { "id": "a", "text": "Automatic database persistence for events" },
+      { "id": "b", "text": "Running class methods in separate Worker Threads" },
+      { "id": "c", "text": "Exposing methods like place() that call this.emit() while callers subscribe with .on()" },
+      { "id": "d", "text": "Converting CommonJS modules to ESM" }
+    ],
+    "answer": "c",
+    "explanation": "Extending EventEmitter lets your domain class inherit on(), once(), off(), and emit() directly."
   }
 ]
