@@ -1707,5 +1707,133 @@
     ],
     "answer": "c",
     "explanation": "During install or npm link, npm generates Windows .cmd/.ps1 shims from the package.json bin mapping."
+  },
+  {
+    "id": "testing-01",
+    "topic": "testing",
+    "lesson": "node-test-and-assert",
+    "type": "single-choice",
+    "prompt": "Why should Node.js tests import from node:assert/strict rather than plain node:assert?",
+    "options": [
+      { "id": "a", "text": "node:assert has been removed in Node.js 24" },
+      { "id": "b", "text": "node:assert/strict runs tests across multiple threads" },
+      { "id": "c", "text": "node:assert/strict enforces strict === equality in equal() and deepEqual() instead of loose ==" },
+      { "id": "d", "text": "node:assert only works with CommonJS" }
+    ],
+    "answer": "c",
+    "explanation": "Plain node:assert uses loose == equality (where 2 == '2' passes), whereas node:assert/strict enforces strict === checks."
+  },
+  {
+    "id": "testing-02",
+    "topic": "testing",
+    "lesson": "node-test-and-assert",
+    "type": "single-choice",
+    "prompt": "Which assertion helper checks that an async function returns a rejected Promise?",
+    "options": [
+      { "id": "a", "text": "assert.throws()" },
+      { "id": "b", "text": "assert.equal()" },
+      { "id": "c", "text": "assert.fail()" },
+      { "id": "d", "text": "await assert.rejects()" }
+    ],
+    "answer": "d",
+    "explanation": "assert.throws() only catches synchronous throws; use await assert.rejects() for Promises and async functions."
+  },
+  {
+    "id": "testing-03",
+    "topic": "testing",
+    "lesson": "node-test-and-assert",
+    "type": "fill-blank",
+    "prompt": "Which CLI flag tells Node.js to automatically discover and execute *.test.js files in your project?",
+    "answer": ["--test"],
+    "explanation": "Running node --test launches Node.js's built-in test runner across matching test files."
+  },
+  {
+    "id": "testing-04",
+    "topic": "testing",
+    "lesson": "node-test-and-assert",
+    "type": "single-choice",
+    "prompt": "What happens if you write import { describe, it } from 'test' without the node: prefix?",
+    "options": [
+      { "id": "a", "text": "Node.js looks for a third-party npm package named test instead of the built-in test runner" },
+      { "id": "b", "text": "Node.js loads node:test automatically" },
+      { "id": "c", "text": "Node.js runs tests without assertions" },
+      { "id": "d", "text": "It enables watch mode" }
+    ],
+    "answer": "a",
+    "explanation": "node:test is only accessible via the node: scheme and requires import ... from 'node:test'."
+  },
+  {
+    "id": "testing-05",
+    "topic": "testing",
+    "lesson": "test-mocking-and-timers",
+    "type": "single-choice",
+    "prompt": "In a node:test callback receiving (t), how do you jump forward 5,000 ms without waiting in real time?",
+    "options": [
+      { "id": "a", "text": "Call setTimeout(fn, 0) five times" },
+      { "id": "b", "text": "Use t.mock.timers.enable({ apis: ['setTimeout'] }) and call t.mock.timers.tick(5000)" },
+      { "id": "c", "text": "Call process.nextTick(5000)" },
+      { "id": "d", "text": "Pass --fast-timers to node" }
+    ],
+    "answer": "b",
+    "explanation": "t.mock.timers lets tests control virtual clock advancement deterministically with .tick(ms)."
+  },
+  {
+    "id": "testing-06",
+    "topic": "testing",
+    "lesson": "test-mocking-and-timers",
+    "type": "single-choice",
+    "prompt": "Why should HTTP integration tests bind with server.listen(0, '127.0.0.1') instead of hardcoding port 3000?",
+    "options": [
+      { "id": "a", "text": "Port 3000 is blocked by node:test" },
+      { "id": "b", "text": "fetch() only connects to port 0" },
+      { "id": "c", "text": "Port 0 lets the OS assign an available ephemeral port so parallel test files never collide with EADDRINUSE" },
+      { "id": "d", "text": "listen(0) disables HTTP headers" }
+    ],
+    "answer": "c",
+    "explanation": "Binding port 0 picks any free port dynamically, read back via server.address().port."
+  },
+  {
+    "id": "testing-07",
+    "topic": "testing",
+    "lesson": "test-mocking-and-timers",
+    "type": "match-pair",
+    "prompt": "Match each node:test or node:assert API to what it checks or controls.",
+    "pairs": [
+      { "left": "t.mock.fn()", "right": "Creates a spy function recording call counts and arguments" },
+      { "left": "t.mock.timers.tick(5000)", "right": "Advances fake timers by 5 seconds immediately" },
+      { "left": "assert.deepEqual(a, b)", "right": "Verifies deep strict structural equality of objects and arrays" },
+      { "left": "after(() => server.close())", "right": "Closes the test HTTP server so the runner exits cleanly" }
+    ],
+    "explanation": "Built-in spies, fake timers, strict deep checks, and server teardown make tests fast and self-contained."
+  },
+  {
+    "id": "testing-08",
+    "topic": "testing",
+    "lesson": "test-mocking-and-timers",
+    "type": "multiple-choice",
+    "prompt": "Which advantages come from creating mocks on the per-test t.mock context?",
+    "options": [
+      { "id": "a", "text": "Mocks created on t.mock automatically reset when that test finishes" },
+      { "id": "b", "text": "You can inspect notify.mock.callCount() and notify.mock.calls[0].arguments" },
+      { "id": "c", "text": "You can stub object methods with t.mock.method(obj, 'fn', impl)" },
+      { "id": "d", "text": "It automatically deploys your app to Docker" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "t.mock provides scoped spies, method stubs, and call inspection with automatic cleanup per test."
+  },
+  {
+    "id": "testing-09",
+    "topic": "testing",
+    "lesson": "node-test-and-assert",
+    "type": "single-choice",
+    "prompt": "What happens if an HTTP test starts a server with listen(0) and forgets to call server.close() in an after() hook?",
+    "options": [
+      { "id": "a", "text": "The assertions fail automatically" },
+      { "id": "b", "text": "Node.js closes all servers before running tests" },
+      { "id": "c", "text": "The server listens on port 80 instead" },
+      { "id": "d", "text": "The active server keeps the event loop alive so the test process hangs instead of exiting" }
+    ],
+    "answer": "d",
+    "explanation": "An open listening socket keeps the Node.js event loop open until server.close() shuts it down."
   }
 ]

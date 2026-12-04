@@ -196,5 +196,11 @@
     "aliases": [],
     "definition": "The #!/usr/bin/env node directive on line 1 of a script telling the OS shell which runtime executes the file.",
     "definedIn": "creating-executable-cli-binaries"
+  },
+  {
+    "term": "mock",
+    "aliases": ["mocks", "mocking"],
+    "definition": "A test double that replaces or wraps a real function, dependency, or timer so tests run fast and inspect call arguments.",
+    "definedIn": "test-mocking-and-timers"
   }
 ]
