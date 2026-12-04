@@ -1963,5 +1963,133 @@
     ],
     "answer": "d",
     "explanation": "Like all Node.js EventEmitters, Workers emit an 'error' event if an unhandled exception occurs inside the worker."
+  },
+  {
+    "id": "child-processes-01",
+    "topic": "child-processes",
+    "lesson": "spawning-child-processes",
+    "type": "single-choice",
+    "prompt": "Why is execFile('convert', [userFile]) far safer than exec(`convert ${userFile}`) when user input enters arguments?",
+    "options": [
+      { "id": "a", "text": "execFile() deletes suspicious files first" },
+      { "id": "b", "text": "execFile() runs inside a browser sandbox" },
+      { "id": "c", "text": "execFile() passes arguments directly to the OS binary without invoking a shell, blocking shell injection" },
+      { "id": "d", "text": "exec() cannot run external binaries" }
+    ],
+    "answer": "c",
+    "explanation": "Because execFile() and spawn() skip the shell by default, shell metacharacters like && or ; inside array items are treated as literal text."
+  },
+  {
+    "id": "child-processes-02",
+    "topic": "child-processes",
+    "lesson": "spawning-child-processes",
+    "type": "single-choice",
+    "prompt": "When should you choose spawn() instead of execFile() to run an external CLI tool?",
+    "options": [
+      { "id": "a", "text": "When the tool writes minimal output under 100 bytes" },
+      { "id": "b", "text": "When you want shell command injection" },
+      { "id": "c", "text": "When running synchronous JavaScript only" },
+      { "id": "d", "text": "When the child produces large or continuous output that should be streamed instead of buffered in RAM" }
+    ],
+    "answer": "d",
+    "explanation": "execFile() buffers the entire output in memory (default 1 MB maxBuffer), whereas spawn() exposes Readable/Writable streams."
+  },
+  {
+    "id": "child-processes-03",
+    "topic": "child-processes",
+    "lesson": "spawning-child-processes",
+    "type": "fill-blank",
+    "prompt": "Which property on process gives the absolute path to the currently running Node.js binary when spawning child Node scripts?",
+    "answer": ["process.execPath"],
+    "explanation": "Passing process.execPath guarantees the child runs with the exact same Node.js binary even if PATH differs."
+  },
+  {
+    "id": "child-processes-04",
+    "topic": "child-processes",
+    "lesson": "child-process-ipc-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "What distinguishes the 'close' event from the 'exit' event on a spawned ChildProcess?",
+    "options": [
+      { "id": "a", "text": "'close' fires only after the child exits AND all stdio streams (stdout/stderr) have closed" },
+      { "id": "b", "text": "'exit' fires only on errors" },
+      { "id": "c", "text": "'close' fires before the process starts" },
+      { "id": "d", "text": "They are identical aliases" }
+    ],
+    "answer": "a",
+    "explanation": "An 'exit' event can occur while stdio pipes shared with the child are still flushing; 'close' guarantees streams are closed."
+  },
+  {
+    "id": "child-processes-05",
+    "topic": "child-processes",
+    "lesson": "child-process-ipc-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "Why might a forked child process stay running indefinitely after replying with process.send()?",
+    "options": [
+      { "id": "a", "text": "fork() creates an infinite while loop" },
+      { "id": "b", "text": "The active IPC message listener keeps the child event loop open until process.disconnect() or kill() is called" },
+      { "id": "c", "text": "Node.js ignores process.exitCode in forked children" },
+      { "id": "d", "text": "child.send() blocks forever" }
+    ],
+    "answer": "b",
+    "explanation": "An open IPC channel with a 'message' listener keeps the child alive until either side calls .disconnect()."
+  },
+  {
+    "id": "child-processes-06",
+    "topic": "child-processes",
+    "lesson": "child-process-ipc-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "When should you prefer child_process.fork() over worker_threads?",
+    "options": [
+      { "id": "a", "text": "When sharing a SharedArrayBuffer across threads" },
+      { "id": "b", "text": "When you need minimal startup latency and lowest RAM overhead" },
+      { "id": "c", "text": "When you need full OS process and crash isolation (e.g. untrusted plugins or native addons)" },
+      { "id": "d", "text": "When calling fs/promises" }
+    ],
+    "answer": "c",
+    "explanation": "fork() creates an isolated OS process with separate memory, whereas Worker Threads share the same process."
+  },
+  {
+    "id": "child-processes-07",
+    "topic": "child-processes",
+    "lesson": "spawning-child-processes",
+    "type": "match-pair",
+    "prompt": "Match each child_process helper or option to its behavior.",
+    "pairs": [
+      { "left": "execFile(cmd, args)", "right": "Runs a binary without a shell and buffers output up to maxBuffer" },
+      { "left": "spawn(cmd, args)", "right": "Streams stdout and stderr chunks without buffering the entire output" },
+      { "left": "fork(modulePath)", "right": "Launches a Node.js child process pre-wired with an IPC channel" },
+      { "left": "signal: AbortSignal.timeout(5000)", "right": "Automatically terminates a child process that runs past 5 seconds" }
+    ],
+    "explanation": "Picking the right child_process helper balances safety, streaming memory, IPC, and lifecycle timeouts."
+  },
+  {
+    "id": "child-processes-08",
+    "topic": "child-processes",
+    "lesson": "spawning-child-processes",
+    "type": "multiple-choice",
+    "prompt": "Which practices keep child process execution safe and leak-free?",
+    "options": [
+      { "id": "a", "text": "Passing { shell: true } whenever user input is inside args" },
+      { "id": "b", "text": "Passing user inputs as separate elements in an args array to execFile() or spawn()" },
+      { "id": "c", "text": "Attaching an error listener and timeout AbortSignal to spawned children" },
+      { "id": "d", "text": "Calling process.disconnect() when IPC work finishes" }
+    ],
+    "answer": ["b", "c", "d"],
+    "explanation": "Avoid shell: true with untrusted arguments; use argument arrays, error/timeout guards, and clean IPC disconnects."
+  },
+  {
+    "id": "child-processes-09",
+    "topic": "child-processes",
+    "lesson": "child-process-ipc-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "How do parent and child Node.js processes exchange messages over a fork() IPC channel?",
+    "options": [
+      { "id": "a", "text": "Using writeFile() on package.json" },
+      { "id": "b", "text": "Using Atomics.add() directly" },
+      { "id": "c", "text": "Using res.writeHead()" },
+      { "id": "d", "text": "Calling .send(obj) and listening for 'message' events on the child or process object" }
+    ],
+    "answer": "d",
+    "explanation": "fork() wires .send() and 'message' events on both child (in the parent) and process (in the child)."
   }
 ]

@@ -214,5 +214,11 @@
     "aliases": [],
     "definition": "A fixed-length raw binary buffer whose memory can be accessed concurrently across multiple Worker Threads.",
     "definedIn": "sharedarraybuffer-and-atomics"
+  },
+  {
+    "term": "IPC",
+    "aliases": ["Inter-Process Communication"],
+    "definition": "A message channel created by child_process.fork() allowing parent and child Node.js processes to exchange messages.",
+    "definedIn": "child-process-ipc-and-lifecycle"
   }
 ]
