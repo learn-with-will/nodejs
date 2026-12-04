@@ -226,5 +226,65 @@
     "aliases": [],
     "definition": "A node:async_hooks class that preserves request-scoped context across async/await, timers, and callbacks.",
     "definedIn": "perf-hooks-and-async-context"
+  },
+  {
+    "term": "ReDoS",
+    "aliases": [],
+    "definition": "Regular Expression Denial of Service: exponential regex backtracking triggered by crafted inputs that stalls the Node.js event loop.",
+    "definedIn": "security-and-permissions"
+  },
+  {
+    "term": "status code",
+    "aliases": ["status codes"],
+    "definition": "A three-digit HTTP number (such as 200 OK, 201 Created, 404 Not Found, or 500 Server Error) summarizing a response outcome.",
+    "definedIn": "creating-an-http-server"
+  },
+  {
+    "term": "query string",
+    "aliases": ["query parameters"],
+    "definition": "The ?key=value portion of a URL parsed via URL.searchParams or Express req.query for filtering and options.",
+    "definedIn": "http-routing-and-json"
+  },
+  {
+    "term": "highWaterMark",
+    "aliases": [],
+    "definition": "The internal buffer threshold in bytes (or objects in objectMode) before a stream signals backpressure.",
+    "definedIn": "readable-writable-backpressure"
+  },
+  {
+    "term": "prepared statement",
+    "aliases": ["prepared statements"],
+    "definition": "A compiled SQL template with ? placeholders that keeps user input separated from SQL syntax to prevent injection.",
+    "definedIn": "node-sqlite"
+  },
+  {
+    "term": "salt",
+    "aliases": [],
+    "definition": "Unique random bytes combined with each password before hashing with scrypt so identical passwords produce different hashes.",
+    "definedIn": "node-crypto"
+  },
+  {
+    "term": "ephemeral port",
+    "aliases": [],
+    "definition": "A free temporary TCP port assigned automatically by the OS when calling server.listen(0) in tests.",
+    "definedIn": "test-mocking-and-timers"
+  },
+  {
+    "term": "Atomics",
+    "aliases": [],
+    "definition": "Built-in JavaScript operations that read, write, and update SharedArrayBuffer slots indivisibly across concurrent threads.",
+    "definedIn": "sharedarraybuffer-and-atomics"
+  },
+  {
+    "term": "prototype pollution",
+    "aliases": [],
+    "definition": "A security flaw where untrusted property keys like __proto__ modify Object.prototype across the entire JavaScript runtime.",
+    "definedIn": "security-and-permissions"
+  },
+  {
+    "term": "graceful shutdown",
+    "aliases": [],
+    "definition": "Stopping new connections on SIGTERM/SIGINT, draining active requests, and closing databases before the process exits.",
+    "definedIn": "graceful-shutdown-and-docker"
   }
 ]

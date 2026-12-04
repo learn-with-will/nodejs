@@ -2,7 +2,7 @@
 
 Target: **Node.js 24 LTS** (verified on `v24.22.1`, npm `11.19.1`, Express 5). Running example: **Corner Café**.
 
-**Totals:** 3 tracks, 18 chapters, 50 lessons (33 `task`, 10 `concept`, 5 `build`, 2 `troubleshoot`). Absorbs all 105 old bite slugs (8 kept primary: `what-is-nodejs`, `es-modules-in-node`, `creating-an-http-server`, `parsing-cli-flags-with-parseargs`, `creating-executable-cli-binaries`, `test-mocking-and-timers`, `sharedarraybuffer-and-atomics`, `debugging-with-node-inspector`; 97 aliases) and remaps all 21 legacy entries.
+**Totals:** 3 tracks, 18 chapters, 50 lessons (34 `task`, 9 `concept`, 5 `build`, 2 `troubleshoot`). Absorbs all 105 old bite slugs (8 kept primary: `what-is-nodejs`, `es-modules-in-node`, `creating-an-http-server`, `parsing-cli-flags-with-parseargs`, `creating-executable-cli-binaries`, `test-mocking-and-timers`, `sharedarraybuffer-and-atomics`, `debugging-with-node-inspector`; 97 aliases) and remaps all 21 legacy entries.
 
 ## Track 1: Foundations (`foundations`, beginner)
 
