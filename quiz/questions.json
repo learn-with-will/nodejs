@@ -796,5 +796,133 @@
     ],
     "answer": "d",
     "explanation": "Setting Content-Type: application/json signals to fetch clients and browsers that the response payload is JSON."
+  },
+  {
+    "id": "event-loop-01",
+    "topic": "event-loop",
+    "lesson": "event-loop-and-libuv",
+    "type": "single-choice",
+    "prompt": "Which Node.js operations run on the libuv thread pool rather than OS kernel non-blocking sockets?",
+    "options": [
+      { "id": "a", "text": "node:http incoming server sockets" },
+      { "id": "b", "text": "node:fs file operations, dns.lookup(), zlib, and crypto.scrypt()" },
+      { "id": "c", "text": "fetch() HTTP requests" },
+      { "id": "d", "text": "Raw TCP sockets in node:net" }
+    ],
+    "answer": "b",
+    "explanation": "Network sockets use kernel event APIs directly, whereas file I/O, dns.lookup, compression, and CPU-bound async crypto use libuv's thread pool."
+  },
+  {
+    "id": "event-loop-02",
+    "topic": "event-loop",
+    "lesson": "event-loop-and-libuv",
+    "type": "fill-blank",
+    "prompt": "What is the default number of threads in the libuv thread pool before UV_THREADPOOL_SIZE is customized?",
+    "answer": ["4", "four"],
+    "explanation": "libuv creates 4 worker threads by default, configurable via UV_THREADPOOL_SIZE before the pool initializes."
+  },
+  {
+    "id": "event-loop-03",
+    "topic": "event-loop",
+    "lesson": "event-loop-and-libuv",
+    "type": "ordering",
+    "prompt": "Order these four event loop phases as libuv visits them in a single turn.",
+    "items": [
+      { "id": "p1", "text": "Timers (setTimeout and setInterval)" },
+      { "id": "p2", "text": "Poll (incoming I/O events and fs callbacks)" },
+      { "id": "p3", "text": "Check (setImmediate callbacks)" },
+      { "id": "p4", "text": "Close callbacks (socket close handlers)" }
+    ],
+    "answer": ["p1", "p2", "p3", "p4"],
+    "explanation": "Each event loop turn checks expired timers, processes poll I/O, executes check callbacks, and finishes with close callbacks."
+  },
+  {
+    "id": "event-loop-04",
+    "topic": "event-loop",
+    "lesson": "microtasks-and-timers",
+    "type": "single-choice",
+    "prompt": "Inside an fs.readFile() callback that schedules setTimeout(fn, 0), setImmediate(fn), Promise.resolve().then(fn), and process.nextTick(fn), which runs first after synchronous lines?",
+    "options": [
+      { "id": "a", "text": "process.nextTick(fn)" },
+      { "id": "b", "text": "Promise.resolve().then(fn)" },
+      { "id": "c", "text": "setImmediate(fn)" },
+      { "id": "d", "text": "setTimeout(fn, 0)" }
+    ],
+    "answer": "a",
+    "explanation": "Inside callbacks, Node.js drains process.nextTick before Promise microtasks, followed by setImmediate in check and setTimeout on the next turn."
+  },
+  {
+    "id": "event-loop-05",
+    "topic": "event-loop",
+    "lesson": "microtasks-and-timers",
+    "type": "single-choice",
+    "prompt": "Inside an I/O callback, why does setImmediate() always run before setTimeout(fn, 0)?",
+    "options": [
+      { "id": "a", "text": "setTimeout has a minimum delay of 1 second" },
+      { "id": "b", "text": "setImmediate skips the event loop entirely" },
+      { "id": "c", "text": "I/O callbacks run in the poll phase, and the very next phase is check (setImmediate) before timers run on the next turn" },
+      { "id": "d", "text": "setTimeout runs on the libuv thread pool" }
+    ],
+    "answer": "c",
+    "explanation": "Because poll is immediately followed by the check phase, setImmediate runs in the current turn while setTimeout waits for the timers phase."
+  },
+  {
+    "id": "event-loop-06",
+    "topic": "event-loop",
+    "lesson": "microtasks-and-timers",
+    "type": "single-choice",
+    "prompt": "What risk does an unbounded recursive process.nextTick() loop introduce?",
+    "options": [
+      { "id": "a", "text": "It only slows down Promises while timers keep running" },
+      { "id": "b", "text": "It automatically switches to setImmediate after 10 ticks" },
+      { "id": "c", "text": "It frees memory faster" },
+      { "id": "d", "text": "It starves the event loop so I/O polling and timers never execute" }
+    ],
+    "answer": "d",
+    "explanation": "Because the entire nextTick queue drains before advancing to the next event loop phase, infinite nextTick recursion starves I/O."
+  },
+  {
+    "id": "event-loop-07",
+    "topic": "event-loop",
+    "lesson": "fixing-blocked-event-loop",
+    "type": "single-choice",
+    "prompt": "Which built-in API measures event loop lag in nanoseconds so you can spot main-thread blocking?",
+    "options": [
+      { "id": "a", "text": "os.freemem()" },
+      { "id": "b", "text": "monitorEventLoopDelay() from node:perf_hooks" },
+      { "id": "c", "text": "process.exitCode" },
+      { "id": "d", "text": "util.promisify()" }
+    ],
+    "answer": "b",
+    "explanation": "monitorEventLoopDelay() samples event loop stalls at a chosen resolution and reports min, max, and percentile delays."
+  },
+  {
+    "id": "event-loop-08",
+    "topic": "event-loop",
+    "lesson": "fixing-blocked-event-loop",
+    "type": "multiple-choice",
+    "prompt": "Which practices prevent blocking the Node.js event loop in a live HTTP server?",
+    "options": [
+      { "id": "a", "text": "Using node:fs/promises instead of readFileSync inside request routes" },
+      { "id": "b", "text": "Yielding large batch loops periodically with setImmediate" },
+      { "id": "c", "text": "Offloading heavy CPU computations to Worker Threads" },
+      { "id": "d", "text": "Running synchronous crypto.scryptSync on every login request" }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "Async fs/promises, yielding long loops with setImmediate, and Worker Threads keep V8 free for incoming requests."
+  },
+  {
+    "id": "event-loop-09",
+    "topic": "event-loop",
+    "lesson": "fixing-blocked-event-loop",
+    "type": "match-pair",
+    "prompt": "Match each event loop blocking cause to its fix.",
+    "pairs": [
+      { "left": "readFileSync in an HTTP route", "right": "Replace with await readFile from node:fs/promises" },
+      { "left": "Recursive process.nextTick", "right": "Switch to setImmediate to yield between turns" },
+      { "left": "Heavy CPU image or JSON processing", "right": "Offload work to a Worker Thread" },
+      { "left": "Catastrophic regex backtracking", "right": "Simplify the regular expression and cap input length" }
+    ],
+    "explanation": "Matching the blocking culprit to the right non-blocking tool restores low request latency."
   }
 ]

@@ -130,5 +130,17 @@
     "aliases": [],
     "definition": "Hypertext Transfer Protocol: the request-and-response protocol used by browsers, APIs, and fetch clients.",
     "definedIn": "creating-an-http-server"
+  },
+  {
+    "term": "libuv thread pool",
+    "aliases": [],
+    "definition": "A background pool of worker threads in libuv (default 4) that executes blocking file, DNS lookup, zlib, and async crypto tasks.",
+    "definedIn": "event-loop-and-libuv"
+  },
+  {
+    "term": "microtask",
+    "aliases": ["microtasks"],
+    "definition": "A short callback queued via Promise.then, await, or queueMicrotask() that drains right after the current call stack clears.",
+    "definedIn": "microtasks-and-timers"
   }
 ]
